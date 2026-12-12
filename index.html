@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="ja">
@@ -12,21 +14,21 @@
 
 <style>
 
-body{margin:0;background:#101827;color:white;font-family:sans-serif;padding:20px}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:20px}
 
-header{text-align:center;color:#ffd700;font-size:25px;font-weight:bold}
+h1{text-align:center;color:#ffd700;font-size:30px}
 
-.sub{text-align:center;color:#aaa}
+.box{background:#122641;padding:20px;border-radius:15px;margin-top:20px}
 
-.card{background:#1d2b40;padding:18px;border-radius:14px;margin:15px 0}
+label{display:block;margin:15px 0 8px}
 
-h2{color:#ffd700}
+select,button{width:100%;padding:15px;border-radius:10px;font-size:17px}
 
-select,button{width:100%;padding:14px;margin:8px 0;border-radius:8px;font-size:16px}
+select{background:#fff;color:#111}
 
-button{background:#e0a800;color:#111;font-weight:bold;border:0}
+button{background:#ffd700;color:#111;font-weight:bold;border:0;margin-top:25px}
 
-.result{color:#7cffb2;line-height:1.8}
+.result{margin-top:20px;line-height:1.8}
 
 </style>
 
@@ -34,18 +36,86 @@ button{background:#e0a800;color:#111;font-weight:bold;border:0}
 
 <body>
 
-<header>🔥 YUTAKA BOAT AI 🔥</header>
+<h1>🔥 YUTAKA BOAT AI 🔥</h1>
 
-<p class="sub">全国24場対応・回収率重視AI</p>
+<p style="text-align:center">回収率重視・競艇予想システム</p>
 
-<div class="card">
+<div class="box">
 
-<h2>レース選択</h2>
+<label>競艇場を選択</label>
 
 <select id="venue">
 
 <option>三国</option><option>鳴門</option><option>唐津</option>
 
-<option>徳山</option><option>芦屋</option><option>住之江</option>
+<option>徳山</option><option>芦屋</option><option>福岡</option>
 
-<option>尼崎</option><option>びわこ</option><option>全24場から選択</option>
+<option>住之江</option><option>尼崎</option><option>丸亀</option>
+
+<option>児島</option><option>宮島</option><option>下関</option>
+
+<option>若松</option><option>大村</option><option>平和島</option>
+
+<option>多摩川</option><option>戸田</option><option>江戸川</option>
+
+<option>浜名湖</option><option>蒲郡</option><option>常滑</option>
+
+<option>津</option><option>びわこ</option><option>桐生</option>
+
+</select>
+
+<label>レース選択</label>
+
+<select id="race">
+
+<option>1R</option><option>2R</option><option>3R</option>
+
+<option>4R</option><option>5R</option><option>6R</option>
+
+<option>7R</option><option>8R</option><option>9R</option>
+
+<option>10R</option><option>11R</option><option>12R</option>
+
+</select>
+
+<label>予算</label>
+
+<select id="budget">
+
+<option value="1000">1,000円</option>
+
+<option value="2000">2,000円</option>
+
+<option value="3000">3,000円</option>
+
+<option value="5000">5,000円</option>
+
+</select>
+
+<button onclick="predict()">🔥 AI予想を作成 🔥</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+function predict(){
+
+const v=document.getElementById('venue').value;
+
+const r=document.getElementById('race').value;
+
+const b=document.getElementById('budget').value;
+
+document.getElementById('result').innerHTML=
+
+'<h2>選択内容</h2>'+v+' '+r+'<br>予算：'+Number(b).toLocaleString()+'円<br><br>⚠️ 現在、レースデータ取得機能は未接続です。実際のAI予想はまだ行っていません。';
+
+}
+
+</script>
+
+</body>
+
+</html>
