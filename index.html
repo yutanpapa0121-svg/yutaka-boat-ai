@@ -603,6 +603,8 @@ setStatus("入力データをリセットしました。");
 </body>
 
 
+
+
 <section id="yutaka-record" style="background:#111827;color:white;padding:18px;margin:20px 0;border:1px solid #d4af37;border-radius:12px;">
 
 <h2 style="color:#f5c542;">🏆 YUTAKA 成績管理</h2>
@@ -621,7 +623,9 @@ setStatus("入力データをリセットしました。");
 
 <button onclick="yrSave()" style="width:100%;padding:14px;background:#d4af37;color:black;font-weight:bold;border:0;border-radius:8px;">成績を記録する</button>
 
-<div style="margin-top:18px;">
+<hr style="margin:20px 0;border-color:#555;">
+
+<h3 style="color:#f5c542;">📊 通算成績</h3>
 
 <p>記録レース数：<b id="yr-count">0</b></p>
 
@@ -635,7 +639,11 @@ setStatus("入力データをリセットしました。");
 
 <p>回収率：<b id="yr-rate">0%</b></p>
 
-</div>
+<hr style="margin:20px 0;border-color:#555;">
+
+<h3 style="color:#f5c542;">📋 過去の成績一覧</h3>
+
+<div id="yr-history"></div>
 
 </section>
 
@@ -651,11 +659,11 @@ function yrUpdate(){
 
  const a=yrGet();
 
- const buy=a.reduce((s,x)=>s+x.buy,0);
+ const buy=a.reduce((s,x)=>s+Number(x.buy),0);
 
- const ret=a.reduce((s,x)=>s+x.ret,0);
+ const ret=a.reduce((s,x)=>s+Number(x.ret),0);
 
- const hit=a.filter(x=>x.ret>0).length;
+ const hit=a.filter(x=>Number(x.ret)>0).length;
 
  document.getElementById("yr-count").textContent=a.length;
 
@@ -668,6 +676,66 @@ function yrUpdate(){
  document.getElementById("yr-profit").textContent=(ret-buy).toLocaleString()+"円";
 
  document.getElementById("yr-rate").textContent=(buy?ret/buy*100:0).toFixed(1)+"%";
+
+ const history=document.getElementById("yr-history");
+
+ history.replaceChildren();
+
+ if(a.length===0){
+
+  history.textContent="まだ記録がありません";
+
+  return;
+
+ }
+
+ a.forEach((x,i)=>{
+
+  const card=document.createElement("div");
+
+  card.style.cssText="background:#202b3c;padding:12px;margin:10px 0;border-radius:8px;";
+
+  const name=document.createElement("b");
+
+  name.textContent=x.race;
+
+  name.style.color="#f5c542";
+
+  const detail=document.createElement("p");
+
+  detail.textContent="購入："+Number(x.buy).toLocaleString()+"円 ／ 払戻："+Number(x.ret).toLocaleString()+"円";
+
+  const profit=document.createElement("p");
+
+  profit.textContent="収支："+(Number(x.ret)-Number(x.buy)).toLocaleString()+"円";
+
+  const del=document.createElement("button");
+
+  del.textContent="この記録を削除";
+
+  del.style.cssText="padding:9px;background:#a83232;color:white;border:0;border-radius:6px;";
+
+  del.onclick=function(){
+
+   if(confirm("この記録を削除しますか？")){
+
+    const records=yrGet();
+
+    records.splice(i,1);
+
+    localStorage.setItem("yutakaRecords",JSON.stringify(records));
+
+    yrUpdate();
+
+   }
+
+  };
+
+  card.append(name,detail,profit,del);
+
+  history.appendChild(card);
+
+ });
 
 }
 
