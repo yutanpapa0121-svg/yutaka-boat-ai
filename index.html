@@ -552,21 +552,83 @@ boats.sort((a,b)=>b.score-a.score);
 
 const a=boats[0].no,b=boats[1].no,c=boats[2].no,d=boats[3].no;
 
-document.getElementById("ranking").innerHTML=boats.map((x,i)=>
 
-`<div class="rank"><span>${i+1}位　${x.no}号艇</span><span class="score">${x.score.toFixed(1)}点</span></div>`
 
-).join("");
+const ranked=[...boats].sort((x,y)=>y.score-x.score);
+
+const combos=[];
+
+for(let i=0;i<6;i++){
+
+  for(let j=0;j<6;j++){
+
+    for(let k=0;k<6;k++){
+
+      if(i===j||i===k||j===k) continue;
+
+      combos.push({
+
+        text:`${ranked[i].no}-${ranked[j].no}-${ranked[k].no}`,
+
+        i,j,k,
+
+        score:(5-i)*3+(5-j)*2+(5-k)
+
+      });
+
+    }
+
+  }
+
+}
+
+const used=new Set();
+
+function pick(list,count){
+
+  const result=[];
+
+  for(const p of list){
+
+    if(!used.has(p.text)&&result.length<count){
+
+      used.add(p.text);
+
+      result.push(p.text);
+
+    }
+
+  }
+
+  return result;
+
+}
+
+const main=pick([...combos].sort((a,b)=>b.score-a.score),8);
+
+const cover=pick(
+
+  [...combos].sort((a,b)=>b.score-a.score),7
+
+);
+
+const holes=pick(
+
+  [...combos].sort((a,b)=>
+
+    (a.i+a.j+a.k)-(b.i+b.j+b.k)
+
+  ).reverse(),10
+
+);
 
 document.getElementById("picks").innerHTML=
 
-`<b style="color:#ffd36b">本線</b><br>`+
+`<b style="color:#ffd36b">🔥 本線 8点</b><br>${main.join("<br>")}<br><br>`+
 
-`${a}-${b}-${c}<br>${a}-${c}-${b}<br>${b}-${a}-${c}<br>`+
+`<b style="color:#ffd36b">🎯 押さえ 7点</b><br>${cover.join("<br>")}<br><br>`+
 
-`<b style="color:#ffd36b">狙い</b><br>`+
-
-`${a}-${b}-${d}<br>${a}-${c}-${d}<br>${a}-${b}-全`;
+`<b style="color:#ff7777">💰 万舟狙い・穴 10点</b><br>${holes.join("<br>")}`;
 
 document.getElementById("comment").textContent=
 
