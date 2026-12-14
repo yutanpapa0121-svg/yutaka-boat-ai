@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>YUTAKA BOAT AI</title>
 
@@ -16,41 +16,43 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#080b10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
+body{margin:0;background:#080d18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
 
-header{padding:25px 18px;text-align:center;background:linear-gradient(135deg,#171b22,#080b10);border-bottom:1px solid #b99745}
+header{padding:28px 16px;text-align:center;background:linear-gradient(135deg,#101d35,#080d18);border-bottom:1px solid #263957}
 
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#e8c66d}
+h1{margin:0;color:#f5c75e;font-size:27px;letter-spacing:2px}
 
-.sub{font-size:11px;color:#aaa;letter-spacing:3px;margin-top:7px}
+.sub{color:#9eb0ca;font-size:12px;margin-top:8px}
 
-main{max-width:650px;margin:auto;padding:18px}
+main{max-width:650px;margin:auto;padding:16px}
 
-.hero{padding:28px 18px;text-align:center;background:linear-gradient(145deg,#252016,#101319);border:1px solid #8d7138;border-radius:15px;margin-bottom:20px}
+.panel{background:#111b2d;border:1px solid #293b59;border-radius:14px;padding:16px;margin-bottom:16px}
 
-.hero h1{font-size:25px;color:#f1d17a;margin:0 0 12px}
+h2{font-size:17px;color:#f5c75e;margin:0 0 14px}
 
-.hero p{font-size:13px;color:#ccc;line-height:1.8}
+label{display:block;color:#b8c7dc;font-size:12px;margin:10px 0 5px}
 
-.tag{display:inline-block;padding:6px 13px;border:1px solid #c6a34d;border-radius:20px;color:#e9ca75;font-size:11px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #344968;background:#081222;color:white;font-size:16px}
 
-.section{background:#121720;border:1px solid #303744;border-radius:13px;padding:18px;margin-bottom:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-h2{font-size:17px;color:#e8c66d;margin:0 0 16px}
+.boat{background:#0b1424;padding:12px;border-radius:10px;margin:10px 0;border:1px solid #283a55}
 
-label{display:block;font-size:12px;color:#bbb;margin:13px 0 7px}
+.boat-title{font-weight:bold;margin-bottom:8px}
 
-input,select,textarea{width:100%;padding:13px;background:#080d14;color:#fff;border:1px solid #414957;border-radius:8px;font-size:15px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#e5ae38,#ffdf83);color:#17120a;font-size:17px;font-weight:bold;margin:8px 0}
 
-textarea{min-height:90px;resize:vertical}
+.result{display:none}
 
-button{width:100%;padding:15px;border:0;border-radius:9px;background:linear-gradient(90deg,#b28b35,#f0d17a);color:#17130a;font-weight:bold;font-size:15px;margin-top:15px}
+.rank{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #293b59}
 
-.preview{white-space:pre-wrap;line-height:1.8;font-size:14px;color:#eee}
+.num{font-size:20px;font-weight:bold;color:#f5c75e}
 
-footer{text-align:center;color:#777;font-size:11px;padding:25px}
+.pick{font-size:18px;font-weight:bold;color:#fff;line-height:2}
 
-.gold{color:#e8c66d}
+.note{font-size:11px;color:#879ab5;line-height:1.7}
+
+footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 </style>
 
@@ -60,48 +62,37 @@ footer{text-align:center;color:#777;font-size:11px;padding:25px}
 
 <header>
 
-<div class="logo">🔥 YUTAKA BOAT AI 🔥</div>
+<h1>🔥 YUTAKA BOAT AI 🔥</h1>
 
-<div class="sub">BOAT RACE PREDICTION SYSTEM</div>
+<div class="sub">BOAT RACE ANALYSIS SYSTEM</div>
 
 </header>
 
 <main>
 
-<div class="hero">
+<div class="panel">
 
-<span class="tag">YUTAKA BOAT AI</span>
+<h2>🏁 レース情報</h2>
 
-<h1>データで狙う。展開で獲る。</h1>
+<div class="grid">
 
+<div>
 
-<p class="gold">本線から穴狙いまで、勝負の一手を。</p>
+<label>開催場</label>
+
+<select id="venue">
+
+<option>三国</option><option>鳴門</option><option>唐津</option>
+
+<option>徳山</option><option>住之江</option><option>尼崎</option>
+
+<option>びわこ</option><option>その他</option>
+
+</select>
 
 </div>
 
-<div class="section">
-
-<h2>🏁 レース予想入力</h2>
-
-<label>競艇場</label>
-
-
-
-<option>徳山</option><option>芦屋</option><option>住之江</option>
-
-<option>尼崎</option><option>びわこ</option><option>津</option>
-
-<option>常滑</option><option>蒲郡</option><option>浜名湖</option>
-
-<option>平和島</option><option>多摩川</option><option>江戸川</option>
-
-<option>戸田</option><option>桐生</option><option>下関</option>
-
-<option>若松</option><option>福岡</option><option>大村</option>
-
-<option>宮島</option><option>児島</option><option>丸亀</option>
-
-</select>
+<div>
 
 <label>レース番号</label>
 
@@ -117,271 +108,137 @@ footer{text-align:center;color:#777;font-size:11px;padding:25px}
 
 </select>
 
-<label>締切時間</label>
-
-<input id="closing" type="time" value="09:00">
-
-<label>本線</label>
-
-<textarea id="mainline" placeholder="例：1-23-456"></textarea>
-
-<label>狙い</label>
-
-<textarea id="target" placeholder="例：3-14=256"></textarea>
-
-<button onclick="makePreview()">予想を作成する</button>
+</div>
 
 </div>
 
-<div class="section">
+<label>締切予定時刻</label>
 
-<h2>🔥 投稿プレビュー</h2>
-
-<div id="preview" class="preview">ここに予想投稿が表示されます。</div>
-
-<button onclick="copyPreview()">投稿文をコピー</button>
+<input id="closing" type="time">
 
 </div>
 
-<div class="section" style="text-align:center">
+<div class="panel">
 
-<h2>🤖 AI ANALYSIS</h2>
+<h2>📊 6艇データ入力</h2>
 
-<p class="gold">AIデータ分析機能</p>
+<p class="note">展示順位・モーター評価・選手評価を入力。評価は1〜6で、1が最高です。</p>
 
-<p style="font-size:13px;color:#aaa;line-height:1.8">
+<div id="boats"></div>
 
-モーター・展示・選手コメント・当地成績などを分析する機能を今後追加予定。
+</div>
 
-</p>
+<button onclick="analyze()">🔥 AI分析スタート 🔥</button>
 
-<span class="tag">AI分析機能 開発準備中</span>
+<div class="panel result" id="result">
+
+<h2>🏆 AI分析結果</h2>
+
+<div id="raceTitle" class="note"></div>
+
+<div id="ranking"></div>
+
+<h2 style="margin-top:20px">🎯 買い目候補</h2>
+
+<div id="picks" class="pick"></div>
+
+<p class="note">入力データをもとにした参考評価です。実際の着順や的中を保証するものではありません。</p>
 
 </div>
 
 </main>
 
-<footer>
-
-YUTAKA BOAT AI<br>
-
-© 2026 YUTAKA BOAT AI
-
-</footer>
+<footer>YUTAKA BOAT AI © 2026</footer>
 
 <script>
 
-function makePreview(){
+const area=document.getElementById("boats");
 
-<<<<<<< HEAD
-=======
-const venue=document.getElementById('venue').value;
+for(let i=1;i<=6;i++){
 
-const race=document.getElementById('race').value;
+area.innerHTML+=`
 
-const closing=document.getElementById('closing').value;
+<div class="boat">
 
-const main=document.getElementById('mainline').value;
+<div class="boat-title">${i}号艇</div>
 
-const target=document.getElementById('target').value;
+<div class="grid">
 
-const result=`🔥🔥🔥 ${venue}激アツ勝負！！🔥🔥🔥
+<div><label>展示順位</label><input id="e${i}" type="number" min="1" max="6" value="${i}"></div>
 
-💰 yutakaの競艇予想 💰
+<div><label>モーター評価</label><input id="m${i}" type="number" min="1" max="6" value="3"></div>
 
-🏁 ${venue}${race}
+<div><label>選手評価</label><input id="r${i}" type="number" min="1" max="6" value="3"></div>
 
-⏰ 締切 ${closing}
+</div>
 
-【🔥 本線 🔥】
-
-${main || '未入力'}
-
-【💣 狙い 💣】
-
-${target || '未入力'}
-
-🔥 展開を読んで勝負！！`;
-
-document.getElementById('preview').textContent=result;
+</div>`;
 
 }
 
-function copyPreview(){
+function analyze(){
 
-const text=document.getElementById('preview').textContent;
+let data=[];
 
-if(!text || text==='ここに予想投稿が表示されます。'){
+for(let i=1;i<=6;i++){
 
-alert('先に予想を作成してください');
+let e=Number(document.getElementById("e"+i).value);
+
+let m=Number(document.getElementById("m"+i).value);
+
+let r=Number(document.getElementById("r"+i).value);
+
+if(!e||!m||!r||e>6||m>6||r>6||e<1||m<1||r<1){
+
+alert("各項目に1〜6を入力してください");
 
 return;
 
 }
 
-if(navigator.clipboard){
+let score=(7-e)*0.4+(7-m)*0.3+(7-r)*0.3;
 
-navigator.clipboard.writeText(text).then(()=>alert('コピーしました！')).catch(()=>alert('コピーできませんでした'));
-
-}else{
-
-alert('このブラウザではコピーできません');
+data.push({boat:i,score:score});
 
 }
 
-}
+data.sort((a,b)=>b.score-a.score);
 
-</script>// 保存機能
+let top=data.slice(0,3);
 
-const saveButton = document.createElement('button');
+document.getElementById("raceTitle").textContent=
 
-saveButton.textContent = 'この予想を保存';
+document.getElementById("venue").value+" "+document.getElementById("race").value+
 
-const previewBox = document.getElementById('preview');
+" ／ 締切 "+(document.getElementById("closing").value||"未入力");
 
-const previewSection = previewBox.parentElement;
+document.getElementById("ranking").innerHTML=data.map((x,i)=>
 
-previewSection.appendChild(saveButton);
+`<div class="rank"><span>${i+1}位　${x.boat}号艇</span><span class="num">${x.score.toFixed(1)}点</span></div>`
 
-const savedArea = document.createElement('div');
+).join("");
 
-savedArea.style.marginTop = '18px';
+let a=top[0].boat,b=top[1].boat,c=top[2].boat;
 
-savedArea.innerHTML = '<h2>📚 保存した予想</h2><div id="savedList"></div>';
+document.getElementById("picks").innerHTML=
 
-previewSection.appendChild(savedArea);
+`本線　${a}-${b}-${c}<br>`+
 
-function getSavedPredictions() {
+`　　　${a}-${c}-${b}<br>`+
 
-  try {
+`　　　${b}-${a}-${c}<br>`+
 
-    return JSON.parse(localStorage.getItem('yutakaSavedPredictions') || '[]');
+`狙い　${a}-${b}-全<br>`+
 
-  } catch(e) {
+`　　　${a}-${c}-全`;
 
-    return [];
+document.getElementById("result").style.display="block";
 
-  }
-
-}
-
-function showSavedPredictions() {
-
-  const list = document.getElementById('savedList');
-
-  const items = getSavedPredictions();
-
-  list.innerHTML = '';
-
-  if (!items.length) {
-
-    list.textContent = '保存した予想はありません。';
-
-    return;
-
-  }
-
-  items.forEach((item, index) => {
-
-    const card = document.createElement('div');
-
-    card.style.cssText = 'background:#080d14;border:1px solid #414957;border-radius:8px;padding:12px;margin:10px 0;';
-
-    const pre = document.createElement('div');
-
-    pre.style.whiteSpace = 'pre-wrap';
-
-    pre.textContent = item.text;
-
-    const load = document.createElement('button');
-
-    load.textContent = 'この予想を呼び出す';
-
-    load.onclick = () => {
-
-      document.getElementById('venue').value = item.venue;
-
-      document.getElementById('race').value = item.race;
-
-      document.getElementById('closing').value = item.closing;
-
-      document.getElementById('mainline').value = item.main;
-
-      document.getElementById('target').value = item.target;
-
-      previewBox.textContent = item.text;
-
-    };
-
-    const del = document.createElement('button');
-
-    del.textContent = '削除';
-
-    del.style.background = '#7a3030';
-
-    del.onclick = () => {
-
-      const current = getSavedPredictions();
-
-      current.splice(index, 1);
-
-      localStorage.setItem('yutakaSavedPredictions', JSON.stringify(current));
-
-      showSavedPredictions();
-
-    };
-
-    card.appendChild(pre);
-
-    card.appendChild(load);
-
-    card.appendChild(del);
-
-    list.appendChild(card);
-
-  });
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
 
 }
 
-saveButton.onclick = () => {
-
-  const text = previewBox.textContent;
-
-  if (!text || text === 'ここに予想投稿が表示されます。') {
-
-    alert('先に予想を作成してください');
-
-    return;
-
-  }
-
-  const items = getSavedPredictions();
-
-  items.unshift({
-
-    venue: document.getElementById('venue').value,
-
-    race: document.getElementById('race').value,
-
-    closing: document.getElementById('closing').value,
-
-    main: document.getElementById('mainline').value,
-
-    target: document.getElementById('target').value,
-
-    text
-
-  });
-
-  localStorage.setItem('yutakaSavedPredictions', JSON.stringify(items));
-
-  showSavedPredictions();
-
-  alert('予想を保存しました！');
-
-};
-
-showSavedPredictions();
+</script>
 
 </body>
 
