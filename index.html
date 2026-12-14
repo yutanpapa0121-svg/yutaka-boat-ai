@@ -16,43 +16,49 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#080d18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
+body{margin:0;background:#080d18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 
-header{padding:28px 16px;text-align:center;background:linear-gradient(135deg,#101d35,#080d18);border-bottom:1px solid #263957}
+header{text-align:center;padding:26px 12px;background:linear-gradient(130deg,#172b4b,#080d18);border-bottom:2px solid #c99b38}
 
-h1{margin:0;color:#f5c75e;font-size:27px;letter-spacing:2px}
+h1{color:#ffd36b;font-size:26px;margin:0}
 
-.sub{color:#9eb0ca;font-size:12px;margin-top:8px}
+.sub{color:#aabbd3;font-size:11px;margin-top:8px;letter-spacing:2px}
 
-main{max-width:650px;margin:auto;padding:16px}
+main{max-width:700px;margin:auto;padding:14px}
 
-.panel{background:#111b2d;border:1px solid #293b59;border-radius:14px;padding:16px;margin-bottom:16px}
+.panel{background:#121e31;border:1px solid #304360;border-radius:13px;padding:15px;margin-bottom:15px}
 
-h2{font-size:17px;color:#f5c75e;margin:0 0 14px}
+h2{font-size:17px;color:#ffd36b;margin:0 0 13px}
 
-label{display:block;color:#b8c7dc;font-size:12px;margin:10px 0 5px}
+label{display:block;font-size:12px;color:#b8c8dd;margin:9px 0 4px}
 
-input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #344968;background:#081222;color:white;font-size:16px}
+input,select{width:100%;padding:11px;background:#081323;border:1px solid #3a506f;border-radius:7px;color:white;font-size:16px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 
-.boat{background:#0b1424;padding:12px;border-radius:10px;margin:10px 0;border:1px solid #283a55}
+.boat{padding:12px;margin:12px 0;background:#0a1526;border:1px solid #2b405e;border-radius:10px}
 
-.boat-title{font-weight:bold;margin-bottom:8px}
+.boathead{font-size:18px;font-weight:bold;margin-bottom:8px}
 
-button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#e5ae38,#ffdf83);color:#17120a;font-size:17px;font-weight:bold;margin:8px 0}
+.boathead span{color:#ffd36b}
+
+button{width:100%;padding:15px;border:0;border-radius:9px;background:linear-gradient(90deg,#d9a536,#ffe18b);font-size:16px;font-weight:bold;margin:7px 0;color:#17120a}
+
+.secondary{background:#293c58;color:white}
 
 .result{display:none}
 
-.rank{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #293b59}
+.rank{display:flex;justify-content:space-between;padding:12px 5px;border-bottom:1px solid #304360}
 
-.num{font-size:20px;font-weight:bold;color:#f5c75e}
+.score{color:#ffd36b;font-weight:bold}
 
-.pick{font-size:18px;font-weight:bold;color:#fff;line-height:2}
+.pick{font-size:17px;line-height:2.1}
 
-.note{font-size:11px;color:#879ab5;line-height:1.7}
+.tag{color:#ffd36b;font-weight:bold}
 
-footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
+.small{font-size:11px;color:#92a5bf;line-height:1.7}
+
+footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 </style>
 
@@ -64,7 +70,7 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 <h1>🔥 YUTAKA BOAT AI 🔥</h1>
 
-<div class="sub">BOAT RACE ANALYSIS SYSTEM</div>
+<div class="sub">ADVANCED BOAT RACE ANALYSIS</div>
 
 </header>
 
@@ -86,7 +92,7 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 <option>徳山</option><option>住之江</option><option>尼崎</option>
 
-<option>びわこ</option><option>その他</option>
+<option>びわこ</option><option>児島</option><option>その他</option>
 
 </select>
 
@@ -94,7 +100,7 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 <div>
 
-<label>レース番号</label>
+<label>レース</label>
 
 <select id="race">
 
@@ -112,7 +118,7 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 </div>
 
-<label>締切予定時刻</label>
+<label>締切時刻</label>
 
 <input id="closing" type="time">
 
@@ -122,19 +128,21 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 <h2>📊 6艇データ入力</h2>
 
-<p class="note">展示順位・モーター評価・選手評価を入力。評価は1〜6で、1が最高です。</p>
+<p class="small">選手・当地・モーター・展示・スタートのデータを入力。空欄は評価から除外せず、標準値として扱います。</p>
 
 <div id="boats"></div>
 
 </div>
 
-<button onclick="analyze()">🔥 AI分析スタート 🔥</button>
+<button onclick="analyze()">🔥 AI総合分析スタート 🔥</button>
+
+<button class="secondary" onclick="resetData()">入力データをリセット</button>
 
 <div class="panel result" id="result">
 
-<h2>🏆 AI分析結果</h2>
+<h2>🏆 総合評価ランキング</h2>
 
-<div id="raceTitle" class="note"></div>
+<div id="title" class="small"></div>
 
 <div id="ranking"></div>
 
@@ -142,7 +150,11 @@ footer{text-align:center;color:#62738d;font-size:11px;padding:25px}
 
 <div id="picks" class="pick"></div>
 
-<p class="note">入力データをもとにした参考評価です。実際の着順や的中を保証するものではありません。</p>
+<h2 style="margin-top:20px">🔍 分析ポイント</h2>
+
+<div id="comment" class="small"></div>
+
+<p class="small">※入力データを使った独自の点数評価です。実際のAI予測や公式勝率ではなく、的中を保証するものではありません。</p>
 
 </div>
 
@@ -160,15 +172,33 @@ area.innerHTML+=`
 
 <div class="boat">
 
-<div class="boat-title">${i}号艇</div>
+<div class="boathead"><span>${i}号艇</span></div>
 
 <div class="grid">
 
-<div><label>展示順位</label><input id="e${i}" type="number" min="1" max="6" value="${i}"></div>
+<div><label>選手勝率</label><input id="w${i}" type="number" step="0.01" placeholder="例 6.50"></div>
 
-<div><label>モーター評価</label><input id="m${i}" type="number" min="1" max="6" value="3"></div>
+<div><label>当地勝率</label><input id="l${i}" type="number" step="0.01" placeholder="例 6.20"></div>
 
-<div><label>選手評価</label><input id="r${i}" type="number" min="1" max="6" value="3"></div>
+<div><label>モーター2連率（%）</label><input id="m${i}" type="number" step="0.1" placeholder="例 38.5"></div>
+
+<div><label>展示タイム（秒）</label><input id="e${i}" type="number" step="0.01" placeholder="例 6.75"></div>
+
+<div><label>スタートタイミング</label><input id="s${i}" type="number" step="0.01" placeholder="例 0.15"></div>
+
+<div><label>選手評価（1が最高）</label>
+
+<select id="r${i}">
+
+<option value="3">未評価</option><option value="1">1・非常に良い</option>
+
+<option value="2">2・良い</option><option value="3">3・普通</option>
+
+<option value="4">4・やや不安</option><option value="5">5・不安</option>
+
+<option value="6">6・厳しい</option>
+
+</select></div>
 
 </div>
 
@@ -176,65 +206,149 @@ area.innerHTML+=`
 
 }
 
+function value(id){
+
+return Number(document.getElementById(id).value);
+
+}
+
+function normalized(values,inverse){
+
+let valid=values.filter(v=>v!==null);
+
+if(valid.length===0)return values.map(()=>50);
+
+let min=Math.min(...valid),max=Math.max(...valid);
+
+return values.map(v=>{
+
+if(v===null)return 50;
+
+if(max===min)return 50;
+
+let n=(v-min)/(max-min)*100;
+
+return inverse?100-n:n;
+
+});
+
+}
+
 function analyze(){
 
-let data=[];
+let boats=[];
 
 for(let i=1;i<=6;i++){
 
-let e=Number(document.getElementById("e"+i).value);
+let w=document.getElementById("w"+i).value;
 
-let m=Number(document.getElementById("m"+i).value);
+let l=document.getElementById("l"+i).value;
 
-let r=Number(document.getElementById("r"+i).value);
+let m=document.getElementById("m"+i).value;
 
-if(!e||!m||!r||e>6||m>6||r>6||e<1||m<1||r<1){
+let e=document.getElementById("e"+i).value;
 
-alert("各項目に1〜6を入力してください");
+let s=document.getElementById("s"+i).value;
 
-return;
+if([w,l,m,e,s].some(x=>x!=="" && !Number.isFinite(Number(x)))){
 
-}
-
-let score=(7-e)*0.4+(7-m)*0.3+(7-r)*0.3;
-
-data.push({boat:i,score:score});
+alert("数字を正しく入力してください");return;
 
 }
 
-data.sort((a,b)=>b.score-a.score);
+boats.push({
 
-let top=data.slice(0,3);
+no:i,
 
-document.getElementById("raceTitle").textContent=
+w:w===""?null:Number(w),
+
+l:l===""?null:Number(l),
+
+m:m===""?null:Number(m),
+
+e:e===""?null:Number(e),
+
+s:s===""?null:Number(s),
+
+r:value("r"+i)
+
+});
+
+}
+
+if(boats.every(b=>b.w===null&&b.l===null&&b.m===null&&b.e===null&&b.s===null)){
+
+alert("データを1つ以上入力してください");return;
+
+}
+
+let W=normalized(boats.map(b=>b.w),false);
+
+let L=normalized(boats.map(b=>b.l),false);
+
+let M=normalized(boats.map(b=>b.m),false);
+
+let E=normalized(boats.map(b=>b.e),true);
+
+let S=normalized(boats.map(b=>b.s),true);
+
+boats.forEach((b,i)=>{
+
+let rating=(7-b.r)/6*100;
+
+b.score=W[i]*.20+L[i]*.15+M[i]*.20+E[i]*.20+S[i]*.15+rating*.10;
+
+});
+
+boats.sort((a,b)=>b.score-a.score);
+
+let a=boats[0].no,b=boats[1].no,c=boats[2].no,d=boats[3].no;
+
+document.getElementById("title").textContent=
 
 document.getElementById("venue").value+" "+document.getElementById("race").value+
 
 " ／ 締切 "+(document.getElementById("closing").value||"未入力");
 
-document.getElementById("ranking").innerHTML=data.map((x,i)=>
+document.getElementById("ranking").innerHTML=boats.map((x,i)=>
 
-`<div class="rank"><span>${i+1}位　${x.boat}号艇</span><span class="num">${x.score.toFixed(1)}点</span></div>`
+`<div class="rank"><span>${i+1}位　${x.no}号艇</span><span class="score">${x.score.toFixed(1)}点</span></div>`
 
 ).join("");
 
-let a=top[0].boat,b=top[1].boat,c=top[2].boat;
-
 document.getElementById("picks").innerHTML=
 
-`本線　${a}-${b}-${c}<br>`+
+`<span class="tag">本線</span><br>`+
 
-`　　　${a}-${c}-${b}<br>`+
+`${a}-${b}-${c}<br>${a}-${c}-${b}<br>${b}-${a}-${c}<br>`+
 
-`　　　${b}-${a}-${c}<br>`+
+`<span class="tag">狙い</span><br>`+
 
-`狙い　${a}-${b}-全<br>`+
+`${a}-${b}-${d}<br>${a}-${c}-${d}<br>`+
 
-`　　　${a}-${c}-全`;
+`${a}-${b}-全`;
+
+let gap=(boats[0].score-boats[1].score).toFixed(1);
+
+document.getElementById("comment").textContent=
+
+`最上位は${a}号艇。2位との差は${gap}点。展示・スタート・モーターなどの入力値を総合して順位を算出しました。データが少ない場合は評価の精度も下がります。`;
 
 document.getElementById("result").style.display="block";
 
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+}
+
+function resetData(){
+
+if(!confirm("入力したデータをすべて消しますか？"))return;
+
+document.querySelectorAll("input").forEach(x=>x.value="");
+
+document.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
+
+document.getElementById("result").style.display="none";
 
 }
 
