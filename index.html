@@ -889,5 +889,108 @@ yrUpdate();
 })();
 
 </script>
+
+
+<script>
+
+(function(){
+
+  const originalFetch = window.fetchRaceData;
+
+  window.fetchRaceData = async function(){
+
+    await originalFetch();
+
+    const boats = [];
+
+    for(let i=1;i<=6;i++){
+
+      const get = id => {
+
+        const v = document.getElementById(id+i).value;
+
+        return v === "" ? null : Number(v);
+
+      };
+
+      boats.push({
+
+        no:i,
+
+        w:get("w"),
+
+        l:get("l"),
+
+        m:get("m"),
+
+        e:get("e"),
+
+        s:get("s")
+
+      });
+
+    }
+
+    const metrics = [
+
+      ["w",0.25,false],
+
+      ["l",0.15,false],
+
+      ["m",0.25,false],
+
+      ["e",0.20,true],
+
+      ["s",0.15,true]
+
+    ];
+
+    boats.forEach(b=>b.score=0);
+
+    metrics.forEach(([key,weight,inverse])=>{
+
+      const values=boats.map(b=>b[key]);
+
+      const valid=values.filter(v=>v!==null);
+
+      if(!valid.length)return;
+
+      const min=Math.min(...valid);
+
+      const max=Math.max(...valid);
+
+      boats.forEach(b=>{
+
+        let v=b[key]===null?50:
+
+          max===min?50:
+
+          (b[key]-min)/(max-min)*100;
+
+        if(inverse && b[key]!==null)v=100-v;
+
+        b.score+=v*weight;
+
+      });
+
+    });
+
+    boats.sort((a,b)=>b.score-a.score);
+
+    boats.forEach((b,index)=>{
+
+      document.getElementById("r"+b.no).value=index+1;
+
+    });
+
+    setStatus(document.getElementById("status").textContent+
+
+      " ／ 選手評価も自動設定しました！");
+
+  };
+
+})();
+
+</script>
 </html>
 
