@@ -630,6 +630,82 @@ document.getElementById("picks").innerHTML=
 
 `<b style="color:#ff7777">💰 万舟狙い・穴 10点</b><br>${holes.join("<br>")}`;
 
+const ranked=[...boats].sort((x,y)=>y.score-x.score);
+
+const combos=[];
+
+for(let i=0;i<6;i++){
+
+  for(let j=0;j<6;j++){
+
+    for(let k=0;k<6;k++){
+
+      if(i===j||i===k||j===k) continue;
+
+      combos.push({
+
+        text:`${ranked[i].no}-${ranked[j].no}-${ranked[k].no}`,
+
+        i,j,k,
+
+        score:(5-i)*3+(5-j)*2+(5-k)
+
+      });
+
+    }
+
+  }
+
+}
+
+const used=new Set();
+
+function pick(list,count){
+
+  const result=[];
+
+  for(const p of list){
+
+    if(!used.has(p.text)&&result.length<count){
+
+      used.add(p.text);
+
+      result.push(p.text);
+
+    }
+
+  }
+
+  return result;
+
+}
+
+const main=pick([...combos].sort((a,b)=>b.score-a.score),8);
+
+const cover=pick(
+
+  [...combos].sort((a,b)=>b.score-a.score),7
+
+);
+
+const holes=pick(
+
+  [...combos].sort((a,b)=>
+
+    (a.i+a.j+a.k)-(b.i+b.j+b.k)
+
+  ).reverse(),10
+
+);
+
+document.getElementById("picks").innerHTML=
+
+`<b style="color:#ffd36b">🔥 本線 8点</b><br>${main.join("<br>")}<br><br>`+
+
+`<b style="color:#ffd36b">🎯 押さえ 7点</b><br>${cover.join("<br>")}<br><br>`+
+
+`<b style="color:#ff7777">💰 万舟狙い・穴 10点</b><br>${holes.join("<br>")}`;
+
 document.getElementById("comment").textContent=
 
 `総合1位は${a}号艇。2位との差は${(boats[0].score-boats[1].score).toFixed(1)}点。入力された選手勝率・当地勝率・モーター・展示・スタートを総合評価しました。`;
