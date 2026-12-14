@@ -602,5 +602,111 @@ setStatus("入力データをリセットしました。");
 
 </body>
 
+
+<section id="yutaka-record" style="background:#111827;color:white;padding:18px;margin:20px 0;border:1px solid #d4af37;border-radius:12px;">
+
+<h2 style="color:#f5c542;">🏆 YUTAKA 成績管理</h2>
+
+<p>レース名</p>
+
+<input id="yr-race" placeholder="例：唐津1R" style="width:100%;padding:12px;margin-bottom:10px;">
+
+<p>購入金額（円）</p>
+
+<input id="yr-buy" type="number" placeholder="例：1000" style="width:100%;padding:12px;margin-bottom:10px;">
+
+<p>払戻金額（円）※外れは0</p>
+
+<input id="yr-return" type="number" placeholder="例：2550" style="width:100%;padding:12px;margin-bottom:10px;">
+
+<button onclick="yrSave()" style="width:100%;padding:14px;background:#d4af37;color:black;font-weight:bold;border:0;border-radius:8px;">成績を記録する</button>
+
+<div style="margin-top:18px;">
+
+<p>記録レース数：<b id="yr-count">0</b></p>
+
+<p>的中率：<b id="yr-hit">0%</b></p>
+
+<p>総購入金額：<b id="yr-buytotal">0円</b></p>
+
+<p>総払戻金額：<b id="yr-returntotal">0円</b></p>
+
+<p>収支：<b id="yr-profit">0円</b></p>
+
+<p>回収率：<b id="yr-rate">0%</b></p>
+
+</div>
+
+</section>
+
+<script>
+
+function yrGet(){
+
+ return JSON.parse(localStorage.getItem("yutakaRecords")||"[]");
+
+}
+
+function yrUpdate(){
+
+ const a=yrGet();
+
+ const buy=a.reduce((s,x)=>s+x.buy,0);
+
+ const ret=a.reduce((s,x)=>s+x.ret,0);
+
+ const hit=a.filter(x=>x.ret>0).length;
+
+ document.getElementById("yr-count").textContent=a.length;
+
+ document.getElementById("yr-hit").textContent=(a.length?hit/a.length*100:0).toFixed(1)+"%";
+
+ document.getElementById("yr-buytotal").textContent=buy.toLocaleString()+"円";
+
+ document.getElementById("yr-returntotal").textContent=ret.toLocaleString()+"円";
+
+ document.getElementById("yr-profit").textContent=(ret-buy).toLocaleString()+"円";
+
+ document.getElementById("yr-rate").textContent=(buy?ret/buy*100:0).toFixed(1)+"%";
+
+}
+
+function yrSave(){
+
+ const race=document.getElementById("yr-race").value.trim();
+
+ const buy=Number(document.getElementById("yr-buy").value);
+
+ const ret=Number(document.getElementById("yr-return").value);
+
+ if(!race||buy<=0||ret<0||document.getElementById("yr-buy").value===""||document.getElementById("yr-return").value===""){
+
+  alert("レース名・購入金額・払戻金額を入力してください");
+
+  return;
+
+ }
+
+ const a=yrGet();
+
+ a.push({race,buy,ret});
+
+ localStorage.setItem("yutakaRecords",JSON.stringify(a));
+
+ document.getElementById("yr-race").value="";
+
+ document.getElementById("yr-buy").value="";
+
+ document.getElementById("yr-return").value="";
+
+ yrUpdate();
+
+ alert("成績を記録したで！");
+
+}
+
+yrUpdate();
+
+</script>
 </html>
 
