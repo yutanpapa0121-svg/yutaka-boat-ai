@@ -632,19 +632,35 @@ document.getElementById("picks").innerHTML=
 
 const ranked=[...boats].sort((x,y)=>y.score-x.score);
 
+
+
 const combos=[];
 
-for(let i=0;i<6;i++){
+// 1着候補は総合評価上位3艇を優先
 
-  for(let j=0;j<6;j++){
+const firstCandidates=ranked.slice(0,3);
 
-    for(let k=0;k<6;k++){
+for(let first of firstCandidates){
 
-      if(i===j||i===k||j===k) continue;
+  for(let second of ranked){
+
+    for(let third of ranked){
+
+      if(first.no===second.no ||
+
+         first.no===third.no ||
+
+         second.no===third.no) continue;
+
+      const i=ranked.indexOf(first);
+
+      const j=ranked.indexOf(second);
+
+      const k=ranked.indexOf(third);
 
       combos.push({
 
-        text:`${ranked[i].no}-${ranked[j].no}-${ranked[k].no}`,
+        text:`${first.no}-${second.no}-${third.no}`,
 
         i,j,k,
 
@@ -680,7 +696,11 @@ function pick(list,count){
 
 }
 
-const main=pick([...combos].sort((a,b)=>b.score-a.score),8);
+const main=pick(
+
+  [...combos].sort((a,b)=>b.score-a.score),8
+
+);
 
 const cover=pick(
 
@@ -692,14 +712,11 @@ const holes=pick(
 
   [...combos].sort((a,b)=>
 
-    (a.i+a.j+a.k)-(b.i+b.j+b.k)
+    (b.i+b.j+b.k)-(a.i+a.j+a.k)
 
-  ).reverse(),10
+  ),10
 
 );
-
-document.getElementById("picks").innerHTML=
-
 `<b style="color:#ffd36b">🔥 本線 8点</b><br>${main.join("<br>")}<br><br>`+
 
 `<b style="color:#ffd36b">🎯 押さえ 7点</b><br>${cover.join("<br>")}<br><br>`+
