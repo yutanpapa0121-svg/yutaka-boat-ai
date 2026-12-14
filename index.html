@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>YUTAKA BOAT AI</title>
 
@@ -18,7 +18,7 @@
 
 body{margin:0;background:#080d18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 
-header{text-align:center;padding:26px 12px;background:linear-gradient(130deg,#172b4b,#080d18);border-bottom:2px solid #c99b38}
+header{text-align:center;padding:25px 12px;background:linear-gradient(130deg,#172b4b,#080d18);border-bottom:2px solid #c99b38}
 
 h1{color:#ffd36b;font-size:26px;margin:0}
 
@@ -38,15 +38,11 @@ input,select{width:100%;padding:11px;background:#081323;border:1px solid #3a506f
 
 .boat{padding:12px;margin:12px 0;background:#0a1526;border:1px solid #2b405e;border-radius:10px}
 
-.boathead{font-size:18px;font-weight:bold;margin-bottom:8px}
-
-.boathead span{color:#ffd36b}
+.boathead{font-size:17px;font-weight:bold;color:#ffd36b;margin-bottom:8px}
 
 button{width:100%;padding:15px;border:0;border-radius:9px;background:linear-gradient(90deg,#d9a536,#ffe18b);font-size:16px;font-weight:bold;margin:7px 0;color:#17120a}
 
 .secondary{background:#293c58;color:white}
-
-.result{display:none}
 
 .rank{display:flex;justify-content:space-between;padding:12px 5px;border-bottom:1px solid #304360}
 
@@ -54,9 +50,11 @@ button{width:100%;padding:15px;border:0;border-radius:9px;background:linear-grad
 
 .pick{font-size:17px;line-height:2.1}
 
-.tag{color:#ffd36b;font-weight:bold}
-
 .small{font-size:11px;color:#92a5bf;line-height:1.7}
+
+.status{padding:10px;border-radius:8px;background:#0a1526;color:#ffd36b;font-size:12px;margin-top:10px;line-height:1.6}
+
+.result{display:none}
 
 footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
@@ -70,7 +68,7 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 <h1>🔥 YUTAKA BOAT AI 🔥</h1>
 
-<div class="sub">ADVANCED BOAT RACE ANALYSIS</div>
+<div class="sub">AUTOMATIC BOAT RACE ANALYSIS</div>
 
 </header>
 
@@ -78,21 +76,67 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 <div class="panel">
 
-<h2>🏁 レース情報</h2>
+<h2>🏁 レース選択</h2>
+
+<label>開催日</label>
+
+<input id="date" type="date">
 
 <div class="grid">
 
 <div>
 
-<label>開催場</label>
+<label>競艇場</label>
 
 <select id="venue">
 
-<option>三国</option><option>鳴門</option><option>唐津</option>
+<option value="1">桐生</option>
 
-<option>徳山</option><option>住之江</option><option>尼崎</option>
+<option value="2">戸田</option>
 
-<option>びわこ</option><option>児島</option><option>その他</option>
+<option value="3">江戸川</option>
+
+<option value="4">平和島</option>
+
+<option value="5">多摩川</option>
+
+<option value="6">浜名湖</option>
+
+<option value="7">蒲郡</option>
+
+<option value="8">常滑</option>
+
+<option value="9">津</option>
+
+<option value="10">三国</option>
+
+<option value="11">びわこ</option>
+
+<option value="12">住之江</option>
+
+<option value="13">尼崎</option>
+
+<option value="14">鳴門</option>
+
+<option value="15">丸亀</option>
+
+<option value="16">児島</option>
+
+<option value="17">宮島</option>
+
+<option value="18">徳山</option>
+
+<option value="19">下関</option>
+
+<option value="20">若松</option>
+
+<option value="21">芦屋</option>
+
+<option value="22">福岡</option>
+
+<option value="23">唐津</option>
+
+<option value="24">大村</option>
 
 </select>
 
@@ -100,17 +144,21 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 <div>
 
-<label>レース</label>
+<label>レース番号</label>
 
 <select id="race">
 
-<option>1R</option><option>2R</option><option>3R</option>
+<option value="1">1R</option><option value="2">2R</option>
 
-<option>4R</option><option>5R</option><option>6R</option>
+<option value="3">3R</option><option value="4">4R</option>
 
-<option>7R</option><option>8R</option><option>9R</option>
+<option value="5">5R</option><option value="6">6R</option>
 
-<option>10R</option><option>11R</option><option>12R</option>
+<option value="7">7R</option><option value="8">8R</option>
+
+<option value="9">9R</option><option value="10">10R</option>
+
+<option value="11">11R</option><option value="12">12R</option>
 
 </select>
 
@@ -118,17 +166,17 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 </div>
 
-<label>締切時刻</label>
+<button onclick="fetchRaceData()">📥 レース情報を自動取得</button>
 
-<input id="closing" type="time">
+<div id="status" class="status">開催日・競艇場・レースを選んで取得してください。</div>
 
 </div>
 
 <div class="panel">
 
-<h2>📊 6艇データ入力</h2>
+<h2>📊 6艇データ</h2>
 
-<p class="small">選手・当地・モーター・展示・スタートのデータを入力。空欄は評価から除外せず、標準値として扱います。</p>
+<p class="small">自動取得できた項目は入力されます。取得できない項目は手入力できます。</p>
 
 <div id="boats"></div>
 
@@ -154,7 +202,13 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 <div id="comment" class="small"></div>
 
-<p class="small">※入力データを使った独自の点数評価です。実際のAI予測や公式勝率ではなく、的中を保証するものではありません。</p>
+<p class="small">※入力データを使った独自の点数評価です。的中を保証するものではありません。購入前に公式情報を確認してください。</p>
+
+</div>
+
+<div class="panel">
+
+<p class="small">データ提供：<a href="https://boatraceopenapi.github.io/" target="_blank" style="color:#ffd36b">Boatrace Open API</a>（非公式データ）。公式情報と照合してご利用ください。</p>
 
 </div>
 
@@ -164,6 +218,22 @@ footer{text-align:center;color:#657994;font-size:11px;padding:20px}
 
 <script>
 
+const stadiumNames={
+
+1:"桐生",2:"戸田",3:"江戸川",4:"平和島",
+
+5:"多摩川",6:"浜名湖",7:"蒲郡",8:"常滑",
+
+9:"津",10:"三国",11:"びわこ",12:"住之江",
+
+13:"尼崎",14:"鳴門",15:"丸亀",16:"児島",
+
+17:"宮島",18:"徳山",19:"下関",20:"若松",
+
+21:"芦屋",22:"福岡",23:"唐津",24:"大村"
+
+};
+
 const area=document.getElementById("boats");
 
 for(let i=1;i<=6;i++){
@@ -172,29 +242,35 @@ area.innerHTML+=`
 
 <div class="boat">
 
-<div class="boathead"><span>${i}号艇</span></div>
+<div class="boathead" id="name${i}">${i}号艇</div>
 
 <div class="grid">
 
-<div><label>選手勝率</label><input id="w${i}" type="number" step="0.01" placeholder="例 6.50"></div>
+<div><label>選手勝率</label><input id="w${i}" type="number" step=".01" placeholder="自動取得"></div>
 
-<div><label>当地勝率</label><input id="l${i}" type="number" step="0.01" placeholder="例 6.20"></div>
+<div><label>当地勝率</label><input id="l${i}" type="number" step=".01" placeholder="自動取得"></div>
 
-<div><label>モーター2連率（%）</label><input id="m${i}" type="number" step="0.1" placeholder="例 38.5"></div>
+<div><label>モーター2連率（%）</label><input id="m${i}" type="number" step=".1" placeholder="自動取得"></div>
 
-<div><label>展示タイム（秒）</label><input id="e${i}" type="number" step="0.01" placeholder="例 6.75"></div>
+<div><label>展示タイム（秒）</label><input id="e${i}" type="number" step=".01" placeholder="自動取得"></div>
 
-<div><label>スタートタイミング</label><input id="s${i}" type="number" step="0.01" placeholder="例 0.15"></div>
+<div><label>スタートタイミング</label><input id="s${i}" type="number" step=".01" placeholder="自動取得"></div>
 
 <div><label>選手評価（1が最高）</label>
 
 <select id="r${i}">
 
-<option value="3">未評価</option><option value="1">1・非常に良い</option>
+<option value="3">未評価</option>
 
-<option value="2">2・良い</option><option value="3">3・普通</option>
+<option value="1">1・非常に良い</option>
 
-<option value="4">4・やや不安</option><option value="5">5・不安</option>
+<option value="2">2・良い</option>
+
+<option value="3">3・普通</option>
+
+<option value="4">4・やや不安</option>
+
+<option value="5">5・不安</option>
 
 <option value="6">6・厳しい</option>
 
@@ -206,19 +282,195 @@ area.innerHTML+=`
 
 }
 
-function value(id){
+function setStatus(message){
 
-return Number(document.getElementById(id).value);
+document.getElementById("status").textContent=message;
+
+}
+
+function setField(id,value){
+
+if(value!==null&&value!==undefined&&Number.isFinite(Number(value))){
+
+document.getElementById(id).value=value;
+
+}
+
+}
+
+function localDate(){
+
+const d=new Date();
+
+const y=d.getFullYear();
+
+const m=String(d.getMonth()+1).padStart(2,"0");
+
+const day=String(d.getDate()).padStart(2,"0");
+
+return `${y}-${m}-${day}`;
+
+}
+
+document.getElementById("date").value=localDate();
+
+async function fetchRaceData(){
+
+const date=document.getElementById("date").value;
+
+const stadium=document.getElementById("venue").value;
+
+const race=document.getElementById("race").value;
+
+if(!date){setStatus("開催日を選んでください。");return;}
+
+const parts=date.split("-");
+
+const year=parts[0];
+
+const dateKey=parts.join("");
+
+const url=`https://boatraceopenapi.github.io/api/v1/${year}/${dateKey}.json`;
+
+const cacheKey="yutaka_boat_"+dateKey;
+
+let data=null;
+
+setStatus("レース情報を取得中です…");
+
+try{
+
+const saved=localStorage.getItem(cacheKey);
+
+if(saved){
+
+const cache=JSON.parse(saved);
+
+if(Date.now()-cache.time<30*60*1000){
+
+data=cache.data;
+
+}
+
+}
+
+}catch(e){}
+
+try{
+
+if(!data){
+
+const response=await fetch(url);
+
+if(!response.ok){
+
+throw new Error("データがまだ公開されていないか、取得できません。");
+
+}
+
+data=await response.json();
+
+try{
+
+localStorage.setItem(cacheKey,JSON.stringify({
+
+time:Date.now(),data:data
+
+}));
+
+}catch(e){}
+
+}
+
+const raceData=data?.programs?.stadiums?.[stadium]?.races?.[race];
+
+if(!raceData){
+
+setStatus("この競艇場・レースのデータが見つかりません。開催日やレース番号を確認してください。");
+
+return;
+
+}
+
+const racers=raceData.racers||{};
+
+const preview=(raceData.preview&&raceData.preview.racers)||{};
+
+let count=0;
+
+for(let i=1;i<=6;i++){
+
+const r=racers[String(i)];
+
+const p=preview[String(i)];
+
+if(!r)continue;
+
+document.getElementById("name"+i).textContent=
+
+`${i}号艇　${r.name||"選手名未取得"}`;
+
+setField("w"+i,r.national_win_rate);
+
+setField("l"+i,r.local_win_rate);
+
+setField("m"+i,r.motor_top_2_percent);
+
+if(p){
+
+setField("e"+i,p.exhibition_time);
+
+if(p.start_timing!==null&&p.start_timing>=0){
+
+setField("s"+i,p.start_timing);
+
+}
+
+}else if(r.average_start_timing!==null){
+
+setField("s"+i,r.average_start_timing);
+
+}
+
+count++;
+
+}
+
+if(raceData.closed_at){
+
+const time=raceData.closed_at.slice(11,16);
+
+document.getElementById("status").textContent=
+
+`${stadiumNames[stadium]} ${race}R 取得完了！ 締切 ${time} ／ ${count}艇`;
+
+}else{
+
+setStatus(`${stadiumNames[stadium]} ${race}R のデータを取得しました。${count}艇分を確認してください。`);
+
+}
+
+document.getElementById("title").textContent=
+
+`${date}　${stadiumNames[stadium]} ${race}R　${raceData.title||""}`;
+
+}catch(error){
+
+setStatus("取得できませんでした。通信状態を確認するか、時間をおいて再度お試しください。");
+
+console.error(error);
+
+}
 
 }
 
 function normalized(values,inverse){
 
-let valid=values.filter(v=>v!==null);
+const valid=values.filter(v=>v!==null);
 
 if(valid.length===0)return values.map(()=>50);
 
-let min=Math.min(...valid),max=Math.max(...valid);
+const min=Math.min(...valid),max=Math.max(...valid);
 
 return values.map(v=>{
 
@@ -226,7 +478,7 @@ if(v===null)return 50;
 
 if(max===min)return 50;
 
-let n=(v-min)/(max-min)*100;
+const n=(v-min)/(max-min)*100;
 
 return inverse?100-n:n;
 
@@ -240,17 +492,17 @@ let boats=[];
 
 for(let i=1;i<=6;i++){
 
-let w=document.getElementById("w"+i).value;
+const ids=["w","l","m","e","s"];
 
-let l=document.getElementById("l"+i).value;
+const vals=ids.map(id=>{
 
-let m=document.getElementById("m"+i).value;
+const v=document.getElementById(id+i).value;
 
-let e=document.getElementById("e"+i).value;
+return v===""?null:Number(v);
 
-let s=document.getElementById("s"+i).value;
+});
 
-if([w,l,m,e,s].some(x=>x!=="" && !Number.isFinite(Number(x)))){
+if(vals.some(v=>v!==null&&!Number.isFinite(v))){
 
 alert("数字を正しく入力してください");return;
 
@@ -258,57 +510,47 @@ alert("数字を正しく入力してください");return;
 
 boats.push({
 
-no:i,
+no:i,w:vals[0],l:vals[1],m:vals[2],
 
-w:w===""?null:Number(w),
+e:vals[3],s:vals[4],
 
-l:l===""?null:Number(l),
-
-m:m===""?null:Number(m),
-
-e:e===""?null:Number(e),
-
-s:s===""?null:Number(s),
-
-r:value("r"+i)
+r:Number(document.getElementById("r"+i).value)
 
 });
 
 }
 
-if(boats.every(b=>b.w===null&&b.l===null&&b.m===null&&b.e===null&&b.s===null)){
+if(boats.every(b=>[b.w,b.l,b.m,b.e,b.s].every(v=>v===null))){
 
-alert("データを1つ以上入力してください");return;
+alert("先にレース情報を取得するか、データを入力してください。");
+
+return;
 
 }
 
-let W=normalized(boats.map(b=>b.w),false);
+const W=normalized(boats.map(b=>b.w),false);
 
-let L=normalized(boats.map(b=>b.l),false);
+const L=normalized(boats.map(b=>b.l),false);
 
-let M=normalized(boats.map(b=>b.m),false);
+const M=normalized(boats.map(b=>b.m),false);
 
-let E=normalized(boats.map(b=>b.e),true);
+const E=normalized(boats.map(b=>b.e),true);
 
-let S=normalized(boats.map(b=>b.s),true);
+const S=normalized(boats.map(b=>b.s),true);
 
 boats.forEach((b,i)=>{
 
-let rating=(7-b.r)/6*100;
+const rating=(7-b.r)/6*100;
 
-b.score=W[i]*.20+L[i]*.15+M[i]*.20+E[i]*.20+S[i]*.15+rating*.10;
+b.score=W[i]*.20+L[i]*.15+M[i]*.20+
+
+E[i]*.20+S[i]*.15+rating*.10;
 
 });
 
 boats.sort((a,b)=>b.score-a.score);
 
-let a=boats[0].no,b=boats[1].no,c=boats[2].no,d=boats[3].no;
-
-document.getElementById("title").textContent=
-
-document.getElementById("venue").value+" "+document.getElementById("race").value+
-
-" ／ 締切 "+(document.getElementById("closing").value||"未入力");
+const a=boats[0].no,b=boats[1].no,c=boats[2].no,d=boats[3].no;
 
 document.getElementById("ranking").innerHTML=boats.map((x,i)=>
 
@@ -318,21 +560,17 @@ document.getElementById("ranking").innerHTML=boats.map((x,i)=>
 
 document.getElementById("picks").innerHTML=
 
-`<span class="tag">本線</span><br>`+
+`<b style="color:#ffd36b">本線</b><br>`+
 
 `${a}-${b}-${c}<br>${a}-${c}-${b}<br>${b}-${a}-${c}<br>`+
 
-`<span class="tag">狙い</span><br>`+
+`<b style="color:#ffd36b">狙い</b><br>`+
 
-`${a}-${b}-${d}<br>${a}-${c}-${d}<br>`+
-
-`${a}-${b}-全`;
-
-let gap=(boats[0].score-boats[1].score).toFixed(1);
+`${a}-${b}-${d}<br>${a}-${c}-${d}<br>${a}-${b}-全`;
 
 document.getElementById("comment").textContent=
 
-`最上位は${a}号艇。2位との差は${gap}点。展示・スタート・モーターなどの入力値を総合して順位を算出しました。データが少ない場合は評価の精度も下がります。`;
+`総合1位は${a}号艇。2位との差は${(boats[0].score-boats[1].score).toFixed(1)}点。入力された選手勝率・当地勝率・モーター・展示・スタートを総合評価しました。`;
 
 document.getElementById("result").style.display="block";
 
@@ -342,13 +580,21 @@ document.getElementById("result").scrollIntoView({behavior:"smooth"});
 
 function resetData(){
 
-if(!confirm("入力したデータをすべて消しますか？"))return;
+if(!confirm("入力データをすべて消しますか？"))return;
 
-document.querySelectorAll("input").forEach(x=>x.value="");
+document.querySelectorAll('input[type="number"]').forEach(x=>x.value="");
 
-document.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
+for(let i=1;i<=6;i++){
+
+document.getElementById("name"+i).textContent=i+"号艇";
+
+document.getElementById("r"+i).selectedIndex=0;
+
+}
 
 document.getElementById("result").style.display="none";
+
+setStatus("入力データをリセットしました。");
 
 }
 
@@ -357,3 +603,4 @@ document.getElementById("result").style.display="none";
 </body>
 
 </html>
+
