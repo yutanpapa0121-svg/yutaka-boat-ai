@@ -776,5 +776,118 @@ function yrSave(){
 yrUpdate();
 
 </script>
+ 
+
+<script>
+
+(function(){
+
+ const section=document.getElementById("yutaka-record");
+
+ const race=document.getElementById("yr-race");
+
+ const picks=document.getElementById("picks");
+
+ const title=document.getElementById("title");
+
+ if(!section||!race||!picks||!title)return;
+
+ const heading=document.createElement("h3");
+
+ heading.textContent="🎯 今回の予想を記録";
+
+ heading.style.color="#f5c542";
+
+ const send=document.createElement("button");
+
+ send.textContent="📥 今回の予想を入力する";
+
+ const pickBox=document.createElement("textarea");
+
+ pickBox.id="yr-picks";
+
+ pickBox.placeholder="予想買い目";
+
+ pickBox.readOnly=true;
+
+ pickBox.style.cssText="width:100%;min-height:75px;padding:10px;background:#081323;color:white;border:1px solid #3a506f;border-radius:7px;";
+
+ race.parentNode.insertBefore(heading,race);
+
+ race.parentNode.insertBefore(send,race);
+
+ race.parentNode.insertBefore(pickBox,race);
+
+ send.onclick=function(){
+
+  if(!picks.innerText.trim()){
+
+   alert("先にAI総合分析をしてください。");
+
+   return;
+
+  }
+
+  race.value=title.textContent.trim();
+
+  pickBox.value=picks.innerText.trim();
+
+  alert("レース名と買い目を入力したで！");
+
+ };
+
+ const originalSave=window.yrSave;
+
+ window.yrSave=function(){
+
+  const before=JSON.parse(localStorage.getItem("yutakaRecords")||"[]").length;
+
+  originalSave();
+
+  const records=JSON.parse(localStorage.getItem("yutakaRecords")||"[]");
+
+  if(records.length>before){
+
+   records[records.length-1].picks=pickBox.value;
+
+   localStorage.setItem("yutakaRecords",JSON.stringify(records));
+
+   pickBox.value="";
+
+   window.yrUpdate();
+
+  }
+
+ };
+
+ const originalUpdate=window.yrUpdate;
+
+ window.yrUpdate=function(){
+
+  originalUpdate();
+
+  const records=JSON.parse(localStorage.getItem("yutakaRecords")||"[]");
+
+  const cards=document.getElementById("yr-history").children;
+
+  records.forEach((item,i)=>{
+
+   if(item.picks&&cards[i]){
+
+    const p=document.createElement("p");
+
+    p.textContent="買い目："+item.picks;
+
+    cards[i].appendChild(p);
+
+   }
+
+  });
+
+ };
+
+})();
+
+</script>
 </html>
 
