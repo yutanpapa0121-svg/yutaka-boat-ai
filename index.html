@@ -1197,5 +1197,198 @@ for(let i=1;i<=6;i++){
 })();
 
 </script> 
+
+
+<script>
+
+window.analyze = function(){
+
+  const boats=[];
+
+  for(let i=1;i<=6;i++){
+
+    const get=id=>{
+
+      const v=document.getElementById(id+i).value;
+
+      return v===""?null:Number(v);
+
+    };
+
+    boats.push({
+
+      no:i,
+
+      w:get("w"),l:get("l"),m:get("m"),
+
+      e:get("e"),s:get("s"),
+
+      r:Number(document.getElementById("r"+i).value)
+
+    });
+
+  }
+
+  if(boats.every(b=>[b.w,b.l,b.m,b.e,b.s].every(v=>v===null))){
+
+    alert("先にレース情報を取得してください。");
+
+    return;
+
+  }
+
+  function norm(key,inverse){
+
+    const vals=boats.map(b=>b[key]);
+
+    const valid=vals.filter(v=>v!==null);
+
+    if(!valid.length)return vals.map(()=>50);
+
+    const min=Math.min(...valid),max=Math.max(...valid);
+
+    return vals.map(v=>{
+
+      if(v===null||max===min)return 50;
+
+      const n=(v-min)/(max-min)*100;
+
+      return inverse?100-n:n;
+
+    });
+
+  }
+
+  const W=norm("w",false);
+
+  const L=norm("l",false);
+
+  const M=norm("m",false);
+
+  const E=norm("e",true);
+
+  const S=norm("s",true);
+
+  const venue=Number(document.getElementById("venue").value);
+
+  const difficult=[2,3,4].includes(venue);
+
+  boats.forEach((b,i)=>{
+
+    const rating=(7-b.r)/6*100;
+
+    const laneBonus=difficult
+
+      ? [5,2,1,0,-1,-2][i]
+
+      : [12,5,1,-2,-5,-8][i];
+
+    b.score=
+
+      W[i]*.20+L[i]*.15+M[i]*.20+
+
+      E[i]*.20+S[i]*.15+rating*.10+
+
+      laneBonus;
+
+  });
+
+  const ranked=[...boats].sort((a,b)=>b.score-a.score);
+
+  const combos=[];
+
+  for(const first of ranked){
+
+    for(const second of ranked){
+
+      for(const third of ranked){
+
+        if(first.no===second.no||first.no===third.no||
+
+           second.no===third.no)continue;
+
+        const fi=ranked.indexOf(first);
+
+        const si=ranked.indexOf(second);
+
+        const ti=ranked.indexOf(third);
+
+        combos.push({
+
+          text:`${first.no}-${second.no}-${third.no}`,
+
+          fi,si,ti,
+
+          score:first.score*3+second.score*1.8+third.score
+
+        });
+
+      }
+
+    }
+
+  }
+
+  combos.sort((a,b)=>b.score-a.score);
+
+  const used=new Set();
+
+  function take(list,count){
+
+    const out=[];
+
+    for(const p of list){
+
+      if(!used.has(p.text)&&out.length<count){
+
+        used.add(p.text);
+
+        out.push(p.text);
+
+      }
+
+    }
+
+    return out;
+
+  }
+
+  const main=take(combos,8);
+
+  const cover=take(combos,7);
+
+  const holes=take(
+
+    combos.filter(p=>p.fi>=2),10
+
+  );
+
+  document.getElementById("picks").innerHTML=
+
+    `<b style="color:#ffd36b">🔥 本線 8点</b><br>${main.join("<br>")}<br><br>`+
+
+    `<b style="color:#ffd36b">🎯 押さえ 7点</b><br>${cover.join("<br>")}<br><br>`+
+
+    `<b style="color:#ff7777">💰 穴 10点</b><br>${holes.join("<br>")}`;
+
+  document.getElementById("ranking").innerHTML=
+
+    ranked.map((b,i)=>
+
+      `<div class="rank"><span>${i+1}位　${b.no}号艇</span><span class="score">${b.score.toFixed(1)}点</span></div>`
+
+    ).join("");
+
+  document.getElementById("comment").textContent=
+
+    `総合1位は${ranked[0].no}号艇。コース位置の有利さも加味した評価です。コース補正は簡易設定で、進入や風・波は未反映です。`;
+
+  document.getElementById("result").style.display="block";
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+};
+
+</script>
 </html>
 
