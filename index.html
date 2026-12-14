@@ -1166,5 +1166,36 @@ for(let i=1;i<=6;i++){
 }
 
 </script>
+ 
+
+<script>
+
+(function(){
+
+  const button=[...document.querySelectorAll("button")]
+
+    .find(b=>b.textContent.includes("AI総合分析スタート"));
+
+  if(!button)return;
+
+  button.addEventListener("click",function(){
+
+    const fields=document.querySelectorAll("input,select");
+
+    fields.forEach(el=>{
+
+      if(el.value==="未評価"){
+
+        el.selectedIndex=1;
+
+      }
+
+    });
+
+  });
+
+})();
+
+</script> 
 </html>
 
