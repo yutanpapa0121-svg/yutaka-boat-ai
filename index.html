@@ -232,7 +232,157 @@ alert('このブラウザではコピーできません');
 
 }
 
-</script>
+</script>// 保存機能
+
+const saveButton = document.createElement('button');
+
+saveButton.textContent = 'この予想を保存';
+
+const previewBox = document.getElementById('preview');
+
+const previewSection = previewBox.parentElement;
+
+previewSection.appendChild(saveButton);
+
+const savedArea = document.createElement('div');
+
+savedArea.style.marginTop = '18px';
+
+savedArea.innerHTML = '<h2>📚 保存した予想</h2><div id="savedList"></div>';
+
+previewSection.appendChild(savedArea);
+
+function getSavedPredictions() {
+
+  try {
+
+    return JSON.parse(localStorage.getItem('yutakaSavedPredictions') || '[]');
+
+  } catch(e) {
+
+    return [];
+
+  }
+
+}
+
+function showSavedPredictions() {
+
+  const list = document.getElementById('savedList');
+
+  const items = getSavedPredictions();
+
+  list.innerHTML = '';
+
+  if (!items.length) {
+
+    list.textContent = '保存した予想はありません。';
+
+    return;
+
+  }
+
+  items.forEach((item, index) => {
+
+    const card = document.createElement('div');
+
+    card.style.cssText = 'background:#080d14;border:1px solid #414957;border-radius:8px;padding:12px;margin:10px 0;';
+
+    const pre = document.createElement('div');
+
+    pre.style.whiteSpace = 'pre-wrap';
+
+    pre.textContent = item.text;
+
+    const load = document.createElement('button');
+
+    load.textContent = 'この予想を呼び出す';
+
+    load.onclick = () => {
+
+      document.getElementById('venue').value = item.venue;
+
+      document.getElementById('race').value = item.race;
+
+      document.getElementById('closing').value = item.closing;
+
+      document.getElementById('mainline').value = item.main;
+
+      document.getElementById('target').value = item.target;
+
+      previewBox.textContent = item.text;
+
+    };
+
+    const del = document.createElement('button');
+
+    del.textContent = '削除';
+
+    del.style.background = '#7a3030';
+
+    del.onclick = () => {
+
+      const current = getSavedPredictions();
+
+      current.splice(index, 1);
+
+      localStorage.setItem('yutakaSavedPredictions', JSON.stringify(current));
+
+      showSavedPredictions();
+
+    };
+
+    card.appendChild(pre);
+
+    card.appendChild(load);
+
+    card.appendChild(del);
+
+    list.appendChild(card);
+
+  });
+
+}
+
+saveButton.onclick = () => {
+
+  const text = previewBox.textContent;
+
+  if (!text || text === 'ここに予想投稿が表示されます。') {
+
+    alert('先に予想を作成してください');
+
+    return;
+
+  }
+
+  const items = getSavedPredictions();
+
+  items.unshift({
+
+    venue: document.getElementById('venue').value,
+
+    race: document.getElementById('race').value,
+
+    closing: document.getElementById('closing').value,
+
+    main: document.getElementById('mainline').value,
+
+    target: document.getElementById('target').value,
+
+    text
+
+  });
+
+  localStorage.setItem('yutakaSavedPredictions', JSON.stringify(items));
+
+  showSavedPredictions();
+
+  alert('予想を保存しました！');
+
+};
+
+showSavedPredictions();
 
 </body>
 
