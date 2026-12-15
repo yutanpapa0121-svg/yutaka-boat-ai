@@ -1,5 +1,3 @@
-
-
 const fs = require("fs");
 
 const API = "https://boatraceopenapi.github.io/api/v1/today.json";
@@ -38,13 +36,17 @@ function hasResult(result) {
 
   if (!result || typeof result !== "object") return false;
 
-  const racers = objectToArray(result.racers);
+  return objectToArray(result.racers).some(
 
-  return racers.some(r => Number(r.place_number) >= 1 && Number(r.place_number) <= 6);
+    r => Number(r.place_number) >= 1 &&
+
+         Number(r.place_number) <= 6
+
+  );
 
 }
 
-function normalizeRace(race, stadiumId, raceNo) {
+function normalizeRace(race, raceNo) {
 
   const racers = objectToArray(race.racers);
 
@@ -52,17 +54,25 @@ function normalizeRace(race, stadiumId, raceNo) {
 
   const previewByLane = new Map(
 
-    preview.map(r => [Number(r.entry_number || r.lane), r])
+    preview.map(r => [
+
+      Number(r.entry_number || r.lane),
+
+      r
+
+    ])
 
   );
 
   const merged = racers.map(r => {
 
-    const p = previewByLane.get(Number(r.entry_number || r.lane)) || {};
+    const lane = Number(r.entry_number || r.lane);
+
+    const p = previewByLane.get(lane) || {};
 
     return {
 
-      lane: Number(r.entry_number || r.lane),
+      lane,
 
       name: r.name || "選手名不明",
 
@@ -106,13 +116,13 @@ function normalizeRace(race, stadiumId, raceNo) {
 
     is_active: !completed && racers.length > 0,
 
-    status: completed ? "終了" : "開催中",
+    status: completed ? "終了" : "未終了",
 
     racers: merged,
 
     preview: race.preview || null,
 
-    result: result,
+    result,
 
     trifecta_result: result?.payouts?.trifecta || []
 
@@ -124,13 +134,17 @@ async function main() {
 
   const response = await fetch(API, {
 
-    headers: { "User-Agent": "YUTAKA-BOAT-AI" }
+    headers: {
+
+      "User-Agent": "YUTAKA-BOAT-AI"
+
+    }
 
   });
 
   if (!response.ok) {
 
-    throw new Error(`レースデータ取得失敗: HTTP ${response.status}`);
+    throw new Error(`データ取得失敗: HTTP ${response.status}`);
 
   }
 
@@ -156,7 +170,7 @@ async function main() {
 
       if (!race || typeof race !== "object") continue;
 
-      const normalized = normalizeRace(race, stadiumId, raceNo);
+      const normalized = normalizeRace(race, raceNo);
 
       if (normalized.racers.length > 0) {
 
@@ -166,23 +180,19 @@ async function main() {
 
     }
 
-    const activeRaces = races.filter(r => r.is_active);
+    // 開催中だけに絞らず、取得できたレースをすべて残す
 
-    if (activeRaces.length > 0) {
+    venues.push({
 
-      venues.push({
+      id: stadiumId,
 
-        id: stadiumId,
+      name: STADIUMS[stadiumId] || `競艇場${stadiumId}`,
 
-        name: STADIUMS[stadiumId] || `競艇場${stadiumId}`,
+      is_active: races.some(r => r.is_active),
 
-        is_active: true,
+      races
 
-        races: activeRaces
-
-      });
-
-    }
+    });
 
   }
 
@@ -208,7 +218,7 @@ async function main() {
 
     venue_stats: [],
 
-    message: "開催中レースの出走表・直前情報を取得しました"
+    message: "全国のレースデータを取得しました"
 
   };
 
@@ -224,9 +234,13 @@ async function main() {
 
   );
 
-  console.log(`開催場: ${venues.length}場`);
+  console.log(`取得競艇場: ${venues.length}場`);
 
-  console.log(`対象レース: ${venues.reduce((n, v) => n + v.races.length, 0)}レース`);
+  console.log(
+
+    `取得レース: ${venues.reduce((n, v) => n + v.races.length, 0)}レース`
+
+  );
 
 }
 
@@ -237,3 +251,4 @@ main().catch(error => {
   process.exit(1);
 
 });
+
