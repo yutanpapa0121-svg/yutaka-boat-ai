@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#080b10">
 
@@ -18,67 +18,73 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#080b10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
+body{margin:0;background:#080b10;color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}
 
-header{padding:22px 15px;text-align:center;background:linear-gradient(135deg,#101b2c,#080b10);border-bottom:1px solid #26364c}
+header{text-align:center;padding:22px 12px;background:linear-gradient(135deg,#172b45,#080b10);border-bottom:1px solid #34445b}
 
-h1{margin:0;color:#ffd45c;font-size:25px;letter-spacing:1px}
+h1{margin:0;color:#ffd45c;font-size:25px}
 
-header p{color:#aab6c8;font-size:12px;margin:8px 0 0}
+header p{font-size:11px;color:#aab8ca;margin:7px 0 0}
 
-main{max-width:850px;margin:auto;padding:14px}
+main{max-width:900px;margin:auto;padding:12px}
 
-.panel{background:#111a27;border:1px solid #29384b;border-radius:12px;padding:14px;margin-bottom:13px}
+.panel{background:#111b29;border:1px solid #293b51;border-radius:12px;padding:13px;margin-bottom:12px}
 
-h2{font-size:17px;margin:0 0 12px;color:#ffd45c}
+h2{font-size:16px;color:#ffd45c;margin:0 0 12px}
 
-select,button{font:inherit;border-radius:8px;padding:11px;border:1px solid #394b62;background:#182538;color:#fff}
+select,button{font:inherit;border:0;border-radius:8px;padding:11px}
 
-select{width:100%;margin-bottom:10px}
+select{width:100%;background:#24354a;color:white;margin-bottom:10px}
 
-button{cursor:pointer;background:#d69b24;color:#111;font-weight:bold;border:0}
+button{background:#e6ae35;color:#111;font-weight:bold}
 
-button.secondary{background:#26384e;color:#fff}
+button.secondary{background:#293d55;color:white}
 
 button:disabled{opacity:.5}
 
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.small{font-size:11px;color:#9aacc1}
 
-.row button{flex:1}
+.status{font-size:12px;color:#aab8ca;margin:8px 0}
 
-.muted{color:#9baabe;font-size:12px}
+.race{background:#0c1521;border:1px solid #34475f;border-radius:10px;padding:12px;margin:10px 0}
 
-.status{font-size:12px;color:#9baabe;margin-top:8px}
+.racehead{display:flex;justify-content:space-between;gap:8px;font-weight:bold;margin-bottom:10px}
 
-.race{border:1px solid #34445a;border-radius:10px;padding:12px;margin:9px 0;background:#0d1520}
+.tag{font-size:10px;background:#263b54;padding:4px 7px;border-radius:5px;color:#d9e4f2}
 
-.race-title{display:flex;justify-content:space-between;gap:8px;font-weight:bold;margin-bottom:10px}
+.boats{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
 
-.tag{font-size:11px;background:#26384e;padding:4px 7px;border-radius:5px;color:#cbd8e8}
+.boats th,.boats td{padding:7px 3px;text-align:center;border-bottom:1px solid #26384d}
 
-.pick{padding:9px;background:#172437;border-radius:7px;margin:7px 0}
+.boats th{color:#9fb2c9}
 
-.pick strong{color:#ffd45c}
+.lane{font-weight:bold;color:#ffd45c}
 
-.bet{font-size:19px;font-weight:bold;letter-spacing:1px;overflow-wrap:anywhere;margin:5px 0}
+.pick{background:#18283b;border-radius:8px;padding:10px;margin:8px 0}
 
-.copy{width:100%;margin-top:7px}
+.picktitle{font-size:12px;color:#ffd45c;font-weight:bold}
 
-.empty{text-align:center;color:#9baabe;padding:24px 8px}
+.bet{font-size:20px;font-weight:bold;letter-spacing:1px;margin:7px 0;overflow-wrap:anywhere}
 
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.copy{width:100%;margin-top:5px}
 
-.stat{background:#172437;padding:12px;border-radius:8px}
+.result{font-size:13px;color:#b9d5ff;margin-top:8px}
 
-.stat small{display:block;color:#9baabe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-.stat strong{font-size:20px;color:#ffd45c}
+.stat{background:#1a2b40;padding:12px;border-radius:8px}
 
-table{width:100%;border-collapse:collapse;font-size:12px}
+.stat small{display:block;color:#a5b6ca}
 
-td,th{padding:9px 5px;border-bottom:1px solid #29384b;text-align:center}
+.stat strong{font-size:19px;color:#ffd45c}
 
-footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
+.empty{text-align:center;color:#9aacc1;padding:22px 8px}
+
+table.stats{width:100%;font-size:12px;border-collapse:collapse}
+
+table.stats td,table.stats th{padding:8px 4px;text-align:center;border-bottom:1px solid #304258}
+
+footer{text-align:center;padding:20px;color:#708198;font-size:11px}
 
 </style>
 
@@ -90,7 +96,7 @@ footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
 
 <h1>🔥 YUTAKA BOAT AI 🔥</h1>
 
-<p>全国ボートレース予想・自動結果確認システム</p>
+<p>全国ボートレース・AI総合分析システム</p>
 
 </header>
 
@@ -98,31 +104,23 @@ footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
 
 <section class="panel">
 
-<h2>📡 レース情報</h2>
+<h2>📡 自動レースデータ</h2>
 
-<div class="row">
+<button class="secondary" id="reload">データ再読み込み</button>
 
-<button id="reload" class="secondary">データ再読み込み</button>
+<div class="status" id="status">データを確認しています...</div>
 
-<span id="updated" class="muted">データ確認中...</span>
-
-</div>
-
-<div id="status" class="status">自動データを読み込んでいます。</div>
+<div class="small" id="updated">最終更新：--</div>
 
 </section>
 
 <section class="panel">
 
-<h2>🏁 開催場を選択</h2>
+<h2>🏁 開催場・レース選択</h2>
 
-<select id="venue">
+<select id="venue"><option value="">開催場を読み込み中</option></select>
 
-<option value="">開催場を読み込み中...</option>
-
-</select>
-
-<div id="races"><div class="empty">データを読み込んでいます...</div></div>
+<div id="races"><div class="empty">データ読み込み中...</div></div>
 
 </section>
 
@@ -130,7 +128,7 @@ footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
 
 <h2>📊 全体成績</h2>
 
-<div class="stat-grid">
+<div class="grid">
 
 <div class="stat"><small>的中率</small><strong id="hitRate">--</strong></div>
 
@@ -138,19 +136,19 @@ footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
 
 <div class="stat"><small>購入金額</small><strong id="cost">--</strong></div>
 
-<div class="stat"><small>払戻金額</small><strong id="return">--</strong></div>
+<div class="stat"><small>払戻金額</small><strong id="returns">--</strong></div>
 
 </div>
 
-<p class="muted">本線・抑えを集計。穴は成績集計から除外します。</p>
+<p class="small">本線・抑えを集計。穴は成績集計から除外。</p>
 
 </section>
 
 <section class="panel">
 
-<h2>🏆 開催場別成績</h2>
+<h2>🏆 競艇場別成績</h2>
 
-<div id="venueStats" class="empty">成績データはまだありません。</div>
+<div id="venueStats" class="empty">成績データがありません。</div>
 
 </section>
 
@@ -162,251 +160,455 @@ footer{text-align:center;color:#68788d;font-size:11px;padding:20px}
 
 const DATA_URL="./data/auto-data.json";
 
-let data=null;
+let DATA=null;
 
 const $=id=>document.getElementById(id);
 
-const yen=n=>"¥"+Number(n||0).toLocaleString("ja-JP");
-
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-async function loadData(){
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
 
-  $("status").textContent="データを取得しています...";
+const yen=v=>"¥"+num(v).toLocaleString("ja-JP");
 
-  try{
+function allVenues(){
 
-    const res=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+ if(Array.isArray(DATA?.venues))return DATA.venues;
 
-    if(!res.ok)throw new Error("データファイルが見つかりません");
+ if(Array.isArray(DATA?.stadiums))return DATA.stadiums;
 
-    data=await res.json();
+ const s=DATA?.programs?.stadiums;
 
-    render();
+ if(s&&typeof s==="object")return Object.entries(s).map(([id,v])=>({...v,id:id,name:v.name||v.stadium_name||id}));
 
-    $("updated").textContent="更新："+new Date().toLocaleTimeString("ja-JP");
+ return [];
 
-    $("status").textContent="データを読み込みました。";
+}
 
-  }catch(e){
+function racesOf(v){
 
-    $("status").textContent="データ取得待ち："+e.message;
+ const r=v.races||v.programs||[];
 
-    $("races").innerHTML='<div class="empty">自動データがまだありません。<br>GitHub Actionsとデータファイルの設定を確認してください。</div>';
+ if(Array.isArray(r))return r;
+
+ if(r&&typeof r==="object")return Object.entries(r).map(([k,x])=>({...x,race_no:x.race_no||k}));
+
+ return [];
+
+}
+
+function ended(r){
+
+ const status=String(r.status||r.race_status||"").toLowerCase();
+
+ if(["終了","中止","返還","closed","finished","cancelled"].includes(status))return true;
+
+ if(r.is_active===false||r.finished===true||r.is_finished===true)return true;
+
+ return false;
+
+}
+
+function activeVenues(){
+
+ return allVenues().filter(v=>{
+
+  if(v.is_active===false||v.active===false||v開催===false)return false;
+
+  return racesOf(v).some(r=>!ended(r));
+
+ });
+
+}
+
+function venueLabel(v){return v.name||v.stadium_name||v.title||v.id||"開催場";}
+
+function raceNo(r){return r.race_no||r.number||r.no||r.race||"";}
+
+function getRacers(r){
+
+ let a=r.racers||r.boats||r.entries||r.players||r.preview?.racers||[];
+
+ if(!Array.isArray(a))return [];
+
+ return a.map((x,i)=>({
+
+  lane:num(x.lane||x.course||x.boat_no||i+1),
+
+  name:x.name||x.player_name||x.racer_name||"選手データなし",
+
+  national:num(x.national_win_rate||x.national_rate||x.win_rate),
+
+  local:num(x.local_win_rate||x.local_rate),
+
+  motor:num(x.motor_second_rate||x.motor_2_rate||x.motor_rate||x.motor?.second_rate),
+
+  exhibition:num(x.exhibition_time||x.exhibition||x.ex_time),
+
+  avgst:num(x.avg_st||x.average_st||x.st),
+
+  exst:num(x.exhibition_st||x.ex_st),
+
+  raw:x
+
+ })).filter(x=>x.lane>=1&&x.lane<=6).sort((a,b)=>a.lane-b.lane);
+
+}
+
+function scoreBoats(boats){
+
+ const ex=boats.map(x=>x.exhibition).filter(x=>x>0);
+
+ const fastest=ex.length?Math.min(...ex):0;
+
+ const slowest=ex.length?Math.max(...ex):0;
+
+ return boats.map(b=>{
+
+  let s=0;
+
+  s+=b.lane===1?24:b.lane===2?13:b.lane===3?10:b.lane===4?7:b.lane===5?4:2;
+
+  s+=b.national*2.1;
+
+  s+=b.local*1.1;
+
+  s+=b.motor*0.65;
+
+  if(b.exhibition&&fastest)s+=(slowest-b.exhibition)*8;
+
+  if(b.avgst)s+=Math.max(0,0.22-b.avgst)*35;
+
+  if(b.exst)s+=Math.max(0,0.22-b.exst)*25;
+
+  return {...b,score:Math.round(s*10)/10};
+
+ }).sort((a,b)=>b.score-a.score);
+
+}
+
+function combinations(a,b,c){
+
+ const out=[];
+
+ for(const x of a)for(const y of b)for(const z of c){
+
+  if(x!==y&&x!==z&&y!==z)out.push(`${x}-${y}-${z}`);
+
+ }
+
+ return [...new Set(out)];
+
+}
+
+function expandFormation(text){
+
+ const out=[];
+
+ for(const line of text.split(/\s+/)){
+
+  const m=line.match(/^([1-6])-([1-6]+)([-=])([1-6]+)$/);
+
+  if(!m)continue;
+
+  const [,a,bs,sep,cs]=m;
+
+  for(const b of bs)for(const c of cs){
+
+   if(a!==b&&a!==c&&b!==c){
+
+    out.push(`${a}-${b}-${c}`);
+
+    if(sep==="=")out.push(`${a}-${c}-${b}`);
+
+   }
 
   }
 
+ }
+
+ return out;
+
 }
 
-function getVenues(){
+function compressBets(bets){
 
-  if(Array.isArray(data?.venues))return data.venues;
+ const remaining=new Set(bets);
 
-  if(Array.isArray(data?.stadiums))return data.stadiums;
+ const output=[];
 
-  if(data?.programs?.stadiums){
+ // 1着・2着・3着が完全な組み合わせのブロックだけを圧縮する
 
-    return Object.entries(data.programs.stadiums).map(([id,v])=>({
+ for(let a=1;a<=6;a++){
 
-      id,name:v.name||v.stadium_name||id,races:v.races||[]
+  const second=[1,2,3,4,5,6].filter(b=>b!==a);
 
-    }));
+  const third=[1,2,3,4,5,6].filter(c=>c!==a);
+
+  let used=false;
+
+  for(let mask=1;mask<64;mask++){
+
+   const bs=second.filter((_,i)=>mask&(1<<i));
+
+   if(bs.length<2)continue;
+
+   for(let mask2=1;mask2<64;mask2++){
+
+    const cs=third.filter((_,i)=>mask2&(1<<i));
+
+    if(cs.length<2||bs.some(x=>cs.includes(x)))continue;
+
+    const block=combinations([a],bs,cs);
+
+    if(block.length>1&&block.every(x=>remaining.has(x))){
+
+     output.push(`${a}-${bs.join("")}-${cs.join("")}`);
+
+     block.forEach(x=>remaining.delete(x));
+
+     used=true;
+
+    }
+
+   }
 
   }
 
-  return [];
+  // 折り返しは両方向が全て揃った場合のみ使用
 
-}
+  for(let b=1;b<=6;b++){
 
-function venueName(v){
+   if(b===a)continue;
 
-  return v.name||v.stadium_name||v.title||v.id||"開催場";
+   for(let c=1;c<=6;c++){
 
-}
+    if(c===a||c===b)continue;
 
-function getRaces(v){
+    const pair=[`${a}-${b}-${c}`,`${a}-${c}-${b}`];
 
-  if(Array.isArray(v.races))return v.races;
+    if(pair.every(x=>remaining.has(x))){
 
-  if(v.races&&typeof v.races==="object"){
+     output.push(`${a}-${b}=${c}`);
 
-    return Object.entries(v.races).map(([no,r])=>({...r,race_no:r.race_no||no}));
+     pair.forEach(x=>remaining.delete(x));
+
+    }
+
+   }
 
   }
 
-  return [];
+ }
+
+ remaining.forEach(x=>output.push(x));
+
+ // 圧縮表記が元の買い目と完全一致するか検証。不一致なら個別表示に戻す
+
+ const expanded=[];
+
+ output.forEach(x=>{
+
+  if(x.includes("=")||/^([1-6])-([1-6]+)-([1-6]+)$/.test(x)){
+
+   const e=expandFormation(x);
+
+   if(e.length)expanded.push(...e);
+
+   else expanded.push(x);
+
+  }else expanded.push(x);
+
+ });
+
+ const norm=x=>[...x].sort().join("");
+
+ if(expanded.length===bets.length&&new Set(expanded.map(norm)).size===bets.length&&bets.every(x=>expanded.map(norm).includes(norm(x)))){
+
+  return output.join(" ");
+
+ }
+
+ return bets.join(" ");
 
 }
 
-function isActive(v){
+function makePicks(ranked){
 
-  if(v.is_active===false||v.active===false)return false;
+ const top=ranked.slice(0,4).map(x=>x.lane);
 
-  const races=getRaces(v);
+ if(top.length<3)return null;
 
-  return races.some(r=>r.status!=="終了"&&r.status!=="中止"&&r.is_active!==false);
+ const first=top[0];
+
+ const main=combinations([first],top.slice(1,3),ranked.slice(0,5).map(x=>x.lane).filter(x=>x!==first));
+
+ const cover=combinations([top[1],top[2]],[first,top[3]||top[0]],[...ranked.slice(0,6).map(x=>x.lane)]);
+
+ const valid=a=>[...new Set(a)].filter(x=>x.split("-").every((v,i,arr)=>arr.indexOf(v)===i));
+
+ return {main:valid(main),cover:valid(cover).filter(x=>!valid(main).includes(x)).slice(0,12)};
+
+}
+
+function pickPanel(title,bets){
+
+ if(!bets?.length)return "";
+
+ const compact=compressBets(bets);
+
+ const id="copy_"+Math.random().toString(36).slice(2);
+
+ return `<div class="pick"><div class="picktitle">${title}（${bets.length}点）</div><div class="bet">${esc(compact)}</div><textarea id="${id}" hidden>${esc(compact)}</textarea><button class="copy secondary" onclick="copyBet('${id}')">この買い目をコピー</button></div>`;
+
+}
+
+function copyBet(id){
+
+ const el=$(id);
+
+ if(!el)return;
+
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(el.value).then(()=>alert("コピーしました")).catch(()=>fallbackCopy(el));
+
+ else fallbackCopy(el);
+
+}
+
+function fallbackCopy(el){el.hidden=false;el.select();document.execCommand("copy");el.hidden=true;alert("コピーしました");}
+
+function renderRace(v,r){
+
+ const boats=getRacers(r);
+
+ const ranked=scoreBoats(boats);
+
+ const picks=makePicks(ranked);
+
+ const supplied=r.picks||r.predictions||{};
+
+ const result=r.result||{};
+
+ const resultText=result.trifecta||result.combination||r.trifecta_result||"";
+
+ const deadline=r.closing_time||r.deadline||r.close_time||"";
+
+ let rows=ranked.map(b=>`<tr><td class="lane">${b.lane}号艇</td><td>${esc(b.name)}</td><td>${b.score.toFixed(1)}</td><td>${b.national||"--"}</td><td>${b.motor||"--"}</td><td>${b.exhibition||"--"}</td></tr>`).join("");
+
+ return `<div class="race">
+
+ <div class="racehead"><span>${esc(venueLabel(v))} ${esc(raceNo(r))}R</span><span class="tag">${esc(deadline||"締切情報なし")}</span></div>
+
+ <div class="small">AI総合評価（選手・モーター・展示・STデータがある項目を使用）</div>
+
+ ${boats.length?`<table class="boats"><thead><tr><th>艇</th><th>選手</th><th>評価</th><th>全国</th><th>モーター</th><th>展示</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">出走データがありません。評価は作成できません。</div>'}
+
+ ${picks?pickPanel("🔥 AI本線",picks.main):""}
+
+ ${picks?pickPanel("🎯 AI抑え",picks.cover):""}
+
+ ${supplied.main?pickPanel("登録済み本線",Array.isArray(supplied.main)?supplied.main:String(supplied.main).split(/[,\s]+/)): ""}
+
+ ${supplied.cover?pickPanel("登録済み抑え",Array.isArray(supplied.cover)?supplied.cover:String(supplied.cover).split(/[,\s]+/)): ""}
+
+ ${resultText?`<div class="result">🏁 結果：${esc(typeof resultText==="object"?JSON.stringify(resultText):resultText)}</div>`:'<div class="small">レース結果待ち</div>'}
+
+ </div>`;
 
 }
 
 function render(){
 
-  const venues=getVenues().filter(isActive);
+ const venues=activeVenues();
 
-  const select=$("venue");
+ const select=$("venue");
 
-  const old=select.value;
+ const previous=select.value;
 
-  select.innerHTML='<option value="">開催場を選択してください</option>';
+ select.innerHTML='<option value="">開催中の競艇場を選択</option>';
 
-  venues.forEach((v,i)=>{
+ venues.forEach((v,i)=>{
 
-    const op=document.createElement("option");
+  const o=document.createElement("option");
 
-    op.value=String(i);
+  o.value=String(i);o.textContent=venueLabel(v);select.appendChild(o);
 
-    op.textContent=venueName(v);
+ });
 
-    select.appendChild(op);
+ if(previous!==""&&venues[Number(previous)])select.value=previous;
 
-  });
+ else if(venues.length)select.value="0";
 
-  if(old!==""&&venues[Number(old)])select.value=old;
+ if(!venues.length)$("races").innerHTML='<div class="empty">現在開催中の競艇場はありません。開催情報の取得を確認してください。</div>';
 
-  else if(venues.length)select.value="0";
+ else renderRaces();
 
-  renderRaces();
-
-  renderStats();
+ renderStats();
 
 }
 
 function renderRaces(){
 
-  const venues=getVenues().filter(isActive);
+ const v=activeVenues()[Number($("venue").value)];
 
-  const v=venues[Number($("venue").value)];
+ if(!v){$("races").innerHTML='<div class="empty">開催場を選択してください。</div>';return;}
 
-  if(!v){
+ const races=racesOf(v).filter(r=>!ended(r));
 
-    $("races").innerHTML='<div class="empty">現在開催中のレースはありません。</div>';
-
-    return;
-
-  }
-
-  const races=getRaces(v).filter(r=>r.is_active!==false&&r.status!=="終了"&&r.status!=="中止");
-
-  if(!races.length){
-
-    $("races").innerHTML='<div class="empty">表示できるレースがありません。</div>';
-
-    return;
-
-  }
-
-  $("races").innerHTML=races.map(r=>{
-
-    const no=r.race_no||r.number||r.no||"";
-
-    const deadline=r.closing_time||r.closed_at||r締切||"";
-
-    const picks=r.picks||r.predictions||{};
-
-    return `<div class="race">
-
-      <div class="race-title"><span>${esc(venueName(v))} ${esc(no)}R</span><span class="tag">${esc(deadline)}</span></div>
-
-      ${pickBlock("本線",picks.main||r.main)}
-
-      ${pickBlock("抑え",picks.cover||r.cover)}
-
-      ${pickBlock("穴",picks.hole||r.hole)}
-
-      ${resultBlock(r)}
-
-    </div>`;
-
-  }).join("");
-
-}
-
-function pickBlock(label,value){
-
-  if(!value)return "";
-
-  const text=Array.isArray(value)?value.join("\n"):typeof value==="object"?(value.text||value.bet||""):String(value);
-
-  if(!text)return "";
-
-  const id="copy"+Math.random().toString(36).slice(2);
-
-  return `<div class="pick"><strong>${label}</strong><div class="bet">${esc(text).replace(/\n/g,"<br>")}</div>
-
-  <button class="copy secondary" onclick="copyText('${id}')">買い目をコピー</button>
-
-  <textarea id="${id}" hidden>${esc(text)}</textarea></div>`;
-
-}
-
-function resultBlock(r){
-
-  const result=r.result||{};
-
-  const order=result.trifecta||result.payouts?.trifecta||r.trifecta_result||"";
-
-  if(!order)return '<div class="muted">結果待ち</div>';
-
-  let text=typeof order==="object"?(order.combination||order.result||order.payout||JSON.stringify(order)):order;
-
-  return `<div class="pick"><strong>🏁 レース結果</strong><div>${esc(text)}</div></div>`;
-
-}
-
-function copyText(id){
-
-  const el=document.getElementById(id);
-
-  if(!el)return;
-
-  navigator.clipboard.writeText(el.value).then(()=>alert("買い目をコピーしました")).catch(()=>alert("コピーできませんでした"));
+ $("races").innerHTML=races.length?races.map(r=>renderRace(v,r)).join(""):'<div class="empty">開催中のレースはありません。</div>';
 
 }
 
 function renderStats(){
 
-  const s=data?.stats||{};
+ const s=DATA?.stats||{};
 
-  const total=Number(s.total||s.races||0);
+ const total=num(s.total||s.races);
 
-  const hits=Number(s.hits||s.hit||0);
+ const hits=num(s.hits||s.hit);
 
-  const cost=Number(s.cost||s.purchase||0);
+ const cost=num(s.cost||s.purchase);
 
-  const ret=Number(s.return||s.payout||0);
+ const ret=num(s.return||s.payout);
 
-  $("hitRate").textContent=total?((hits/total)*100).toFixed(1)+"%":"--";
+ $("hitRate").textContent=total?(hits/total*100).toFixed(1)+"%":"--";
 
-  $("roi").textContent=cost?((ret/cost)*100).toFixed(1)+"%":"--";
+ $("roi").textContent=cost?(ret/cost*100).toFixed(1)+"%":"--";
 
-  $("cost").textContent=cost?yen(cost):"--";
+ $("cost").textContent=cost?yen(cost):"--";
 
-  $("return").textContent=ret?yen(ret):"--";
+ $("returns").textContent=ret?yen(ret):"--";
 
-  const list=data?.venue_stats||data?.stats?.venues||[];
+ const list=DATA?.venue_stats||s.venues||[];
 
-  if(!Array.isArray(list)||!list.length){
+ $("venueStats").innerHTML=Array.isArray(list)&&list.length?`<table class="stats"><tr><th>競艇場</th><th>的中</th><th>回収率</th><th>収支</th></tr>${list.map(x=>`<tr><td>${esc(x.name||x.venue)}</td><td>${esc(x.hits??"--")}/${esc(x.total??"--")}</td><td>${x.roi==null?"--":esc(x.roi)+"%"}</td><td>${x.profit==null?"--":yen(x.profit)}</td></tr>`).join("")}</table>`:'<div class="empty">成績データがありません。</div>';
 
-    $("venueStats").innerHTML='<div class="empty">成績データはまだありません。</div>';
+}
 
-    return;
+async function loadData(){
 
-  }
+ $("status").textContent="自動データを取得中...";
 
-  $("venueStats").innerHTML=`<table><thead><tr><th>開催場</th><th>的中</th><th>回収率</th><th>収支</th></tr></thead><tbody>${
+ try{
 
-    list.map(x=>`<tr><td>${esc(x.name||x.venue)}</td><td>${esc(x.hits??"--")}/${esc(x.total??"--")}</td><td>${x.roi==null?"--":esc(x.roi)+"%"}</td><td>${x.profit==null?"--":yen(x.profit)}</td></tr>`).join("")
+  const res=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
 
-  }</tbody></table>`;
+  if(!res.ok)throw new Error("auto-data.json がありません（"+res.status+"）");
+
+  DATA=await res.json();
+
+  render();
+
+  $("status").textContent="データ読み込み完了";
+
+  $("updated").textContent="画面更新："+new Date().toLocaleString("ja-JP");
+
+ }catch(e){
+
+  $("status").textContent="データ未取得："+e.message;
+
+  $("races").innerHTML='<div class="empty">自動データがまだありません。データ取得ファイルの設定が必要です。</div>';
+
+ }
 
 }
 
