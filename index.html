@@ -70,6 +70,8 @@ button{cursor:pointer}
 
 .pick strong{font-size:19px;color:#f2d27a;letter-spacing:1px}
 
+.pick small{color:#9ba7b8;margin-left:8px}
+
 #mainPicks .pick{border-left:4px solid #e9c66b}
 
 #coverPicks .pick{border-left:4px solid #62a8ef}
@@ -94,6 +96,8 @@ button{cursor:pointer}
 
 .good{color:#72d6a0;font-weight:bold}
 
+.pick-summary{font-size:12px;color:#aab4c4;margin:5px 0 10px}
+
 [hidden]{display:none!important}
 
 @media(min-width:650px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -108,7 +112,7 @@ button{cursor:pointer}
 
 <h1>🔥 YUTAKA BOAT AI PRO 🔥</h1>
 
-<p>24場対応・6艇総合評価・23点固定・成績管理</p>
+<p>24場対応・6艇総合評価・23点固定・折り返し表示・成績管理</p>
 
 </header>
 
@@ -178,19 +182,27 @@ button{cursor:pointer}
 
 <h2>④ AI買い目【合計23点固定】</h2>
 
-<p class="muted">本線8点・押さえ7点・穴8点。合計23点。</p>
+<p class="muted">本線8点・押さえ7点・穴8点。折り返し記号「＝」は2着と3着のグループを入れ替えます。</p>
 
 <h3>🔥 本線 8点</h3>
+
+<div id="mainSummary" class="pick-summary"></div>
 
 <div id="mainPicks"></div>
 
 <h3>🛡️ 押さえ 7点</h3>
 
+<div id="coverSummary" class="pick-summary"></div>
+
 <div id="coverPicks"></div>
 
 <h3>💥 穴 8点</h3>
 
+<div id="holeSummary" class="pick-summary"></div>
+
 <div id="holePicks"></div>
+
+<div id="totalPickSummary" class="resultbox"></div>
 
 <button class="btn secondary" id="copyPicks">23点の買い目をまとめてコピー</button>
 
@@ -584,6 +596,132 @@ function commentScore(i){
 
 }
 
+/*
+
+買い目を折り返し表記にまとめる。
+
+例：1-23=456
+
+前半：1-2-4、1-2-5、1-2-6、
+
+      1-3-4、1-3-5、1-3-6
+
+折返：1-4-2、1-5-2、1-6-2、
+
+      1-4-3、1-5-3、1-6-3
+
+必ず元の買い目に存在する組み合わせだけをまとめる。
+
+*/
+
+function compactPicks(list){
+
+ const remaining=new Set(list.map(x=>x.text));
+
+ const output=[];
+
+ const lane=[1,2,3,4,5,6];
+
+ while(remaining.size){
+
+  let best=null;
+
+  for(let a=1;a<=6;a++){
+
+   const others=lane.filter(n=>n!==a);
+
+   const subsets=[];
+
+   for(let mask=1;mask<(1<<others.length);mask++){
+
+    const arr=others.filter((n,i)=>mask&(1<<i));
+
+    subsets.push(arr);
+
+   }
+
+   for(const left of subsets){
+
+    for(const right of subsets){
+
+     if(left.some(n=>right.includes(n)))continue;
+
+     const group=[];
+
+     for(const b of left){
+
+      for(const c of right){
+
+       group.push(`${a}-${b}-${c}`);
+
+       group.push(`${a}-${c}-${b}`);
+
+      }
+
+     }
+
+     const present=group.filter(t=>remaining.has(t));
+
+     if(present.length!==group.length)continue;
+
+     if(present.length<4)continue;
+
+     if(!best||present.length>best.items.length){
+
+      best={items:present,text:`${a}-${left.join('')}=${right.join('')}`,points:present.length};
+
+     }
+
+    }
+
+   }
+
+  }
+
+  if(best){
+
+   best.items.forEach(t=>remaining.delete(t));
+
+   output.push(best);
+
+   continue;
+
+  }
+
+  const first=remaining.values().next().value;
+
+  remaining.delete(first);
+
+  output.push({items:[first],text:first,points:1});
+
+ }
+
+ return output;
+
+}
+
+function renderPicks(list){
+
+ const groups=compactPicks(list);
+
+ return groups.map((g,i)=>
+
+  `<div class="pick"><strong>${g.text}</strong><small>${g.points}点</small></div>`
+
+ ).join('');
+
+}
+
+function renderCopySection(title,list){
+
+ const groups=compactPicks(list);
+
+ return `【${title} ${list.length}点】\n`+
+
+ groups.map(g=>`${g.text}（${g.points}点）`).join('\n');
+
+}
+
 function analyze(){
 
  const scoring=[
@@ -738,11 +876,11 @@ function analyze(){
 
  combos.sort((a,b)=>b.score-a.score);
 
- // 本線：8点
+ // 本線8点
 
  const main=combos.slice(0,8);
 
- // 押さえ：7点
+ // 押さえ7点
 
  const used=new Set(main.map(x=>x.text));
 
@@ -760,9 +898,7 @@ function analyze(){
 
  }
 
- // 穴：8点
-
- // 中位評価艇の1着・2着絡みを優先する
+ // 穴8点
 
  const holeCandidates=combos.filter(x=>
 
@@ -794,7 +930,7 @@ function analyze(){
 
  }
 
- // 穴候補が8点に満たない場合は残り候補から補充
+ // 不足分は未使用候補から補充
 
  for(const x of combos){
 
@@ -809,6 +945,8 @@ function analyze(){
  }
 
  lastPicks={main,cover,holes};
+
+ const actualCount=main.length+cover.length+holes.length;
 
  let decision='データ不足・慎重に検討';
 
@@ -836,47 +974,47 @@ function analyze(){
 
  $('holePicks').innerHTML=renderPicks(holes);
 
+ $('mainSummary').textContent=`実際の組み合わせ：${main.length}点`;
+
+ $('coverSummary').textContent=`実際の組み合わせ：${cover.length}点`;
+
+ $('holeSummary').textContent=`実際の組み合わせ：${holes.length}点`;
+
+ $('totalPickSummary').innerHTML=`<b>合計 ${actualCount}点</b><p class="muted">本線 ${main.length}点 ＋ 押さえ ${cover.length}点 ＋ 穴 ${holes.length}点</p>`;
+
  $('analysisPanel').hidden=false;
 
  $('picksPanel').hidden=false;
 
  $('recordRace').value=$('raceTitle').textContent;
 
- $('copyStatus').textContent=`作成完了：本線${main.length}点・押さえ${cover.length}点・穴${holes.length}点。合計${main.length+cover.length+holes.length}点。`;
+ $('copyStatus').textContent=`作成完了：本線${main.length}点・押さえ${cover.length}点・穴${holes.length}点。合計${actualCount}点。`;
 
-}
-
-function renderPicks(list){
-
- return list.map((x,i)=>`<div class="pick"><strong>${x.text}</strong><span class="muted">　${i+1}点目</span></div>`).join('');
+ if(lastResult)checkPredictionResult(lastResult);
 
 }
 
 async function copyPicks(){
 
+ const total=lastPicks.main.length+lastPicks.cover.length+lastPicks.holes.length;
+
  const text=`🔥 YUTAKA BOAT AI
 
 ${$('raceTitle').textContent}
 
-【本線 8点】
+${renderCopySection('本線',lastPicks.main)}
 
-${lastPicks.main.map(x=>x.text).join('\n')}
+${renderCopySection('押さえ',lastPicks.cover)}
 
-【押さえ 7点】
+${renderCopySection('穴',lastPicks.holes)}
 
-${lastPicks.cover.map(x=>x.text).join('\n')}
-
-【穴 8点】
-
-${lastPicks.holes.map(x=>x.text).join('\n')}
-
-合計23点`;
+合計${total}点`;
 
  try{
 
   await navigator.clipboard.writeText(text);
 
-  $('copyStatus').textContent='23点すべてコピーしました。';
+  $('copyStatus').textContent=`全${total}点の買い目をコピーしました。`;
 
  }catch(e){
 
@@ -892,7 +1030,7 @@ ${lastPicks.holes.map(x=>x.text).join('\n')}
 
    document.execCommand('copy');
 
-   $('copyStatus').textContent='23点すべてコピーしました。';
+   $('copyStatus').textContent=`全${total}点の買い目をコピーしました。`;
 
   }catch(err){
 
