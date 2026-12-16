@@ -20,9 +20,9 @@
 
 body{margin:0;background:#080b10;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;line-height:1.55}
 
-header{text-align:center;padding:23px 10px;background:linear-gradient(135deg,#263957,#080b10);border-bottom:2px solid #d9b45c}
+header{text-align:center;padding:22px 10px;background:linear-gradient(135deg,#263957,#080b10);border-bottom:2px solid #d9b45c}
 
-header h1{margin:0;color:#f3d477;font-size:27px}
+header h1{margin:0;color:#f3d477;font-size:26px}
 
 header p{margin:5px;color:#c2cbd8;font-size:12px}
 
@@ -70,7 +70,7 @@ button{cursor:pointer}
 
 .pick{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#090f18;border:1px solid #344157;border-radius:8px;padding:11px;margin:7px 0}
 
-.pick strong{font-size:22px;color:#f2d27a;letter-spacing:1px}
+.pick strong{font-size:21px;color:#f2d27a;letter-spacing:1px}
 
 .pick small{font-size:11px;color:#aab4c4;text-align:right}
 
@@ -114,7 +114,7 @@ button{cursor:pointer}
 
 <h1>🔥 YUTAKA BOAT AI PRO 🔥</h1>
 
-<p>24場総合分析・6艇評価・展開予測・25点買い目・自動成績管理</p>
+<p>24場対応・6艇総合評価・的中率重視・自動成績管理</p>
 
 </header>
 
@@ -138,17 +138,19 @@ button{cursor:pointer}
 
 <div id="fetchStatus" class="status">日付・会場・レースを選択してください。</div>
 
+<div id="weatherInfo" class="muted"></div>
+
 </section>
 
 <section class="panel">
 
 <h2>② 6艇全データ・選手評価</h2>
 
-<p class="muted">取得できない項目は手入力できます。空欄は推測で補いません。</p>
+<p class="muted">取得できない項目は空欄のまま。推測値で埋めません。</p>
 
 <div id="boats"></div>
 
-<button class="btn" id="analyzeBtn">🔥 AI総合分析・25点買い目作成</button>
+<button class="btn" id="analyzeBtn">🔥 AI総合分析・買い目作成</button>
 
 </section>
 
@@ -168,19 +170,15 @@ button{cursor:pointer}
 
 <section class="panel" id="picksPanel" hidden>
 
-<h2>④ AI買い目・合計25点</h2>
+<h2>④ AI買い目</h2>
 
-<h3>🔥 本線 8点</h3>
+<p class="muted">根拠の弱い買い目は追加しません。点数が少なくなる場合があります。</p>
 
-<div id="mainPicks"></div>
+<h3>🔥 本線</h3><div id="mainPicks"></div>
 
-<h3>🛡️ 抑え 7点</h3>
+<h3>🛡️ 抑え</h3><div id="coverPicks"></div>
 
-<div id="coverPicks"></div>
-
-<h3>💥 穴 10点</h3>
-
-<div id="holePicks"></div>
+<h3>💥 穴</h3><div id="holePicks"></div>
 
 <button class="btn secondary" id="copyPicks">買い目をまとめてコピー</button>
 
@@ -202,17 +200,17 @@ button{cursor:pointer}
 
 <div class="row">
 
-<div class="field"><label>レース名</label><input id="recordRace" placeholder="例：唐津 1R"></div>
+<div class="field"><label>レース名</label><input id="recordRace" placeholder="例：鳴門 1R"></div>
 
-<div class="field"><label>購入金額（円）</label><input id="recordBuy" type="number" min="0" placeholder="2500"></div>
+<div class="field"><label>購入金額（円）</label><input id="recordBuy" type="number" min="0" placeholder="例：1500"></div>
 
-<div class="field"><label>払戻金額（円）</label><input id="recordReturn" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>払戻金額（円）</label><input id="recordReturn" type="number" min="0" placeholder="外れは0"></div>
 
 </div>
 
 <button class="btn" id="saveRecord">成績を保存</button>
 
-<p class="muted">保存データはこの端末のブラウザに記録されます。</p>
+<p class="muted">成績はこの端末のブラウザ内に保存されます。</p>
 
 </section>
 
@@ -268,639 +266,595 @@ let lastPicks={main:[],cover:[],holes:[]};
 
 let currentRaceData=null;
 
-let lastRanking=[];
+let lastDecision='未分析';
 
-let lastDecision='';
+let lastResult=null;
 
 function init(){
 
-$('stadium').innerHTML=venues.map((v,i)=>`<option value="${i+1}">${i+1}. ${v}</option>`).join('');
+ $('stadium').innerHTML=venues.map((v,i)=>`<option value="${i+1}">${i+1}. ${v}</option>`).join('');
 
-$('raceNo').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}R</option>`).join('');
+ $('raceNo').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}R</option>`).join('');
 
-const n=new Date();
+ const n=new Date();
 
-$('raceDate').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+ $('raceDate').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
 
-$('boats').innerHTML=Array.from({length:6},(_,i)=>boatHTML(i)).join('');
+ $('boats').innerHTML=Array.from({length:6},(_,i)=>boatHTML(i)).join('');
 
-$('fetchBtn').onclick=fetchRaceData;
+ $('fetchBtn').onclick=fetchRaceData;
 
-$('analyzeBtn').onclick=analyze;
+ $('analyzeBtn').onclick=analyze;
 
-$('copyPicks').onclick=copyPicks;
+ $('copyPicks').onclick=copyPicks;
 
-$('saveRecord').onclick=saveRecord;
+ $('saveRecord').onclick=saveRecord;
 
-renderRecords();
+ renderRecords();
 
 }
 
 function boatHTML(i){
 
-const inputs=fields.map(f=>`<div class="field"><label>${f[1]}</label><input id="f_${f[0]}_${i}" type="number" step="0.001" placeholder="-"></div>`).join('');
+ const inputs=fields.map(f=>`<div class="field"><label>${f[1]}</label><input id="f_${f[0]}_${i}" type="number" step="0.001" placeholder="-"></div>`).join('');
 
-return `<div class="boat">
+ return `<div class="boat">
 
-<div class="boathead"><span><i class="lane lane${i+1}">${i+1}</i>${i+1}号艇</span><span class="muted" id="boatName${i}">選手未取得</span></div>
+ <div class="boathead"><span><i class="lane lane${i+1}">${i+1}</i>${i+1}号艇</span><span class="muted" id="boatName${i}">選手未取得</span></div>
 
-<div class="metrics">${inputs}</div>
+ <div class="metrics">${inputs}</div>
 
-<div class="row" style="margin-top:8px">
+ <div class="row" style="margin-top:8px">
 
-<div class="field"><label>選手級別</label><input id="grade${i}" placeholder="A1"></div>
+ <div class="field"><label>選手級別</label><input id="grade${i}" placeholder="A1"></div>
 
-<div class="field"><label>年齢</label><input id="age${i}" type="number"></div>
+ <div class="field"><label>年齢</label><input id="age${i}" type="number"></div>
 
-<div class="field"><label>支部</label><input id="branch${i}"></div>
+ <div class="field"><label>支部</label><input id="branch${i}"></div>
 
-<div class="field"><label>登録番号</label><input id="reg${i}"></div>
+ <div class="field"><label>登録番号</label><input id="reg${i}"></div>
 
-<div class="field"><label>モーター番号</label><input id="motor${i}"></div>
+ <div class="field"><label>モーター番号</label><input id="motor${i}"></div>
 
-<div class="field"><label>ボート番号</label><input id="boat${i}"></div>
+ <div class="field"><label>ボート番号</label><input id="boat${i}"></div>
 
-</div>
-
-<div class="muted" id="extra${i}"></div>
-
-</div>`;
+ </div><div class="muted" id="extra${i}"></div></div>`;
 
 }
 
 function put(id,v){
 
-if(v!==undefined&&v!==null&&v!=='')$(id).value=v;
+ if(v!==undefined&&v!==null&&v!=='')$(id).value=v;
 
 }
 
 function getField(k,i){
 
-const v=parseFloat($(`f_${k}_${i}`).value);
+ const v=parseFloat($(`f_${k}_${i}`).value);
 
-return Number.isFinite(v)?v:null;
-
-}
-
-function dateKey(){
-
-return $('raceDate').value.replaceAll('-','');
+ return Number.isFinite(v)?v:null;
 
 }
+
+function dateKey(){return $('raceDate').value.replaceAll('-','');}
 
 function escapeHTML(v){
 
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 }
 
 async function fetchRaceData(){
 
-const date=$('raceDate').value;
+ const date=$('raceDate').value;
 
-if(!date){$('fetchStatus').textContent='開催日を選択してください。';return;}
+ if(!date){$('fetchStatus').textContent='開催日を選択してください。';return;}
 
-$('fetchBtn').disabled=true;
+ $('fetchBtn').disabled=true;
 
-$('fetchStatus').textContent='データ取得中…';
+ $('fetchStatus').textContent='データ取得中…';
 
-try{
+ $('weatherInfo').textContent='';
 
-const year=date.slice(0,4);
+ try{
 
-const url=`https://boatraceopenapi.github.io/api/v1/${year}/${dateKey()}.json`;
+  const year=date.slice(0,4);
 
-const response=await fetch(url,{cache:'no-store'});
+  const url=`https://boatraceopenapi.github.io/api/v1/${year}/${dateKey()}.json`;
 
-if(!response.ok)throw new Error('取得エラー：'+response.status);
+  const response=await fetch(url,{cache:'no-store'});
 
-const data=await response.json();
+  if(!response.ok)throw new Error('取得エラー：'+response.status);
 
-const stadium=$('stadium').value;
+  const data=await response.json();
 
-const race=$('raceNo').value;
+  const stadium=$('stadium').value;
 
-const rd=data?.programs?.stadiums?.[stadium]?.races?.[race];
+  const race=$('raceNo').value;
 
-if(!rd)throw new Error('指定レースのデータがありません。');
+  const rd=data?.programs?.stadiums?.[stadium]?.races?.[race];
 
-currentRaceData=rd;
+  if(!rd)throw new Error('指定レースのデータがありません。');
 
-const racers=rd.racers||{};
+  currentRaceData=rd;
 
-const previews=rd.preview?.racers||{};
+  const racers=rd.racers||{};
 
-for(let i=0;i<6;i++){
+  const previews=rd.preview?.racers||{};
 
-const k=String(i+1),a=racers[k]||{},p=previews[k]||{};
+  const preview=rd.preview||{};
 
-fields.forEach(f=>{
+  $('weatherInfo').textContent=`風速：${preview.wind_speed??'未取得'}m ／ 波高：${preview.wave_height??'未取得'}cm`;
 
-const value=f[0]==='exhibition_time'||f[0]==='start_timing'||f[0]==='course_number'||f[0]==='tilt_adjustment'?p[f[0]]:a[f[0]];
+  let found=0;
 
-put(`f_${f[0]}_${i}`,value);
+  for(let i=0;i<6;i++){
 
-});
+   const k=String(i+1),a=racers[k]||{},p=previews[k]||{};
 
-$('boatName'+i).textContent=a.name||'選手名なし';
+   if(a.name)found++;
 
-put(`grade${i}`,a.rank_number);
+   fields.forEach(f=>{
 
-put(`age${i}`,a.age);
+    const key=f[0];
 
-put(`branch${i}`,a.branch_number);
+    const value=['exhibition_time','start_timing','course_number','tilt_adjustment'].includes(key)?p[key]:a[key];
 
-put(`reg${i}`,a.entry_number);
+    put(`f_${key}_${i}`,value);
 
-put(`motor${i}`,a.motor_number);
+   });
 
-put(`boat${i}`,a.boat_number);
+   $('boatName'+i).textContent=a.name||'選手名未取得';
 
-const parts=Array.isArray(p.parts)?p.parts.join('・'):(p.parts||'');
+   put(`grade${i}`,a.rank_number);
 
-$('extra'+i).textContent=`プロペラ：${p.propeller??'未発表'} ／ 部品交換：${parts||'未発表'}`;
+   put(`age${i}`,a.age);
 
-}
+   put(`branch${i}`,a.branch_number);
 
-$('recordRace').value=`${venues[Number(stadium)-1]} ${race}R`;
+   put(`reg${i}`,a.entry_number||a.number);
 
-showResult(rd.result);
+   put(`motor${i}`,a.motor_number);
 
-$('fetchStatus').textContent='自動取得完了。6艇分のデータを確認してください。';
+   put(`boat${i}`,a.boat_number);
 
-}catch(e){
+   const parts=Array.isArray(p.parts)?p.parts.join('・'):(p.parts||'');
 
-$('fetchStatus').textContent='自動取得できませんでした。\n'+e.message+'\n手入力で分析できます。';
+   $('extra'+i).textContent=`部品交換：${parts||'未発表'} ／ F：${a.flying_count??'未取得'} ／ L：${a.late_count??'未取得'}`;
 
-}finally{
+  }
 
-$('fetchBtn').disabled=false;
+  $('recordRace').value=`${venues[Number(stadium)-1]} ${race}R`;
 
-}
+  showResult(rd.result);
+
+  $('fetchStatus').textContent=`取得確認：選手データ${found}/6艇。空欄は未取得です。展示発表後に再取得してください。`;
+
+ }catch(e){
+
+  $('fetchStatus').textContent='自動取得できませんでした。\n'+e.message+'\nデータ取得先・開催日を確認してください。';
+
+ }finally{$('fetchBtn').disabled=false;}
 
 }
 
 function showResult(result){
 
-const box=$('resultDisplay');
+ const box=$('resultDisplay');
 
-if(!result){
+ lastResult=result||null;
 
-box.textContent='まだレース結果は公開されていません。';
+ if(!result){box.textContent='まだレース結果は公開されていません。';return;}
 
-return;
+ let racers=Array.isArray(result.racers)?result.racers:Object.values(result.racers||{});
+
+ const order=racers.filter(r=>r&&r.place_number!==undefined).sort((a,b)=>Number(a.place_number)-Number(b.place_number)).map(r=>`${r.place_number}着：${r.entry_number||r.course_number}号艇`).join(' ／ ');
+
+ const payouts=result.payouts?.trifecta||[];
+
+ box.innerHTML=`<div class="resultbox"><div class="resultbig">${escapeHTML(order||'着順データなし')}</div><h3>3連単払戻</h3>${payouts.map(p=>`<div>${escapeHTML(p.combination)}　${Number(p.amount||0).toLocaleString()}円</div>`).join('')||'払戻データなし'}</div>`;
+
+ if(lastPicks.main.length)checkPredictionResult(result);
 
 }
 
-const racers=Array.isArray(result.racers)?result.racers:[];
+function checkPredictionResult(result){
 
-const order=racers.filter(r=>r.place_number!==undefined)
+ const racers=Array.isArray(result.racers)?result.racers:Object.values(result.racers||{});
 
-.sort((a,b)=>Number(a.place_number)-Number(b.place_number))
+ const ordered=racers.filter(r=>r&&r.place_number!==undefined).sort((a,b)=>Number(a.place_number)-Number(b.place_number));
 
-.map(r=>`${r.place_number}着：${r.entry_number}号艇`).join(' ／ ');
+ if(ordered.length<3)return;
 
-const payouts=result.payouts?.trifecta||[];
+ const actual=ordered.slice(0,3).map(r=>Number(r.entry_number||r.course_number));
 
-box.innerHTML=`<div class="resultbox">
+ if(actual.some(n=>!n))return;
 
-<div class="resultbig">${escapeHTML(order||'着順データなし')}</div>
+ const all=[...lastPicks.main,...lastPicks.cover,...lastPicks.holes];
 
-<h3>3連単払戻</h3>
+ const hit=all.some(x=>x.text===actual.join('-'));
 
-${payouts.map(p=>`<div>${escapeHTML(p.combination)}　${Number(p.amount||0).toLocaleString()}円</div>`).join('')||'払戻データなし'}
+ const box=$('resultDisplay');
 
-</div>`;
+ box.innerHTML+=`<p class="${hit?'good':'warning'}">今回のAI買い目照合：${hit?'的中':'不的中'} ／ 結果 ${actual.join('-')}</p>`;
 
 }
 
 function normalize(values,lower=false){
 
-const valid=values.filter(v=>v!==null);
+ const valid=values.filter(v=>v!==null);
 
-if(!valid.length)return values.map(()=>null);
+ if(!valid.length)return values.map(()=>null);
 
-const min=Math.min(...valid),max=Math.max(...valid);
+ const min=Math.min(...valid),max=Math.max(...valid);
 
-return values.map(v=>v===null?null:max===min?50:lower?(max-v)/(max-min)*100:(v-min)/(max-min)*100);
+ return values.map(v=>v===null?null:max===min?50:lower?(max-v)/(max-min)*100:(v-min)/(max-min)*100);
 
 }
 
 function analyze(){
 
-const scoring=[
+ const scoring=[
 
-{key:'national_win_rate',weight:21,low:false},
+  {key:'national_win_rate',weight:20,low:false},
 
-{key:'local_win_rate',weight:9,low:false},
+  {key:'local_win_rate',weight:8,low:false},
 
-{key:'motor_top_2_percent',weight:13,low:false},
+  {key:'motor_top_2_percent',weight:13,low:false},
 
-{key:'motor_top_3_percent',weight:4,low:false},
+  {key:'motor_top_3_percent',weight:4,low:false},
 
-{key:'boat_top_2_percent',weight:3,low:false},
+  {key:'boat_top_2_percent',weight:2,low:false},
 
-{key:'exhibition_time',weight:16,low:true},
+  {key:'boat_top_3_percent',weight:1,low:false},
 
-{key:'average_start_timing',weight:9,low:true},
+  {key:'exhibition_time',weight:15,low:true},
 
-{key:'start_timing',weight:15,low:true}
+  {key:'average_start_timing',weight:10,low:true},
 
-];
+  {key:'start_timing',weight:17,low:true}
 
-const vals={},norm={};
+ ];
 
-scoring.forEach(f=>{
+ const vals={},norm={};
 
-vals[f.key]=Array.from({length:6},(_,i)=>getField(f.key,i));
+ scoring.forEach(f=>{
 
-norm[f.key]=normalize(vals[f.key],f.low);
+  vals[f.key]=Array.from({length:6},(_,i)=>getField(f.key,i));
 
-});
+  norm[f.key]=normalize(vals[f.key],f.low);
 
-const boats=Array.from({length:6},(_,i)=>{
+ });
 
-let total=0,weight=0;
+ const boats=Array.from({length:6},(_,i)=>{
 
-scoring.forEach(f=>{
+  let total=0,weight=0,available=0;
 
-const v=norm[f.key][i];
+  scoring.forEach(f=>{
 
-if(v!==null){total+=v*f.weight;weight+=f.weight;}
+   const v=norm[f.key][i];
 
-});
+   if(v!==null){total+=v*f.weight;weight+=f.weight;available++;}
 
-let score=weight?total/weight:50;
+  });
 
-const grade=String($('grade'+i).value||'').toUpperCase();
+  let score=weight?total/weight:0;
 
-if(grade==='A1')score+=5;
+  const grade=String($('grade'+i).value||'').toUpperCase();
 
-else if(grade==='A2')score+=3;
+  if(grade==='A1')score+=5;
 
-else if(grade==='B1')score+=1;
+  else if(grade==='A2')score+=3;
 
-else if(grade==='B2')score-=1;
+  else if(grade==='B1')score+=1;
 
-const course=getField('course_number',i);
+  else if(grade==='B2')score-=1;
 
-const laneBonus=[15,5,1,-1,-3,-5][i];
+  const course=getField('course_number',i);
 
-score+=course!==null?(course===1?15:course===2?5:course===3?1:course===4?-1:course===5?-3:-5):laneBonus;
+  const actualCourse=course!==null?course:i+1;
 
-return {i,score,name:$('boatName'+i).textContent,weight};
+  const laneBonus=[16,6,2,-2,-4,-6][actualCourse-1]||0;
 
-}).sort((a,b)=>b.score-a.score);
+  score+=laneBonus;
 
-lastRanking=boats;
+  return {i,score,name:$('boatName'+i).textContent,weight,available,course:actualCourse};
 
-const rank=Array(6),scores=Array(6);
+ }).sort((a,b)=>b.score-a.score);
 
-boats.forEach((b,i)=>{rank[b.i]=i+1;scores[b.i]=b.score;});
+ const filled=scoring.reduce((s,f)=>s+vals[f.key].filter(v=>v!==null).length,0);
 
-const combos=[];
+ const total=scoring.length*6;
 
-for(let a=0;a<6;a++)for(let b=0;b<6;b++){
+ const dataRate=filled/total;
 
-if(a===b)continue;
+ const gap=boats[0].score-boats[1].score;
 
-for(let c=0;c<6;c++){
+ const one=boats.find(b=>b.i===0);
 
-if(c===a||c===b)continue;
+ const firstRank=boats.findIndex(b=>b.i===0)+1;
 
-const courseBonus=a===0?8:a===1?2:0;
+ const hasExhibition=vals.start_timing.filter(v=>v!==null).length>=4&&vals.exhibition_time.filter(v=>v!==null).length>=4;
 
-const total=scores[a]*3.1+scores[b]*1.8+scores[c]+courseBonus;
+ let decision='見送り推奨';
 
-combos.push({a,b,c,score:total,text:`${a+1}-${b+1}-${c+1}`});
+ if(dataRate>=.70&&hasExhibition&&gap>=13)decision='勝負候補';
 
-}
+ else if(dataRate>=.60&&gap>=7)decision='慎重に検討';
 
-}
+ else if(dataRate>=.50&&gap>=4)decision='混戦・見送り寄り';
 
-combos.sort((a,b)=>b.score-a.score);
+ lastDecision=decision;
 
-const used=new Set();
+ const rank=Array(6);
 
-function take(list,count){
+ boats.forEach((b,i)=>rank[b.i]=i+1);
 
-const out=[];
+ const combos=[];
 
-for(const x of list){
+ for(let a=0;a<6;a++)for(let b=0;b<6;b++)for(let c=0;c<6;c++){
 
-if(used.has(x.text))continue;
+  if(a===b||a===c||b===c)continue;
 
-used.add(x.text);
+  const A=boats.find(x=>x.i===a),B=boats.find(x=>x.i===b),C=boats.find(x=>x.i===c);
 
-out.push(x);
+  let score=A.score*3.0+B.score*1.8+C.score;
 
-if(out.length===count)break;
+  if(A.course===1)score+=5;
 
-}
+  if(a===0)score+=3;
 
-return out;
+  if(a!==0&&firstRank===1)score-=5;
 
-}
+  combos.push({a,b,c,score,text:`${a+1}-${b+1}-${c+1}`});
 
-const main=take(combos.filter(x=>rank[x.a]<=3&&rank[x.b]<=4&&rank[x.c]<=5),8);
+ }
 
-const cover=take(combos.filter(x=>rank[x.a]<=4&&rank[x.b]<=5),7);
+ combos.sort((a,b)=>b.score-a.score);
 
-const holes=take(combos.filter(x=>rank[x.a]>=3),10);
+ const used=new Set();
 
-function fill(list,count){
+ function take(list,count){
 
-if(list.length<count)list.push(...take(combos,count-list.length));
+  const out=[];
 
-}
+  for(const x of list){
 
-fill(main,8);fill(cover,7);fill(holes,10);
+   if(used.has(x.text))continue;
 
-lastPicks={main,cover,holes};
+   used.add(x.text);out.push(x);
 
-const filled=scoring.reduce((s,f)=>s+vals[f.key].filter(v=>v!==null).length,0);
+   if(out.length>=count)break;
 
-const total=scoring.length*6;
+  }
 
-const gap=boats[0].score-boats[1].score;
+  return out;
 
-const quality=filled/total;
+ }
 
-let decision='データ不足。見送りを検討';
+ let main=[],cover=[],holes=[];
 
-if(quality>=.75&&gap>=12)decision='勝負候補';
+ if(decision==='勝負候補'||decision==='慎重に検討'){
 
-else if(quality>=.55&&gap>=6)decision='慎重に検討';
+  main=take(combos.filter(x=>rank[x.a]<=2&&rank[x.b]<=4&&rank[x.c]<=5&&x.score>=combos[0].score-13),8);
 
-else if(quality>=.55)decision='混戦。無理な購入は避ける';
+  cover=take(combos.filter(x=>rank[x.a]<=3&&rank[x.b]<=5&&x.score>=combos[0].score-20),7);
 
-lastDecision=decision;
+  if(decision==='勝負候補'){
 
-$('raceTitle').textContent=`${venues[Number($('stadium').value)-1]} ${$('raceNo').value}R ／ ${$('raceDate').value}`;
+   holes=take(combos.filter(x=>rank[x.a]>=3&&rank[x.a]<=5&&rank[x.b]<=4&&x.score>=combos[0].score-24),10);
 
-$('ranking').innerHTML=boats.map((b,i)=>`<div class="rankitem"><span><span class="ranknum">${i+1}位</span> ${b.i+1}号艇　${escapeHTML(b.name)}</span><b>${b.score.toFixed(1)}点</b></div>`).join('');
+  }
 
-$('analysisComment').innerHTML=`入力データ：${filled}/${total}項目<br>上位2艇の評価差：${gap.toFixed(1)}点<br>1号艇のコース優位を加味しています。<br>評価点は的中確率ではありません。`;
+ }
 
-$('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">データ充足率と評価差による目安です。的中や利益を保証するものではありません。</p>`;
+ lastPicks={main,cover,holes};
 
-$('mainPicks').innerHTML=renderPicks(main,'本線');
+ $('raceTitle').textContent=`${venues[Number($('stadium').value)-1]} ${$('raceNo').value}R ／ ${$('raceDate').value}`;
 
-$('coverPicks').innerHTML=renderPicks(cover,'抑え');
+ $('ranking').innerHTML=boats.map((b,i)=>`<div class="rankitem"><span><span class="ranknum">${i+1}位</span> ${b.i+1}号艇　${escapeHTML(b.name)}</span><b>${b.score.toFixed(1)}点</b></div>`).join('');
 
-$('holePicks').innerHTML=renderPicks(holes,'穴');
+ $('analysisComment').textContent=`入力データ：${filled}/${total}項目 ／ 上位2艇の評価差：${gap.toFixed(1)}点 ／ 1号艇順位：${firstRank}位。評価点は的中確率ではありません。`;
 
-$('analysisPanel').hidden=false;
+ $('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">展示ST・展示タイムが不足する場合は勝負判定を厳しくしています。点数を無理に補完しません。</p>`;
 
-$('picksPanel').hidden=false;
+ $('mainPicks').innerHTML=renderPicks(main,'本線');
 
-$('recordRace').value=$('raceTitle').textContent;
+ $('coverPicks').innerHTML=renderPicks(cover,'抑え');
 
-$('copyStatus').textContent=`作成完了：本線${main.length}点・抑え${cover.length}点・穴${holes.length}点。合計25点。`;
+ $('holePicks').innerHTML=renderPicks(holes,'穴');
+
+ if(!main.length&&!cover.length&&!holes.length){
+
+  $('mainPicks').innerHTML='<p class="warning">データ不足または混戦のため見送り。無理に買い目を作成しません。</p>';
+
+ }
+
+ $('analysisPanel').hidden=false;
+
+ $('picksPanel').hidden=false;
+
+ $('recordRace').value=$('raceTitle').textContent;
+
+ $('copyStatus').textContent=`作成：本線${main.length}点・抑え${cover.length}点・穴${holes.length}点。`;
 
 }
 
 function groupedNotation(list){
 
-const byFirst=new Map();
+ const byFirst=new Map();
 
-list.forEach(x=>{
+ list.forEach(x=>{
 
-if(!byFirst.has(x.a))byFirst.set(x.a,new Map());
+  if(!byFirst.has(x.a))byFirst.set(x.a,new Map());
 
-const m=byFirst.get(x.a);
+  const m=byFirst.get(x.a);
 
-if(!m.has(x.b))m.set(x.b,new Set());
+  if(!m.has(x.b))m.set(x.b,new Set());
 
-m.get(x.b).add(x.c);
+  m.get(x.b).add(x.c);
 
-});
+ });
 
-const out=[];
+ const out=[];
 
-for(const [a,m] of byFirst){
+ for(const [a,m] of byFirst){
 
-const groups=new Map();
+  const groups=new Map();
 
-for(const [b,set] of m){
+  for(const [b,set] of m){
 
-const third=[...set].sort((x,y)=>x-y);
+   const third=[...set].sort((x,y)=>x-y),sig=third.join(',');
 
-const sig=third.join(',');
+   if(!groups.has(sig))groups.set(sig,{seconds:[],third});
 
-if(!groups.has(sig))groups.set(sig,{seconds:[],third});
+   groups.get(sig).seconds.push(b);
 
-groups.get(sig).seconds.push(b);
+  }
 
-}
+  const done=new Set();
 
-const done=new Set();
+  for(const g of groups.values()){
 
-for(const g of groups.values()){
+   if(g.seconds.length>=2){
 
-if(g.seconds.length>=2){
+    g.seconds.forEach(x=>done.add(x));
 
-g.seconds.forEach(x=>done.add(x));
+    out.push({text:`${a+1}-${g.seconds.sort((x,y)=>x-y).map(x=>x+1).join('')}=${g.third.map(x=>x+1).join('')}`,count:g.seconds.length*g.third.length});
 
-out.push({text:`${a+1}-${g.seconds.sort((x,y)=>x-y).map(x=>x+1).join('')}=${g.third.map(x=>x+1).join('')}`,count:g.seconds.length*g.third.length});
+   }
 
-}
+  }
 
-}
+  for(const [b,set] of m){
 
-for(const [b,set] of m){
+   if(done.has(b))continue;
 
-if(done.has(b))continue;
+   out.push({text:`${a+1}-${b+1}-${[...set].sort((x,y)=>x-y).map(x=>x+1).join('')}`,count:set.size});
 
-out.push({text:`${a+1}-${b+1}-${[...set].sort((x,y)=>x-y).map(x=>x+1).join('')}`,count:set.size});
+  }
 
-}
+ }
 
-}
-
-return out;
+ return out;
 
 }
 
 function renderPicks(list,label){
 
-return groupedNotation(list).map(x=>`<div class="pick"><strong>${x.text}</strong><small>${label} ／ ${x.count}点</small></div>`).join('');
+ return groupedNotation(list).map(x=>`<div class="pick"><strong>${x.text}</strong><small>${label} ／ ${x.count}点</small></div>`).join('')||'<p class="muted">該当買い目なし</p>';
 
 }
 
 async function copyPicks(){
 
-if(!lastPicks.main.length){$('copyStatus').textContent='先にAI分析してください。';return;}
+ const all=[...lastPicks.main,...lastPicks.cover,...lastPicks.holes];
 
-const content=[
+ if(!all.length){$('copyStatus').textContent='見送り判定のため買い目はありません。';return;}
 
-'🔥 YUTAKA BOAT AI PRO 🔥',
+ const content=[
 
-$('raceTitle').textContent,
+ '🔥 YUTAKA BOAT AI PRO 🔥',$('raceTitle').textContent,'',
 
-'',
+ '【AI判定】'+lastDecision,'',
 
-'【AI判定】'+lastDecision,
+ '【本線】',...groupedNotation(lastPicks.main).map(x=>x.text),'',
 
-'',
+ '【抑え】',...groupedNotation(lastPicks.cover).map(x=>x.text),'',
 
-'【本線】',...groupedNotation(lastPicks.main).map(x=>x.text),
+ '【穴】',...groupedNotation(lastPicks.holes).map(x=>x.text)
 
-'',
+ ].join('\n');
 
-'【抑え】',...groupedNotation(lastPicks.cover).map(x=>x.text),
+ try{await navigator.clipboard.writeText(content);$('copyStatus').textContent='コピーしました。';}
 
-'',
+ catch(e){
 
-'【穴】',...groupedNotation(lastPicks.holes).map(x=>x.text)
+  const area=document.createElement('textarea');area.value=content;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();$('copyStatus').textContent='コピーしました。';
 
-].join('\n');
-
-try{
-
-await navigator.clipboard.writeText(content);
-
-$('copyStatus').textContent='コピーしました。';
-
-}catch(e){
-
-const area=document.createElement('textarea');
-
-area.value=content;document.body.appendChild(area);
-
-area.select();document.execCommand('copy');area.remove();
-
-$('copyStatus').textContent='コピーしました。';
-
-}
+ }
 
 }
 
 function getRecords(){
 
-try{
+ try{const d=JSON.parse(localStorage.getItem('yutakaRecords')||'[]');return Array.isArray(d)?d:[];}
 
-const d=JSON.parse(localStorage.getItem('yutakaRecords')||'[]');
-
-return Array.isArray(d)?d:[];
-
-}catch(e){return [];}
+ catch(e){return [];}
 
 }
 
 function saveRecord(){
 
-const race=$('recordRace').value.trim();
+ const race=$('recordRace').value.trim(),buy=Number($('recordBuy').value),ret=Number($('recordReturn').value);
 
-const buy=Number($('recordBuy').value);
+ if(!race||!Number.isFinite(buy)||!Number.isFinite(ret)||buy<0||ret<0){alert('レース名・購入金額・払戻金額を入力してください。');return;}
 
-const ret=Number($('recordReturn').value);
+ const records=getRecords();
 
-if(!race||!Number.isFinite(buy)||!Number.isFinite(ret)||buy<0||ret<0){
+ records.unshift({race,buy,ret,date:new Date().toISOString(),hit:ret>0});
 
-alert('レース名・購入金額・払戻金額を入力してください。');
+ localStorage.setItem('yutakaRecords',JSON.stringify(records));
 
-return;
+ $('recordBuy').value='';$('recordReturn').value='';
 
-}
-
-const records=getRecords();
-
-records.unshift({race,buy,ret,date:new Date().toISOString(),hit:ret>0});
-
-localStorage.setItem('yutakaRecords',JSON.stringify(records));
-
-$('recordBuy').value='';
-
-$('recordReturn').value='';
-
-renderRecords();
-
-alert('成績を保存しました。');
+ renderRecords();alert('成績を保存しました。');
 
 }
 
 function deleteRecord(i){
 
-const records=getRecords();
+ const records=getRecords();records.splice(i,1);
 
-records.splice(i,1);
-
-localStorage.setItem('yutakaRecords',JSON.stringify(records));
-
-renderRecords();
+ localStorage.setItem('yutakaRecords',JSON.stringify(records));renderRecords();
 
 }
 
 function renderRecords(){
 
-const records=getRecords();
+ const records=getRecords();
 
-const buy=records.reduce((s,r)=>s+(Number(r.buy)||0),0);
+ const buy=records.reduce((s,r)=>s+(Number(r.buy)||0),0);
 
-const ret=records.reduce((s,r)=>s+(Number(r.ret)||0),0);
+ const ret=records.reduce((s,r)=>s+(Number(r.ret)||0),0);
 
-const hits=records.filter(r=>Number(r.ret)>0).length;
+ const hits=records.filter(r=>Number(r.ret)>0).length;
 
-const roi=buy?ret/buy*100:0;
+ const roi=buy?ret/buy*100:0;
 
-$('stats').innerHTML=`
+ $('stats').innerHTML=`
 
-<div class="stat"><small>記録レース数</small><b>${records.length}</b></div>
+ <div class="stat"><small>記録レース数</small><b>${records.length}</b></div>
 
-<div class="stat"><small>払戻あり率</small><b>${records.length?(hits/records.length*100).toFixed(1):'0.0'}%</b></div>
+ <div class="stat"><small>払戻あり率</small><b>${records.length?(hits/records.length*100).toFixed(1):'0.0'}%</b></div>
 
-<div class="stat"><small>購入合計</small><b>${buy.toLocaleString()}円</b></div>
+ <div class="stat"><small>購入合計</small><b>${buy.toLocaleString()}円</b></div>
 
-<div class="stat"><small>払戻合計</small><b>${ret.toLocaleString()}円</b></div>
+ <div class="stat"><small>払戻合計</small><b>${ret.toLocaleString()}円</b></div>
 
-<div class="stat"><small>収支</small><b>${(ret-buy).toLocaleString()}円</b></div>
+ <div class="stat"><small>収支</small><b>${(ret-buy).toLocaleString()}円</b></div>
 
-<div class="stat"><small>回収率</small><b>${roi.toFixed(1)}%</b></div>`;
+ <div class="stat"><small>回収率</small><b>${roi.toFixed(1)}%</b></div>`;
 
-const byVenue={};
+ const byVenue={};
 
-records.forEach(r=>{
+ records.forEach(r=>{
 
-const venue=venues.find(v=>String(r.race||'').includes(v));
+  const venue=venues.find(v=>String(r.race||'').includes(v));
 
-if(!venue)return;
+  if(!venue)return;
 
-if(!byVenue[venue])byVenue[venue]={count:0,buy:0,ret:0,hits:0};
+  if(!byVenue[venue])byVenue[venue]={count:0,buy:0,ret:0,hits:0};
 
-const x=byVenue[venue];
+  const x=byVenue[venue];x.count++;x.buy+=Number(r.buy)||0;x.ret+=Number(r.ret)||0;if(Number(r.ret)>0)x.hits++;
 
-x.count++;
+ });
 
-x.buy+=Number(r.buy)||0;
+ $('venueStats').innerHTML='<h3>会場別成績</h3>'+Object.entries(byVenue).map(([name,x])=>`<div class="record"><b>${name}</b><div class="muted">記録 ${x.count}レース ／ 払戻あり ${x.hits} ／ 回収率 ${x.buy?(x.ret/x.buy*100).toFixed(1):'0.0'}% ／ 収支 ${(x.ret-x.buy).toLocaleString()}円</div></div>`).join('')||'<p class="muted">会場別データはまだありません。</p>';
 
-x.ret+=Number(r.ret)||0;
+ $('records').innerHTML=records.length?records.map((r,i)=>`<div class="record"><div class="recordtop"><b>${escapeHTML(r.race)}</b> <button class="delete" data-index="${i}">削除</button></div><div class="muted">購入 ${Number(r.buy).toLocaleString()}円 ／ 払戻 ${Number(r.ret).toLocaleString()}円 ／ 収支 ${(Number(r.ret)-Number(r.buy)).toLocaleString()}円</div></div>`).join(''):'<p class="muted">まだ成績はありません。</p>';
 
-if(Number(r.ret)>0)x.hits++;
-
-});
-
-$('venueStats').innerHTML='<h3>会場別成績</h3>'+Object.entries(byVenue).map(([name,x])=>`
-
-<div class="record"><b>${name}</b>
-
-<div class="muted">記録 ${x.count}レース ／ 払戻あり ${x.hits} ／ 回収率 ${x.buy?(x.ret/x.buy*100).toFixed(1):'0.0'}% ／ 収支 ${(x.ret-x.buy).toLocaleString()}円</div></div>`).join('')||'<p class="muted">会場別データはまだありません。</p>';
-
-$('records').innerHTML=records.length?records.map((r,i)=>`
-
-<div class="record">
-
-<div class="recordtop"><b>${escapeHTML(r.race)}</b><button class="delete" data-index="${i}">削除</button></div>
-
-<div class="muted">購入 ${Number(r.buy).toLocaleString()}円 ／ 払戻 ${Number(r.ret).toLocaleString()}円 ／ 収支 ${(Number(r.ret)-Number(r.buy)).toLocaleString()}円</div>
-
-</div>`).join(''):'<p class="muted">まだ成績はありません。</p>';
-
-$('records').querySelectorAll('button[data-index]').forEach(b=>{
-
-b.onclick=()=>{if(confirm('この成績を削除しますか？'))deleteRecord(Number(b.dataset.index));};
-
-});
+ $('records').querySelectorAll('button[data-index]').forEach(b=>b.onclick=()=>{if(confirm('この成績を削除しますか？'))deleteRecord(Number(b.dataset.index));});
 
 }
 
