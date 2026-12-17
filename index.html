@@ -40,7 +40,11 @@ h3{font-size:15px;color:#f0cf70;margin:17px 0 8px}
 
 input,select,textarea{width:100%;min-width:0;background:#080d15;border:1px solid #39475b;color:white;border-radius:8px;padding:10px;font-size:15px}
 
+textarea{min-height:75px;resize:vertical}
+
 button{cursor:pointer}
+
+button:disabled{opacity:.4;cursor:not-allowed}
 
 .btn{width:100%;border:0;border-radius:9px;padding:13px;background:linear-gradient(90deg,#d7ad50,#f1d98c);color:#17120a;font-weight:900;font-size:15px;margin-top:11px}
 
@@ -100,7 +104,13 @@ button{cursor:pointer}
 
 [hidden]{display:none!important}
 
-@media(min-width:650px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:650px){
+
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+}
 
 </style>
 
@@ -112,7 +122,7 @@ button{cursor:pointer}
 
 <h1>🔥 YUTAKA BOAT AI PRO 🔥</h1>
 
-<p>24場対応・6艇総合評価・23点固定・折り返し表示・成績管理</p>
+<p>24場対応・6艇総合評価・25点固定・折り返し表示・穴50倍以上・成績管理</p>
 
 </header>
 
@@ -160,7 +170,7 @@ button{cursor:pointer}
 
 <div id="boats"></div>
 
-<button class="btn" id="analyzeBtn">🔥 AI総合分析・23点買い目作成</button>
+<button class="btn" id="analyzeBtn">🔥 AI総合分析・25点買い目作成</button>
 
 </section>
 
@@ -180,9 +190,9 @@ button{cursor:pointer}
 
 <section class="panel" id="picksPanel" hidden>
 
-<h2>④ AI買い目【合計23点固定】</h2>
+<h2>④ AI買い目【合計25点固定】</h2>
 
-<p class="muted">本線8点・押さえ7点・穴8点。折り返し記号「＝」は2着と3着のグループを入れ替えます。</p>
+<p class="muted">本線8点・押さえ7点・穴10点。折り返し記号「＝」は2着と3着のグループを入れ替えます。</p>
 
 <h3>🔥 本線 8点</h3>
 
@@ -196,15 +206,29 @@ button{cursor:pointer}
 
 <div id="coverPicks"></div>
 
-<h3>💥 穴 8点</h3>
+<h3>💥 穴 10点【50倍以上限定】</h3>
 
 <div id="holeSummary" class="pick-summary"></div>
 
 <div id="holePicks"></div>
 
+<div class="resultbox">
+
+<b>穴オッズ確認</b>
+
+<p class="muted">穴10点の元の買い目順に、公式3連単オッズをカンマ区切りで入力してください。50倍未満は条件未達です。</p>
+
+<textarea id="holeOdds" placeholder="例：52.3,68.5,105.2,78.1,150.4,55.6,92.3,200.5,61.2,88.8"></textarea>
+
+<button class="btn secondary" id="checkOdds">穴10点のオッズを確認</button>
+
+<div id="oddsStatus" class="status">オッズ未確認</div>
+
+</div>
+
 <div id="totalPickSummary" class="resultbox"></div>
 
-<button class="btn secondary" id="copyPicks">23点の買い目をまとめてコピー</button>
+<button class="btn secondary" id="copyPicks">25点の買い目をまとめてコピー</button>
 
 <div id="copyStatus" class="status"></div>
 
@@ -226,9 +250,9 @@ button{cursor:pointer}
 
 <div class="field"><label>レース名</label><input id="recordRace" placeholder="例：鳴門 1R"></div>
 
-<div class="field"><label>購入金額（円）</label><input id="recordBuy" type="number" min="0" placeholder="例：2300"></div>
+<div class="field"><label>購入金額（円）</label><input id="recordBuy" type="number" min="0"></div>
 
-<div class="field"><label>払戻金額（円）</label><input id="recordReturn" type="number" min="0" placeholder="外れは0"></div>
+<div class="field"><label>払戻金額（円）</label><input id="recordReturn" type="number" min="0"></div>
 
 </div>
 
@@ -312,6 +336,8 @@ let currentRaceData=null;
 
 let lastResult=null;
 
+let oddsVerified=false;
+
 function init(){
 
  $('stadium').innerHTML=venues.map((v,i)=>`<option value="${i+1}">${i+1}. ${v}</option>`).join('');
@@ -330,7 +356,17 @@ function init(){
 
  $('copyPicks').onclick=copyPicks;
 
+ $('checkOdds').onclick=checkOdds;
+
  $('saveRecord').onclick=saveRecord;
+
+ $('holeOdds').addEventListener('input',()=>{
+
+  oddsVerified=false;
+
+  $('oddsStatus').textContent='オッズが変更されました。再確認してください。';
+
+ });
 
  renderRecords();
 
@@ -498,7 +534,7 @@ async function fetchRaceData(){
 
  }catch(e){
 
-  $('fetchStatus').textContent='自動取得できませんでした。\n'+e.message+'\n取得先の仕様や開催日を確認してください。手入力でも分析できます。';
+  $('fetchStatus').textContent='自動取得できませんでした。\n'+e.message+'\n開催日や取得先を確認してください。手入力でも分析できます。';
 
  }finally{
 
@@ -542,9 +578,7 @@ function checkPredictionResult(result){
 
  const racers=Array.isArray(result.racers)?result.racers:Object.values(result.racers||{});
 
- const ordered=racers.filter(r=>r&&r.place_number!==undefined)
-
-  .sort((a,b)=>Number(a.place_number)-Number(b.place_number));
+ const ordered=racers.filter(r=>r&&r.place_number!==undefined).sort((a,b)=>Number(a.place_number)-Number(b.place_number));
 
  if(ordered.length<3)return;
 
@@ -596,23 +630,7 @@ function commentScore(i){
 
 }
 
-/*
-
-買い目を折り返し表記にまとめる。
-
-例：1-23=456
-
-前半：1-2-4、1-2-5、1-2-6、
-
-      1-3-4、1-3-5、1-3-6
-
-折返：1-4-2、1-5-2、1-6-2、
-
-      1-4-3、1-5-3、1-6-3
-
-必ず元の買い目に存在する組み合わせだけをまとめる。
-
-*/
+/* 買い目を、実在する組み合わせだけで折り返し表記にまとめる */
 
 function compactPicks(list){
 
@@ -630,41 +648,27 @@ function compactPicks(list){
 
    const others=lane.filter(n=>n!==a);
 
-   const subsets=[];
+   for(let mask1=1;mask1<(1<<others.length);mask1++){
 
-   for(let mask=1;mask<(1<<others.length);mask++){
+    const left=others.filter((n,i)=>mask1&(1<<i));
 
-    const arr=others.filter((n,i)=>mask&(1<<i));
+    for(let mask2=1;mask2<(1<<others.length);mask2++){
 
-    subsets.push(arr);
-
-   }
-
-   for(const left of subsets){
-
-    for(const right of subsets){
+     const right=others.filter((n,i)=>mask2&(1<<i));
 
      if(left.some(n=>right.includes(n)))continue;
 
      const group=[];
 
-     for(const b of left){
+     for(const b of left)for(const c of right){
 
-      for(const c of right){
-
-       group.push(`${a}-${b}-${c}`);
-
-       group.push(`${a}-${c}-${b}`);
-
-      }
+      group.push(`${a}-${b}-${c}`,`${a}-${c}-${b}`);
 
      }
 
      const present=group.filter(t=>remaining.has(t));
 
-     if(present.length!==group.length)continue;
-
-     if(present.length<4)continue;
+     if(present.length!==group.length||present.length<4)continue;
 
      if(!best||present.length>best.items.length){
 
@@ -684,15 +688,15 @@ function compactPicks(list){
 
    output.push(best);
 
-   continue;
+  }else{
+
+   const first=remaining.values().next().value;
+
+   remaining.delete(first);
+
+   output.push({items:[first],text:first,points:1});
 
   }
-
-  const first=remaining.values().next().value;
-
-  remaining.delete(first);
-
-  output.push({items:[first],text:first,points:1});
 
  }
 
@@ -702,9 +706,7 @@ function compactPicks(list){
 
 function renderPicks(list){
 
- const groups=compactPicks(list);
-
- return groups.map((g,i)=>
+ return compactPicks(list).map(g=>
 
   `<div class="pick"><strong>${g.text}</strong><small>${g.points}点</small></div>`
 
@@ -714,11 +716,9 @@ function renderPicks(list){
 
 function renderCopySection(title,list){
 
- const groups=compactPicks(list);
-
  return `【${title} ${list.length}点】\n`+
 
- groups.map(g=>`${g.text}（${g.points}点）`).join('\n');
+ compactPicks(list).map(g=>`${g.text}（${g.points}点）`).join('\n');
 
 }
 
@@ -762,9 +762,7 @@ function analyze(){
 
  ];
 
- const vals={};
-
- const norm={};
+ const vals={},norm={};
 
  scoring.forEach(f=>{
 
@@ -776,11 +774,7 @@ function analyze(){
 
  const boats=Array.from({length:6},(_,i)=>{
 
-  let total=0;
-
-  let weight=0;
-
-  let available=0;
+  let total=0,weight=0,available=0;
 
   scoring.forEach(f=>{
 
@@ -821,6 +815,14 @@ function analyze(){
   const f=getField('f_count',i);
 
   if(f!==null)score-=Math.min(f,3)*1.5;
+
+  /* 1号艇の基本的なイン有利を評価に反映 */
+
+  if(i===0)score+=7;
+
+  if(i===0&&actualCourse===1)score+=3;
+
+  if(i===0&&grade==='A1')score+=1;
 
   return {i,score,name:$('boatName'+i).textContent,weight,available,course:actualCourse};
 
@@ -876,11 +878,11 @@ function analyze(){
 
  combos.sort((a,b)=>b.score-a.score);
 
- // 本線8点
+ /* 本線8点 */
 
  const main=combos.slice(0,8);
 
- // 押さえ7点
+ /* 押さえ7点 */
 
  const used=new Set(main.map(x=>x.text));
 
@@ -898,19 +900,19 @@ function analyze(){
 
  }
 
- // 穴8点
+ /* 穴10点：本線・押さえと重複しない高配当狙い */
 
  const holeCandidates=combos.filter(x=>
 
   !used.has(x.text)&&
 
-  ((rank[x.a]>=2&&rank[x.a]<=5)||(rank[x.b]>=2&&rank[x.b]<=5))
+  (rank[x.a]>=2||rank[x.b]>=3||rank[x.c]>=3)
 
  ).sort((x,y)=>{
 
-  const upsetX=(rank[x.a]>=2?5:0)+(rank[x.b]>=3?3:0)+(rank[x.c]>=3?1:0);
+  const upsetX=(rank[x.a]>=2?5:0)+(rank[x.b]>=3?3:0)+(rank[x.c]>=3?2:0);
 
-  const upsetY=(rank[y.a]>=2?5:0)+(rank[y.b]>=3?3:0)+(rank[y.c]>=3?1:0);
+  const upsetY=(rank[y.a]>=2?5:0)+(rank[y.b]>=3?3:0)+(rank[y.c]>=3?2:0);
 
   return upsetY-upsetX||y.score-x.score;
 
@@ -926,15 +928,13 @@ function analyze(){
 
   used.add(x.text);
 
-  if(holes.length===8)break;
+  if(holes.length===10)break;
 
  }
 
- // 不足分は未使用候補から補充
-
  for(const x of combos){
 
-  if(holes.length>=8)break;
+  if(holes.length>=10)break;
 
   if(used.has(x.text))continue;
 
@@ -945,6 +945,14 @@ function analyze(){
  }
 
  lastPicks={main,cover,holes};
+
+ oddsVerified=false;
+
+ $('holeOdds').value='';
+
+ $('oddsStatus').textContent='オッズ未確認。公式オッズを入力してください。';
+
+ $('copyPicks').disabled=true;
 
  const actualCount=main.length+cover.length+holes.length;
 
@@ -966,7 +974,7 @@ function analyze(){
 
  $('analysisComment').textContent=`入力データ：${filled}/${total}項目 ／ 上位2艇の評価差：${gap.toFixed(1)}点 ／ 1号艇順位：${firstRank}位。評価点は的中確率ではありません。`;
 
- $('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">展示ST・展示タイム・モーター・選手評価を総合しています。データ不足時は精度が下がります。</p>`;
+ $('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">展示ST・展示タイム・モーター・選手評価・1号艇のイン有利を総合しています。データ不足時は精度が下がります。</p>`;
 
  $('mainPicks').innerHTML=renderPicks(main);
 
@@ -978,9 +986,9 @@ function analyze(){
 
  $('coverSummary').textContent=`実際の組み合わせ：${cover.length}点`;
 
- $('holeSummary').textContent=`実際の組み合わせ：${holes.length}点`;
+ $('holeSummary').textContent=`穴候補：${holes.length}点。50倍以上の確認が必要です。`;
 
- $('totalPickSummary').innerHTML=`<b>合計 ${actualCount}点</b><p class="muted">本線 ${main.length}点 ＋ 押さえ ${cover.length}点 ＋ 穴 ${holes.length}点</p>`;
+ $('totalPickSummary').innerHTML=`<b>合計 ${actualCount}点</b><p class="muted">本線 ${main.length}点 ＋ 押さえ ${cover.length}点 ＋ 穴 ${holes.length}点</p><p class="warning">穴のオッズ確認が完了するまで、条件達成とは判定しません。</p>`;
 
  $('analysisPanel').hidden=false;
 
@@ -994,11 +1002,65 @@ function analyze(){
 
 }
 
+function checkOdds(){
+
+ if(lastPicks.holes.length!==10){
+
+  $('oddsStatus').textContent='穴候補が10点そろっていません。';
+
+  return;
+
+ }
+
+ const values=$('holeOdds').value.split(/[,、\s]+/).filter(Boolean).map(Number);
+
+ if(values.length!==10||values.some(v=>!Number.isFinite(v)||v<=0)){
+
+  oddsVerified=false;
+
+  $('copyPicks').disabled=true;
+
+  $('oddsStatus').innerHTML='<span class="warning">オッズを10個、正しく入力してください。</span>';
+
+  return;
+
+ }
+
+ const low=values.filter(v=>v<50);
+
+ if(low.length){
+
+  oddsVerified=false;
+
+  $('copyPicks').disabled=true;
+
+  $('oddsStatus').innerHTML=`<span class="warning">条件未達：${low.length}点が50倍未満です。穴10点の条件を満たしていません。</span>`;
+
+  return;
+
+ }
+
+ oddsVerified=true;
+
+ $('copyPicks').disabled=false;
+
+ $('oddsStatus').innerHTML='<span class="good">確認OK：穴10点すべて50倍以上です。</span>';
+
+}
+
 async function copyPicks(){
+
+ if(!oddsVerified){
+
+  $('copyStatus').textContent='先に穴10点すべての50倍以上を確認してください。';
+
+  return;
+
+ }
 
  const total=lastPicks.main.length+lastPicks.cover.length+lastPicks.holes.length;
 
- const text=`🔥 YUTAKA BOAT AI
+ const text=`🔥🔥🔥 YUTAKA BOAT AI PRO 🔥🔥🔥
 
 ${$('raceTitle').textContent}
 
@@ -1006,7 +1068,7 @@ ${renderCopySection('本線',lastPicks.main)}
 
 ${renderCopySection('押さえ',lastPicks.cover)}
 
-${renderCopySection('穴',lastPicks.holes)}
+${renderCopySection('穴（50倍以上確認済み）',lastPicks.holes)}
 
 合計${total}点`;
 
