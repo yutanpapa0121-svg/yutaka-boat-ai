@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T05:05:25.844Z",
+  "updated_at": "2026-12-19T05:40:11.621Z",
   "source": "https://boatraceopenapi.github.io/api/v1/today.json",
   "venues": [
     {
@@ -2624,8 +2624,8 @@
           "title": "マスターズリーグ第9戦",
           "subtitle": "予選",
           "closing_time": "2026-12-19 13:56:00",
-          "is_active": true,
-          "status": "未終了",
+          "is_active": false,
+          "status": "終了",
           "racers": [
             {
               "lane": 1,
@@ -2831,101 +2831,164 @@
             "date": "2026-12-19",
             "stadium_number": 2,
             "race_number": 8,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
-            "technique_number_source": null,
-            "technique_number": null,
+            "wind_speed_source": "0m",
+            "wind_speed": 0,
+            "wind_direction_number_source": "無風",
+            "wind_direction_number": 17,
+            "wave_height_source": "0cm",
+            "wave_height": 0,
+            "weather_number_source": "曇り",
+            "weather_number": 2,
+            "air_temperature_source": "12.0℃",
+            "air_temperature": 12,
+            "water_temperature_source": "10.0℃",
+            "water_temperature": 10,
+            "technique_number_source": "まくり差し",
+            "technique_number": 4,
             "remarks": null,
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 1,
+                "start_timing_source": ".28",
+                "start_timing": 0.28,
+                "place_number_source": "6",
+                "place_number": 6,
+                "number_source": "4104",
+                "number": 4104,
+                "name": "木下 陽介"
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 2,
+                "start_timing_source": ".25",
+                "start_timing": 0.25,
+                "place_number_source": "5",
+                "place_number": 5,
+                "number_source": "3455",
+                "number": 3455,
+                "name": "谷本 幸司"
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 3,
+                "start_timing_source": ".17",
+                "start_timing": 0.17,
+                "place_number_source": "3",
+                "place_number": 3,
+                "number_source": "3777",
+                "number": 3777,
+                "name": "樋口 亮"
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 4,
+                "start_timing_source": ".15",
+                "start_timing": 0.15,
+                "place_number_source": "1",
+                "place_number": 1,
+                "number_source": "3952",
+                "number": 3952,
+                "name": "中澤 和志"
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 5,
+                "start_timing_source": ".13",
+                "start_timing": 0.13,
+                "place_number_source": "2",
+                "place_number": 2,
+                "number_source": "3339",
+                "number": 3339,
+                "name": "泉 具巳"
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 6,
+                "start_timing_source": ".19",
+                "start_timing": 0.19,
+                "place_number_source": "4",
+                "place_number": 4,
+                "number_source": "3662",
+                "number": 3662,
+                "name": "大庭 元明"
               }
             },
             "payouts": {
-              "trifecta": [],
-              "trio": [],
-              "exacta": [],
-              "quinella": [],
-              "quinella_place": [],
-              "win": [],
-              "place": []
+              "trifecta": [
+                {
+                  "combination": "4-5-3",
+                  "amount": 2170,
+                  "label": null
+                }
+              ],
+              "trio": [
+                {
+                  "combination": "3=4=5",
+                  "amount": 850,
+                  "label": null
+                }
+              ],
+              "exacta": [
+                {
+                  "combination": "4-5",
+                  "amount": 790,
+                  "label": null
+                }
+              ],
+              "quinella": [
+                {
+                  "combination": "4=5",
+                  "amount": 770,
+                  "label": null
+                }
+              ],
+              "quinella_place": [
+                {
+                  "combination": "4=5",
+                  "amount": 250,
+                  "label": null
+                },
+                {
+                  "combination": "3=4",
+                  "amount": 270,
+                  "label": null
+                },
+                {
+                  "combination": "3=5",
+                  "amount": 390,
+                  "label": null
+                }
+              ],
+              "win": [
+                {
+                  "combination": "4",
+                  "amount": 250,
+                  "label": null
+                }
+              ],
+              "place": [
+                {
+                  "combination": "4",
+                  "amount": 450,
+                  "label": null
+                },
+                {
+                  "combination": "5",
+                  "amount": 360,
+                  "label": null
+                }
+              ]
             },
             "refunds": []
           },
-          "trifecta_result": []
+          "trifecta_result": [
+            {
+              "combination": "4-5-3",
+              "amount": 2170,
+              "label": null
+            }
+          ]
         },
         {
           "race_no": 9,
@@ -2943,10 +3006,10 @@
               "motor_second_rate": 39.22,
               "national_top_2_percent": 26.8,
               "local_top_2_percent": 21.43,
-              "exhibition_time": null,
+              "exhibition_time": 6.66,
               "avg_st": 0.19,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.28,
+              "course": 1,
               "motor_number": 3
             },
             {
@@ -2957,10 +3020,10 @@
               "motor_second_rate": 35.96,
               "national_top_2_percent": 34.62,
               "local_top_2_percent": 32,
-              "exhibition_time": null,
+              "exhibition_time": 6.67,
               "avg_st": 0.21,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": -0.12,
+              "course": 2,
               "motor_number": 19
             },
             {
@@ -2971,10 +3034,10 @@
               "motor_second_rate": 42.86,
               "national_top_2_percent": 36.44,
               "local_top_2_percent": 37.93,
-              "exhibition_time": null,
+              "exhibition_time": 6.64,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.08,
+              "course": 3,
               "motor_number": 57
             },
             {
@@ -2985,10 +3048,10 @@
               "motor_second_rate": 32.65,
               "national_top_2_percent": 35.48,
               "local_top_2_percent": 25,
-              "exhibition_time": null,
+              "exhibition_time": 6.75,
               "avg_st": 0.16,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.2,
+              "course": 4,
               "motor_number": 31
             },
             {
@@ -2999,10 +3062,10 @@
               "motor_second_rate": 36.46,
               "national_top_2_percent": 35.11,
               "local_top_2_percent": 57.14,
-              "exhibition_time": null,
+              "exhibition_time": 6.7,
               "avg_st": 0.17,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.09,
+              "course": 5,
               "motor_number": 27
             },
             {
@@ -3013,10 +3076,10 @@
               "motor_second_rate": 48.94,
               "national_top_2_percent": 18.52,
               "local_top_2_percent": 33.33,
-              "exhibition_time": null,
+              "exhibition_time": 6.69,
               "avg_st": 0.17,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.18,
+              "course": 6,
               "motor_number": 54
             }
           ],
@@ -3039,15 +3102,15 @@
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 1,
+                "start_timing_source": ".28",
+                "start_timing": 0.28,
                 "weight_source": "52.0kg",
                 "weight": 52,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.66",
+                "exhibition_time": 6.66,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -3055,15 +3118,15 @@
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 2,
+                "start_timing_source": "F.12",
+                "start_timing": -0.12,
                 "weight_source": "51.5kg",
                 "weight": 51.5,
                 "weight_adjustment_source": "0.5",
                 "weight_adjustment": 0.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.67",
+                "exhibition_time": 6.67,
                 "tilt_adjustment_source": "0.0",
                 "tilt_adjustment": 0,
                 "propeller": null,
@@ -3071,15 +3134,15 @@
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 3,
+                "start_timing_source": ".08",
+                "start_timing": 0.08,
                 "weight_source": "52.5kg",
                 "weight": 52.5,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.64",
+                "exhibition_time": 6.64,
                 "tilt_adjustment_source": "0.0",
                 "tilt_adjustment": 0,
                 "propeller": null,
@@ -3087,15 +3150,15 @@
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 4,
+                "start_timing_source": ".20",
+                "start_timing": 0.2,
                 "weight_source": "57.3kg",
                 "weight": 57.3,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.75",
+                "exhibition_time": 6.75,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -3103,15 +3166,15 @@
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 5,
+                "start_timing_source": ".09",
+                "start_timing": 0.09,
                 "weight_source": "55.9kg",
                 "weight": 55.9,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.70",
+                "exhibition_time": 6.7,
                 "tilt_adjustment_source": "0.0",
                 "tilt_adjustment": 0,
                 "propeller": null,
@@ -3119,15 +3182,15 @@
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 6,
+                "start_timing_source": ".18",
+                "start_timing": 0.18,
                 "weight_source": "51.0kg",
                 "weight": 51,
                 "weight_adjustment_source": "1.0",
                 "weight_adjustment": 1,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.69",
+                "exhibition_time": 6.69,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -6774,8 +6837,8 @@
           "title": "四市組合設立59周年記念BTS市原カップ",
           "subtitle": "一般",
           "closing_time": "2026-12-19 13:45:00",
-          "is_active": true,
-          "status": "未終了",
+          "is_active": false,
+          "status": "終了",
           "racers": [
             {
               "lane": 1,
@@ -6993,101 +7056,167 @@
             "date": "2026-12-19",
             "stadium_number": 5,
             "race_number": 8,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
-            "technique_number_source": null,
-            "technique_number": null,
-            "remarks": null,
+            "wind_speed_source": "1m",
+            "wind_speed": 1,
+            "wind_direction_number_source": "北東",
+            "wind_direction_number": 3,
+            "wave_height_source": "2cm",
+            "wave_height": 2,
+            "weather_number_source": "晴",
+            "weather_number": 1,
+            "air_temperature_source": "13.0℃",
+            "air_temperature": 13,
+            "water_temperature_source": "13.0℃",
+            "water_temperature": 13,
+            "technique_number_source": "逃げ",
+            "technique_number": 1,
+            "remarks": "【返還艇あり】",
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 1,
+                "start_timing_source": ".09",
+                "start_timing": 0.09,
+                "place_number_source": "1",
+                "place_number": 1,
+                "number_source": "4782",
+                "number": 4782,
+                "name": "浜崎 準也"
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 2,
+                "start_timing_source": ".05",
+                "start_timing": 0.05,
+                "place_number_source": "4",
+                "place_number": 4,
+                "number_source": "4813",
+                "number": 4813,
+                "name": "宮内 直哉"
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 3,
+                "start_timing_source": ".02",
+                "start_timing": 0.02,
+                "place_number_source": "2",
+                "place_number": 2,
+                "number_source": "3319",
+                "number": 3319,
+                "name": "山崎 義明"
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 4,
+                "start_timing_source": "F.02",
+                "start_timing": -0.02,
+                "place_number_source": "F",
+                "place_number": 14,
+                "number_source": "3436",
+                "number": 3436,
+                "name": "柏野 幸二"
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 5,
+                "start_timing_source": "F.02",
+                "start_timing": -0.02,
+                "place_number_source": "F",
+                "place_number": 14,
+                "number_source": "5077",
+                "number": 5077,
+                "name": "滝沢 崚"
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 6,
+                "start_timing_source": ".03",
+                "start_timing": 0.03,
+                "place_number_source": "3",
+                "place_number": 3,
+                "number_source": "5314",
+                "number": 5314,
+                "name": "中曽 瑠華"
               }
             },
             "payouts": {
-              "trifecta": [],
-              "trio": [],
-              "exacta": [],
-              "quinella": [],
-              "quinella_place": [],
-              "win": [],
-              "place": []
+              "trifecta": [
+                {
+                  "combination": "1-3-6",
+                  "amount": 730,
+                  "label": null
+                }
+              ],
+              "trio": [
+                {
+                  "combination": "1=3=6",
+                  "amount": 590,
+                  "label": null
+                }
+              ],
+              "exacta": [
+                {
+                  "combination": "1-3",
+                  "amount": 170,
+                  "label": null
+                }
+              ],
+              "quinella": [
+                {
+                  "combination": "1=3",
+                  "amount": 110,
+                  "label": null
+                }
+              ],
+              "quinella_place": [
+                {
+                  "combination": "1=3",
+                  "amount": 120,
+                  "label": null
+                },
+                {
+                  "combination": "1=6",
+                  "amount": 380,
+                  "label": null
+                },
+                {
+                  "combination": "3=6",
+                  "amount": 610,
+                  "label": null
+                }
+              ],
+              "win": [
+                {
+                  "combination": "1",
+                  "amount": 100,
+                  "label": null
+                }
+              ],
+              "place": [
+                {
+                  "combination": "1",
+                  "amount": 110,
+                  "label": null
+                },
+                {
+                  "combination": "3",
+                  "amount": 100,
+                  "label": null
+                }
+              ]
             },
-            "refunds": []
+            "refunds": [
+              4,
+              5
+            ]
           },
-          "trifecta_result": []
+          "trifecta_result": [
+            {
+              "combination": "1-3-6",
+              "amount": 730,
+              "label": null
+            }
+          ]
         },
         {
           "race_no": 9,
@@ -7494,32 +7623,32 @@
             "date": "2026-12-19",
             "stadium_number": 5,
             "race_number": 10,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
+            "wind_speed_source": "1m",
+            "wind_speed": 1,
+            "wind_direction_number_source": "北東",
+            "wind_direction_number": 3,
+            "wave_height_source": "2cm",
+            "wave_height": 2,
+            "weather_number_source": "晴",
+            "weather_number": 1,
+            "air_temperature_source": "13.0℃",
+            "air_temperature": 13,
+            "water_temperature_source": "13.0℃",
+            "water_temperature": 13,
             "racers": {
               "1": {
                 "entry_number": 1,
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "52.0kg",
+                "weight": 52,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "-0.5",
+                "tilt_adjustment": -0.5,
                 "propeller": null,
                 "parts": []
               },
@@ -7528,14 +7657,14 @@
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "45.0kg",
+                "weight": 45,
+                "weight_adjustment_source": "2.0",
+                "weight_adjustment": 2,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
@@ -7544,14 +7673,14 @@
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "52.6kg",
+                "weight": 52.6,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "-0.5",
+                "tilt_adjustment": -0.5,
                 "propeller": null,
                 "parts": []
               },
@@ -7560,14 +7689,14 @@
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "54.1kg",
+                "weight": 54.1,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "-0.5",
+                "tilt_adjustment": -0.5,
                 "propeller": null,
                 "parts": []
               },
@@ -7576,30 +7705,36 @@
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "44.5kg",
+                "weight": 44.5,
+                "weight_adjustment_source": "2.5",
+                "weight_adjustment": 2.5,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "-0.5",
+                "tilt_adjustment": -0.5,
                 "propeller": null,
-                "parts": []
+                "parts": [
+                  {
+                    "number_source": "リング",
+                    "number": 2,
+                    "quantity": 4
+                  }
+                ]
               },
               "6": {
                 "entry_number": 6,
                 "course_number": null,
                 "start_timing_source": null,
                 "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "weight_source": "53.4kg",
+                "weight": 53.4,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               }
@@ -14639,8 +14774,8 @@
           "title": "高麗人参 機能性表示食品 神秘の健康力杯",
           "subtitle": "予選",
           "closing_time": "2026-12-19 14:00:00",
-          "is_active": true,
-          "status": "未終了",
+          "is_active": false,
+          "status": "終了",
           "racers": [
             {
               "lane": 1,
@@ -14846,101 +14981,164 @@
             "date": "2026-12-19",
             "stadium_number": 9,
             "race_number": 8,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
-            "technique_number_source": null,
-            "technique_number": null,
+            "wind_speed_source": "3m",
+            "wind_speed": 3,
+            "wind_direction_number_source": "西北西",
+            "wind_direction_number": 14,
+            "wave_height_source": "2cm",
+            "wave_height": 2,
+            "weather_number_source": "晴",
+            "weather_number": 1,
+            "air_temperature_source": "14.0℃",
+            "air_temperature": 14,
+            "water_temperature_source": "11.0℃",
+            "water_temperature": 11,
+            "technique_number_source": "逃げ",
+            "technique_number": 1,
             "remarks": null,
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 1,
+                "start_timing_source": ".19",
+                "start_timing": 0.19,
+                "place_number_source": "1",
+                "place_number": 1,
+                "number_source": "4374",
+                "number": 4374,
+                "name": "永田 義紘"
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 2,
+                "start_timing_source": ".28",
+                "start_timing": 0.28,
+                "place_number_source": "5",
+                "place_number": 5,
+                "number_source": "3915",
+                "number": 3915,
+                "name": "繁野谷 圭介"
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 3,
+                "start_timing_source": ".20",
+                "start_timing": 0.2,
+                "place_number_source": "2",
+                "place_number": 2,
+                "number_source": "4483",
+                "number": 4483,
+                "name": "北野 輝季"
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 4,
+                "start_timing_source": ".17",
+                "start_timing": 0.17,
+                "place_number_source": "3",
+                "place_number": 3,
+                "number_source": "4340",
+                "number": 4340,
+                "name": "土性 雅也"
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 5,
+                "start_timing_source": ".15",
+                "start_timing": 0.15,
+                "place_number_source": "4",
+                "place_number": 4,
+                "number_source": "3714",
+                "number": 3714,
+                "name": "梶原 正"
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 6,
+                "start_timing_source": ".18",
+                "start_timing": 0.18,
+                "place_number_source": "6",
+                "place_number": 6,
+                "number_source": "3837",
+                "number": 3837,
+                "name": "秋山 広一"
               }
             },
             "payouts": {
-              "trifecta": [],
-              "trio": [],
-              "exacta": [],
-              "quinella": [],
-              "quinella_place": [],
-              "win": [],
-              "place": []
+              "trifecta": [
+                {
+                  "combination": "1-3-4",
+                  "amount": 1800,
+                  "label": null
+                }
+              ],
+              "trio": [
+                {
+                  "combination": "1=3=4",
+                  "amount": 690,
+                  "label": null
+                }
+              ],
+              "exacta": [
+                {
+                  "combination": "1-3",
+                  "amount": 380,
+                  "label": null
+                }
+              ],
+              "quinella": [
+                {
+                  "combination": "1=3",
+                  "amount": 300,
+                  "label": null
+                }
+              ],
+              "quinella_place": [
+                {
+                  "combination": "1=3",
+                  "amount": 160,
+                  "label": null
+                },
+                {
+                  "combination": "1=4",
+                  "amount": 500,
+                  "label": null
+                },
+                {
+                  "combination": "3=4",
+                  "amount": 330,
+                  "label": null
+                }
+              ],
+              "win": [
+                {
+                  "combination": "1",
+                  "amount": 330,
+                  "label": null
+                }
+              ],
+              "place": [
+                {
+                  "combination": "1",
+                  "amount": 110,
+                  "label": null
+                },
+                {
+                  "combination": "3",
+                  "amount": 150,
+                  "label": null
+                }
+              ]
             },
             "refunds": []
           },
-          "trifecta_result": []
+          "trifecta_result": [
+            {
+              "combination": "1-3-4",
+              "amount": 1800,
+              "label": null
+            }
+          ]
         },
         {
           "race_no": 9,
@@ -14958,10 +15156,10 @@
               "motor_second_rate": 0,
               "national_top_2_percent": 34.67,
               "local_top_2_percent": 50,
-              "exhibition_time": null,
+              "exhibition_time": 6.69,
               "avg_st": 0.16,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.14,
+              "course": 1,
               "motor_number": 41
             },
             {
@@ -14972,10 +15170,10 @@
               "motor_second_rate": 22.22,
               "national_top_2_percent": 18.48,
               "local_top_2_percent": 26.92,
-              "exhibition_time": null,
+              "exhibition_time": 6.67,
               "avg_st": 0.16,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.08,
+              "course": 2,
               "motor_number": 50
             },
             {
@@ -14986,10 +15184,10 @@
               "motor_second_rate": 12.5,
               "national_top_2_percent": 30.59,
               "local_top_2_percent": 44.44,
-              "exhibition_time": null,
+              "exhibition_time": 6.6,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.05,
+              "course": 3,
               "motor_number": 68
             },
             {
@@ -15000,10 +15198,10 @@
               "motor_second_rate": 0,
               "national_top_2_percent": 44.59,
               "local_top_2_percent": 0,
-              "exhibition_time": null,
+              "exhibition_time": 6.67,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.04,
+              "course": 4,
               "motor_number": 11
             },
             {
@@ -15014,10 +15212,10 @@
               "motor_second_rate": 30,
               "national_top_2_percent": 40,
               "local_top_2_percent": 18.92,
-              "exhibition_time": null,
+              "exhibition_time": 6.66,
               "avg_st": 0.17,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": -0.03,
+              "course": 5,
               "motor_number": 71
             },
             {
@@ -15028,10 +15226,10 @@
               "motor_second_rate": 50,
               "national_top_2_percent": 9.52,
               "local_top_2_percent": 0,
-              "exhibition_time": null,
+              "exhibition_time": 6.64,
               "avg_st": 0.22,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.04,
+              "course": 6,
               "motor_number": 23
             }
           ],
@@ -15039,12 +15237,12 @@
             "date": "2026-12-19",
             "stadium_number": 9,
             "race_number": 9,
-            "wind_speed_source": "2m",
-            "wind_speed": 2,
+            "wind_speed_source": "3m",
+            "wind_speed": 3,
             "wind_direction_number_source": "西北西",
             "wind_direction_number": 14,
-            "wave_height_source": "1cm",
-            "wave_height": 1,
+            "wave_height_source": "2cm",
+            "wave_height": 2,
             "weather_number_source": "晴",
             "weather_number": 1,
             "air_temperature_source": "14.0℃",
@@ -15054,15 +15252,15 @@
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 1,
+                "start_timing_source": ".14",
+                "start_timing": 0.14,
                 "weight_source": "47.0kg",
                 "weight": 47,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.69",
+                "exhibition_time": 6.69,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -15070,15 +15268,15 @@
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 2,
+                "start_timing_source": ".08",
+                "start_timing": 0.08,
                 "weight_source": "46.5kg",
                 "weight": 46.5,
                 "weight_adjustment_source": "0.5",
                 "weight_adjustment": 0.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.67",
+                "exhibition_time": 6.67,
                 "tilt_adjustment_source": "0.0",
                 "tilt_adjustment": 0,
                 "propeller": null,
@@ -15086,15 +15284,15 @@
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 3,
+                "start_timing_source": ".05",
+                "start_timing": 0.05,
                 "weight_source": "47.0kg",
                 "weight": 47,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.60",
+                "exhibition_time": 6.6,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -15102,15 +15300,15 @@
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 4,
+                "start_timing_source": ".04",
+                "start_timing": 0.04,
                 "weight_source": "46.5kg",
                 "weight": 46.5,
                 "weight_adjustment_source": "0.5",
                 "weight_adjustment": 0.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.67",
+                "exhibition_time": 6.67,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -15118,15 +15316,15 @@
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 5,
+                "start_timing_source": "F.03",
+                "start_timing": -0.03,
                 "weight_source": "45.5kg",
                 "weight": 45.5,
                 "weight_adjustment_source": "1.5",
                 "weight_adjustment": 1.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.66",
+                "exhibition_time": 6.66,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -15134,15 +15332,15 @@
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 6,
+                "start_timing_source": ".04",
+                "start_timing": 0.04,
                 "weight_source": "45.5kg",
                 "weight": 45.5,
                 "weight_adjustment_source": "1.5",
                 "weight_adjustment": 1.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.64",
+                "exhibition_time": 6.64,
                 "tilt_adjustment_source": "0.0",
                 "tilt_adjustment": 0,
                 "propeller": null,
@@ -19934,8 +20132,8 @@
           "title": "SODA杯",
           "subtitle": "選抜戦",
           "closing_time": "2026-12-19 13:52:00",
-          "is_active": true,
-          "status": "未終了",
+          "is_active": false,
+          "status": "終了",
           "racers": [
             {
               "lane": 1,
@@ -20141,101 +20339,164 @@
             "date": "2026-12-19",
             "stadium_number": 10,
             "race_number": 11,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
-            "technique_number_source": null,
-            "technique_number": null,
+            "wind_speed_source": "2m",
+            "wind_speed": 2,
+            "wind_direction_number_source": "西南西",
+            "wind_direction_number": 12,
+            "wave_height_source": "2cm",
+            "wave_height": 2,
+            "weather_number_source": "曇り",
+            "weather_number": 2,
+            "air_temperature_source": "10.0℃",
+            "air_temperature": 10,
+            "water_temperature_source": "10.0℃",
+            "water_temperature": 10,
+            "technique_number_source": "逃げ",
+            "technique_number": 1,
             "remarks": null,
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 1,
+                "start_timing_source": ".07",
+                "start_timing": 0.07,
+                "place_number_source": "1",
+                "place_number": 1,
+                "number_source": "4831",
+                "number": 4831,
+                "name": "羽野 直也"
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 2,
+                "start_timing_source": ".05",
+                "start_timing": 0.05,
+                "place_number_source": "5",
+                "place_number": 5,
+                "number_source": "5258",
+                "number": 5258,
+                "name": "仲本 舜"
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 3,
+                "start_timing_source": ".05",
+                "start_timing": 0.05,
+                "place_number_source": "3",
+                "place_number": 3,
+                "number_source": "4269",
+                "number": 4269,
+                "name": "杉山 裕也"
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 4,
+                "start_timing_source": ".08",
+                "start_timing": 0.08,
+                "place_number_source": "2",
+                "place_number": 2,
+                "number_source": "4653",
+                "number": 4653,
+                "name": "小野 達哉"
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 5,
+                "start_timing_source": ".13",
+                "start_timing": 0.13,
+                "place_number_source": "4",
+                "place_number": 4,
+                "number_source": "4053",
+                "number": 4053,
+                "name": "芦澤 望"
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 6,
+                "start_timing_source": ".17",
+                "start_timing": 0.17,
+                "place_number_source": "6",
+                "place_number": 6,
+                "number_source": "4637",
+                "number": 4637,
+                "name": "中田 友也"
               }
             },
             "payouts": {
-              "trifecta": [],
-              "trio": [],
-              "exacta": [],
-              "quinella": [],
-              "quinella_place": [],
-              "win": [],
-              "place": []
+              "trifecta": [
+                {
+                  "combination": "1-4-3",
+                  "amount": 820,
+                  "label": null
+                }
+              ],
+              "trio": [
+                {
+                  "combination": "1=3=4",
+                  "amount": 200,
+                  "label": null
+                }
+              ],
+              "exacta": [
+                {
+                  "combination": "1-4",
+                  "amount": 490,
+                  "label": null
+                }
+              ],
+              "quinella": [
+                {
+                  "combination": "1=4",
+                  "amount": 280,
+                  "label": null
+                }
+              ],
+              "quinella_place": [
+                {
+                  "combination": "1=4",
+                  "amount": 130,
+                  "label": null
+                },
+                {
+                  "combination": "1=3",
+                  "amount": 100,
+                  "label": null
+                },
+                {
+                  "combination": "3=4",
+                  "amount": 170,
+                  "label": null
+                }
+              ],
+              "win": [
+                {
+                  "combination": "1",
+                  "amount": 100,
+                  "label": null
+                }
+              ],
+              "place": [
+                {
+                  "combination": "1",
+                  "amount": 100,
+                  "label": null
+                },
+                {
+                  "combination": "4",
+                  "amount": 260,
+                  "label": null
+                }
+              ]
             },
             "refunds": []
           },
-          "trifecta_result": []
+          "trifecta_result": [
+            {
+              "combination": "1-4-3",
+              "amount": 820,
+              "label": null
+            }
+          ]
         },
         {
           "race_no": 12,
@@ -20253,10 +20514,10 @@
               "motor_second_rate": 35.16,
               "national_top_2_percent": 50,
               "local_top_2_percent": 58.82,
-              "exhibition_time": null,
+              "exhibition_time": 6.63,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.14,
+              "course": 1,
               "motor_number": 53
             },
             {
@@ -20267,10 +20528,10 @@
               "motor_second_rate": 35.96,
               "national_top_2_percent": 52.03,
               "local_top_2_percent": 30,
-              "exhibition_time": null,
+              "exhibition_time": 6.69,
               "avg_st": 0.13,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.09,
+              "course": 3,
               "motor_number": 44
             },
             {
@@ -20281,10 +20542,10 @@
               "motor_second_rate": 29.17,
               "national_top_2_percent": 68.33,
               "local_top_2_percent": 64.29,
-              "exhibition_time": null,
+              "exhibition_time": 6.69,
               "avg_st": 0.15,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": -0.06,
+              "course": 2,
               "motor_number": 65
             },
             {
@@ -20295,10 +20556,10 @@
               "motor_second_rate": 20.86,
               "national_top_2_percent": 43,
               "local_top_2_percent": 64.71,
-              "exhibition_time": null,
+              "exhibition_time": 6.74,
               "avg_st": 0.16,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.08,
+              "course": 4,
               "motor_number": 26
             },
             {
@@ -20309,10 +20570,10 @@
               "motor_second_rate": 34.88,
               "national_top_2_percent": 56.52,
               "local_top_2_percent": 70,
-              "exhibition_time": null,
+              "exhibition_time": 6.6,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.06,
+              "course": 5,
               "motor_number": 64
             },
             {
@@ -20323,10 +20584,10 @@
               "motor_second_rate": 30.41,
               "national_top_2_percent": 49.18,
               "local_top_2_percent": 0,
-              "exhibition_time": null,
+              "exhibition_time": 6.65,
               "avg_st": 0.15,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": -0.02,
+              "course": 6,
               "motor_number": 28
             }
           ],
@@ -20349,15 +20610,15 @@
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 1,
+                "start_timing_source": ".14",
+                "start_timing": 0.14,
                 "weight_source": "51.5kg",
                 "weight": 51.5,
                 "weight_adjustment_source": "0.5",
                 "weight_adjustment": 0.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.63",
+                "exhibition_time": 6.63,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -20365,15 +20626,15 @@
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 3,
+                "start_timing_source": ".09",
+                "start_timing": 0.09,
                 "weight_source": "50.5kg",
                 "weight": 50.5,
                 "weight_adjustment_source": "1.5",
                 "weight_adjustment": 1.5,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.69",
+                "exhibition_time": 6.69,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -20381,15 +20642,15 @@
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 2,
+                "start_timing_source": "F.06",
+                "start_timing": -0.06,
                 "weight_source": "54.0kg",
                 "weight": 54,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.69",
+                "exhibition_time": 6.69,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -20397,15 +20658,15 @@
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 4,
+                "start_timing_source": ".08",
+                "start_timing": 0.08,
                 "weight_source": "53.8kg",
                 "weight": 53.8,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.74",
+                "exhibition_time": 6.74,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -20424,15 +20685,15 @@
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 5,
+                "start_timing_source": ".06",
+                "start_timing": 0.06,
                 "weight_source": "52.0kg",
                 "weight": 52,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.60",
+                "exhibition_time": 6.6,
                 "tilt_adjustment_source": "-0.5",
                 "tilt_adjustment": -0.5,
                 "propeller": null,
@@ -20440,15 +20701,15 @@
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
+                "course_number": 6,
+                "start_timing_source": "F.02",
+                "start_timing": -0.02,
                 "weight_source": "52.1kg",
                 "weight": 52.1,
                 "weight_adjustment_source": "0.0",
                 "weight_adjustment": 0,
-                "exhibition_time_source": null,
-                "exhibition_time": null,
+                "exhibition_time_source": "6.65",
+                "exhibition_time": 6.65,
                 "tilt_adjustment_source": "0.5",
                 "tilt_adjustment": 0.5,
                 "propeller": null,
@@ -32127,8 +32388,8 @@
               "local_top_2_percent": 0,
               "exhibition_time": null,
               "avg_st": 0.15,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.04,
+              "course": 1,
               "motor_number": 13
             },
             {
@@ -32141,8 +32402,8 @@
               "local_top_2_percent": 35.71,
               "exhibition_time": null,
               "avg_st": 0.2,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.16,
+              "course": 2,
               "motor_number": 30
             },
             {
@@ -32155,8 +32416,8 @@
               "local_top_2_percent": 0,
               "exhibition_time": null,
               "avg_st": 0.15,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.16,
+              "course": 3,
               "motor_number": 56
             },
             {
@@ -32169,8 +32430,8 @@
               "local_top_2_percent": 27.78,
               "exhibition_time": null,
               "avg_st": 0.17,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.25,
+              "course": 4,
               "motor_number": 21
             },
             {
@@ -32183,8 +32444,8 @@
               "local_top_2_percent": 22.22,
               "exhibition_time": null,
               "avg_st": 0.19,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.29,
+              "course": 5,
               "motor_number": 69
             },
             {
@@ -32197,8 +32458,8 @@
               "local_top_2_percent": 61.11,
               "exhibition_time": null,
               "avg_st": 0.14,
-              "exhibition_st": null,
-              "course": null,
+              "exhibition_st": 0.28,
+              "course": 6,
               "motor_number": 52
             }
           ],
@@ -32206,112 +32467,112 @@
             "date": "2026-12-19",
             "stadium_number": 16,
             "race_number": 9,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
+            "wind_speed_source": "1m",
+            "wind_speed": 1,
+            "wind_direction_number_source": "北西",
+            "wind_direction_number": 15,
+            "wave_height_source": "1cm",
+            "wave_height": 1,
+            "weather_number_source": "晴",
+            "weather_number": 1,
+            "air_temperature_source": "13.0℃",
+            "air_temperature": 13,
+            "water_temperature_source": "14.0℃",
+            "water_temperature": 14,
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 1,
+                "start_timing_source": ".04",
+                "start_timing": 0.04,
+                "weight_source": "52.1kg",
+                "weight": 52.1,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 2,
+                "start_timing_source": ".16",
+                "start_timing": 0.16,
+                "weight_source": "47.0kg",
+                "weight": 47,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 3,
+                "start_timing_source": ".16",
+                "start_timing": 0.16,
+                "weight_source": "50.0kg",
+                "weight": 50,
+                "weight_adjustment_source": "2.0",
+                "weight_adjustment": 2,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 4,
+                "start_timing_source": ".25",
+                "start_timing": 0.25,
+                "weight_source": "52.0kg",
+                "weight": 52,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 5,
+                "start_timing_source": ".29",
+                "start_timing": 0.29,
+                "weight_source": "51.5kg",
+                "weight": 51.5,
+                "weight_adjustment_source": "0.5",
+                "weight_adjustment": 0.5,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "0.0",
+                "tilt_adjustment": 0,
                 "propeller": null,
                 "parts": []
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "weight_source": null,
-                "weight": null,
-                "weight_adjustment_source": null,
-                "weight_adjustment": null,
+                "course_number": 6,
+                "start_timing_source": ".28",
+                "start_timing": 0.28,
+                "weight_source": "52.0kg",
+                "weight": 52,
+                "weight_adjustment_source": "0.0",
+                "weight_adjustment": 0,
                 "exhibition_time_source": null,
                 "exhibition_time": null,
-                "tilt_adjustment_source": null,
-                "tilt_adjustment": null,
+                "tilt_adjustment_source": "3.0",
+                "tilt_adjustment": 3,
                 "propeller": null,
                 "parts": []
               }
@@ -36373,8 +36634,8 @@
           "title": "BOATBoyカップ",
           "subtitle": "一般戦",
           "closing_time": "2026-12-19 13:50:00",
-          "is_active": true,
-          "status": "未終了",
+          "is_active": false,
+          "status": "終了",
           "racers": [
             {
               "lane": 1,
@@ -36586,101 +36847,164 @@
             "date": "2026-12-19",
             "stadium_number": 17,
             "race_number": 9,
-            "wind_speed_source": null,
-            "wind_speed": null,
-            "wind_direction_number_source": null,
-            "wind_direction_number": null,
-            "wave_height_source": null,
-            "wave_height": null,
-            "weather_number_source": null,
-            "weather_number": null,
-            "air_temperature_source": null,
-            "air_temperature": null,
-            "water_temperature_source": null,
-            "water_temperature": null,
-            "technique_number_source": null,
-            "technique_number": null,
+            "wind_speed_source": "1m",
+            "wind_speed": 1,
+            "wind_direction_number_source": "南東",
+            "wind_direction_number": 7,
+            "wave_height_source": "1cm",
+            "wave_height": 1,
+            "weather_number_source": "曇り",
+            "weather_number": 2,
+            "air_temperature_source": "12.0℃",
+            "air_temperature": 12,
+            "water_temperature_source": "15.0℃",
+            "water_temperature": 15,
+            "technique_number_source": "差し",
+            "technique_number": 2,
             "remarks": null,
             "racers": {
               "1": {
                 "entry_number": 1,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 1,
+                "start_timing_source": ".13",
+                "start_timing": 0.13,
+                "place_number_source": "2",
+                "place_number": 2,
+                "number_source": "5109",
+                "number": 5109,
+                "name": "川崎 智稔"
               },
               "2": {
                 "entry_number": 2,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 2,
+                "start_timing_source": ".15",
+                "start_timing": 0.15,
+                "place_number_source": "1",
+                "place_number": 1,
+                "number_source": "4781",
+                "number": 4781,
+                "name": "西舘 果里"
               },
               "3": {
                 "entry_number": 3,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 3,
+                "start_timing_source": ".20",
+                "start_timing": 0.2,
+                "place_number_source": "4",
+                "place_number": 4,
+                "number_source": "4518",
+                "number": 4518,
+                "name": "大須賀 友"
               },
               "4": {
                 "entry_number": 4,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 4,
+                "start_timing_source": ".21",
+                "start_timing": 0.21,
+                "place_number_source": "3",
+                "place_number": 3,
+                "number_source": "3448",
+                "number": 3448,
+                "name": "高山 秀雄"
               },
               "5": {
                 "entry_number": 5,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 5,
+                "start_timing_source": ".19",
+                "start_timing": 0.19,
+                "place_number_source": "5",
+                "place_number": 5,
+                "number_source": "4666",
+                "number": 4666,
+                "name": "日笠 勝弘"
               },
               "6": {
                 "entry_number": 6,
-                "course_number": null,
-                "start_timing_source": null,
-                "start_timing": null,
-                "place_number_source": null,
-                "place_number": null,
-                "number_source": null,
-                "number": null,
-                "name": null
+                "course_number": 6,
+                "start_timing_source": ".25",
+                "start_timing": 0.25,
+                "place_number_source": "6",
+                "place_number": 6,
+                "number_source": "4083",
+                "number": 4083,
+                "name": "福島 勇樹"
               }
             },
             "payouts": {
-              "trifecta": [],
-              "trio": [],
-              "exacta": [],
-              "quinella": [],
-              "quinella_place": [],
-              "win": [],
-              "place": []
+              "trifecta": [
+                {
+                  "combination": "2-1-4",
+                  "amount": 22020,
+                  "label": null
+                }
+              ],
+              "trio": [
+                {
+                  "combination": "1=2=4",
+                  "amount": 2650,
+                  "label": null
+                }
+              ],
+              "exacta": [
+                {
+                  "combination": "2-1",
+                  "amount": 4340,
+                  "label": null
+                }
+              ],
+              "quinella": [
+                {
+                  "combination": "1=2",
+                  "amount": 550,
+                  "label": null
+                }
+              ],
+              "quinella_place": [
+                {
+                  "combination": "1=2",
+                  "amount": 350,
+                  "label": null
+                },
+                {
+                  "combination": "2=4",
+                  "amount": 890,
+                  "label": null
+                },
+                {
+                  "combination": "1=4",
+                  "amount": 230,
+                  "label": null
+                }
+              ],
+              "win": [
+                {
+                  "combination": "2",
+                  "amount": 1980,
+                  "label": null
+                }
+              ],
+              "place": [
+                {
+                  "combination": "2",
+                  "amount": 280,
+                  "label": null
+                },
+                {
+                  "combination": "1",
+                  "amount": 150,
+                  "label": null
+                }
+              ]
             },
             "refunds": []
           },
-          "trifecta_result": []
+          "trifecta_result": [
+            {
+              "combination": "2-1-4",
+              "amount": 22020,
+              "label": null
+            }
+          ]
         },
         {
           "race_no": 10,
