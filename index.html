@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="ja">
@@ -38,13 +36,11 @@ h3{font-size:15px;color:#f0cf70;margin:17px 0 8px}
 
 .field label{display:block;font-size:12px;color:#b9c2d0;margin-bottom:4px}
 
-input,select,textarea{width:100%;min-width:0;background:#080d15;border:1px solid #39475b;color:white;border-radius:8px;padding:10px;font-size:15px}
-
-textarea{min-height:75px;resize:vertical}
+input,select{width:100%;min-width:0;background:#080d15;border:1px solid #39475b;color:white;border-radius:8px;padding:10px;font-size:15px}
 
 button{cursor:pointer}
 
-button:disabled{opacity:.4;cursor:not-allowed}
+button:disabled{opacity:.4}
 
 .btn{width:100%;border:0;border-radius:9px;padding:13px;background:linear-gradient(90deg,#d7ad50,#f1d98c);color:#17120a;font-weight:900;font-size:15px;margin-top:11px}
 
@@ -68,8 +64,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 .rankitem{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #293446;gap:8px}
 
-.ranknum{color:#e9c66b;font-weight:900}
-
 .pick{background:#090f18;border:1px solid #344157;border-radius:9px;padding:13px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 
 .pick strong{font-size:23px;color:#f2d27a;letter-spacing:1px;word-break:keep-all}
@@ -81,8 +75,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #coverPicks .pick{border-left:4px solid #62a8ef}
 
 #holePicks .pick{border-left:4px solid #e56b67}
-
-#twoPicks .pick{border-left:4px solid #72d6a0}
 
 .pick-summary{font-size:12px;color:#aab4c4;margin:5px 0 10px}
 
@@ -108,6 +100,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 .copygroup{margin-top:8px;padding:9px}
 
+.divider{border-top:1px solid #344157;margin:20px 0}
+
 @media(min-width:650px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
@@ -120,7 +114,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <h1>🔥 YUTAKA BOAT AI PRO 🔥</h1>
 
-<p>24場対応・6艇総合評価・3連単25点・2連単6点・結果判定・成績管理</p>
+<p>24場対応・本線精度維持・万舟展開AI・3連単25点・結果判定</p>
 
 </header>
 
@@ -148,13 +142,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <div class="row">
 
-<div class="field"><label>風向</label><input id="windDirection" placeholder="例：向かい風"></div>
+<div class="field"><label>風向</label><input id="windDirection" placeholder="向かい風など"></div>
 
 <div class="field"><label>風速 m</label><input id="windSpeed" type="number" step=".1"></div>
 
 <div class="field"><label>波高 cm</label><input id="waveHeight" type="number"></div>
 
-<div class="field"><label>潮の状況・潮位</label><input id="tide" placeholder="分かる場合のみ"></div>
+<div class="field"><label>潮の状況</label><input id="tide"></div>
 
 </div>
 
@@ -164,7 +158,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <h2>② 6艇全データ・選手評価</h2>
 
-<p class="muted">取得できない項目は手入力。未取得データは推測で補いません。</p>
+<p class="muted">取得できない項目は空欄。未取得データを推測で補いません。</p>
 
 <div id="boats"></div>
 
@@ -188,9 +182,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <section class="panel" id="picksPanel" hidden>
 
-<h2>④ 3連単買い目【合計25点固定】</h2>
+<h2>④ 3連単買い目【25点固定】</h2>
 
-<p class="muted">＝は2着・3着グループの折り返し。実際の組み合わせをまとめて表示します。</p>
+<p class="muted">＝は折り返し表記。重複する買い目は自動で整理します。</p>
 
 <h3>🔥 本線 8点</h3>
 
@@ -208,7 +202,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <button class="btn secondary copygroup" onclick="copySection('cover')">押さえだけコピー</button>
 
-<h3>💥 穴 10点【的中率重視】</h3>
+<h3>💥 穴 10点【万舟展開強化】</h3>
 
 <div id="holeSummary" class="pick-summary"></div>
 
@@ -218,9 +212,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <div class="resultbox">
 
-<b>3連単 合計25点</b>
+<b>合計25点</b>
 
-<p class="muted">本線8点 ＋ 押さえ7点 ＋ 穴10点。穴は50倍以上に限定せず、評価順位・展開・総合点から選びます。</p>
+<p class="muted">本線8点＋押さえ7点＋穴10点。穴は人気薄の頭・差し・まくり・展開利を別評価します。実際のオッズ50倍以上を保証するものではありません。</p>
 
 </div>
 
@@ -228,9 +222,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <div class="divider"></div>
 
-<h2 style="margin-top:24px">⑤ 2連単買い目【6点】</h2>
-
-<p class="muted">1着・2着の総合評価とコース有利を加味して6点を選びます。</p>
+<h2>⑤ 2連単買い目【6点】</h2>
 
 <div id="twoSummary" class="pick-summary"></div>
 
@@ -296,35 +288,53 @@ const venues=['桐生','戸田','江戸川','平和島','多摩川','浜名湖',
 
 const fields=[
 
-['national_win_rate','全国勝率'],['local_win_rate','当地勝率'],
+['national_win_rate','全国勝率'],
 
-['motor_top_2_percent','モーター2連率'],['motor_top_3_percent','モーター3連率'],
+['local_win_rate','当地勝率'],
 
-['boat_top_2_percent','ボート2連率'],['boat_top_3_percent','ボート3連率'],
+['motor_top_2_percent','モーター2連率'],
 
-['exhibition_time','展示タイム'],['average_start_timing','平均ST'],
+['motor_top_3_percent','モーター3連率'],
 
-['start_timing','展示ST'],['course_number','進入コース'],
+['boat_top_2_percent','ボート2連率'],
 
-['tilt_adjustment','チルト'],['course_win_rate','コース別勝率'],
+['boat_top_3_percent','ボート3連率'],
 
-['course_top_2_rate','コース別2連率'],['start_consistency','スタート安定度 1〜5'],
+['exhibition_time','展示タイム'],
 
-['f_count','F回数'],['entry_count','出走回数'],
+['average_start_timing','平均ST'],
 
-['recent_win_rate','近況勝率'],['recent_top_2_rate','近況2連率'],
+['start_timing','展示ST'],
 
-['foot_start','出足 1〜5'],['foot_stretch','伸び足 1〜5'],['foot_turn','回り足 1〜5']
+['course_number','進入コース'],
+
+['tilt_adjustment','チルト'],
+
+['course_win_rate','コース別勝率'],
+
+['course_top_2_rate','コース別2連率'],
+
+['start_consistency','スタート安定度 1〜5'],
+
+['f_count','F回数'],
+
+['entry_count','出走回数'],
+
+['recent_win_rate','近況勝率'],
+
+['recent_top_2_rate','近況2連率'],
+
+['foot_start','出足 1〜5'],
+
+['foot_stretch','伸び足 1〜5'],
+
+['foot_turn','回り足 1〜5']
 
 ];
 
 let lastPicks={main:[],cover:[],holes:[],two:[]};
 
-let currentRaceData=null,lastResult=null,currentKey='',resultKey='';
-
-let lastActual=null;
-
-function raceKey(){return `${$('raceDate').value}_${$('stadium').value}_${$('raceNo').value}`;}
+let currentRaceData=null,lastResult=null,currentKey='',resultKey='',lastActual=null;
 
 function init(){
 
@@ -394,7 +404,7 @@ return `<div class="boat">
 
 <div class="muted" id="extra${i}"></div>
 
-<div class="field"><label>選手コメント</label><input id="comment${i}" placeholder="例：出足は良い、伸びが弱い"></div>
+<div class="field"><label>選手コメント</label><input id="comment${i}" placeholder="出足良好・伸び弱いなど"></div>
 
 </div>`;
 
@@ -407,6 +417,8 @@ function getField(k,i){const v=parseFloat($(`f_${k}_${i}`).value);return Number.
 function dateKey(){return $('raceDate').value.replaceAll('-','');}
 
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function raceKey(){return `${$('raceDate').value}_${$('stadium').value}_${$('raceNo').value}`;}
 
 async function fetchRaceData(){
 
@@ -454,7 +466,15 @@ const k=String(i+1),a=racers[k]||{},p=previews[k]||{};
 
 if(a.name)found++;
 
-fields.forEach(f=>{const key=f[0];const value=['exhibition_time','start_timing','course_number','tilt_adjustment'].includes(key)?p[key]:a[key];put(`f_${key}_${i}`,value);});
+fields.forEach(f=>{
+
+const key=f[0];
+
+const value=['exhibition_time','start_timing','course_number','tilt_adjustment'].includes(key)?p[key]:a[key];
+
+put(`f_${key}_${i}`,value);
+
+});
 
 $('boatName'+i).textContent=a.name||'選手名未取得';
 
@@ -486,8 +506,6 @@ $('resultDisplay').textContent='結果データを取得できませんでした
 
 }
 
-/* 結果の着順を取得 */
-
 function getActualResult(result){
 
 if(!result)return null;
@@ -508,9 +526,7 @@ if(m){const nums=m.slice(1).map(Number);if(new Set(nums).size===3)return nums;}
 
 const racers=Array.isArray(result.racers)?result.racers:Object.values(result.racers||{});
 
-const ordered=racers.filter(r=>r&&r.place_number!==undefined&&r.place_number!==null)
-
-.sort((a,b)=>Number(a.place_number)-Number(b.place_number));
+const ordered=racers.filter(r=>r&&r.place_number!==undefined&&r.place_number!==null).sort((a,b)=>Number(a.place_number)-Number(b.place_number));
 
 if(ordered.length<3)return null;
 
@@ -530,11 +546,7 @@ if(!result){$('resultDisplay').textContent='まだレース結果は公開され
 
 const racers=Array.isArray(result.racers)?result.racers:Object.values(result.racers||{});
 
-const order=racers.filter(r=>r&&r.place_number!==undefined)
-
-.sort((a,b)=>Number(a.place_number)-Number(b.place_number))
-
-.map(r=>`${r.place_number}着：${r.boat_number??r.course_number??'?'}号艇`).join(' ／ ');
+const order=racers.filter(r=>r&&r.place_number!==undefined).sort((a,b)=>Number(a.place_number)-Number(b.place_number)).map(r=>`${r.place_number}着：${r.boat_number??r.course_number??'?'}号艇`).join(' ／ ');
 
 const payouts=result.payouts?.trifecta||[];
 
@@ -543,8 +555,6 @@ $('resultDisplay').innerHTML=`<div class="resultbox"><div class="resultbig">${es
 if(lastPicks.main.length)checkPredictionResult(result);
 
 }
-
-/* 3連単・2連単をそれぞれ別判定 */
 
 function checkPredictionResult(result){
 
@@ -566,17 +576,9 @@ const old=$('resultDisplay').querySelector('[data-check="yes"]');
 
 if(old)old.remove();
 
-$('resultDisplay').innerHTML+=`<div data-check="yes">
-
-<p class="${threeHit?'good':'warning'}">3連単：${threeHit?'🎯 的中':'不的中'} ／ 確定 ${actual.join('-')}</p>
-
-<p class="${twoHit?'good':'warning'}">2連単：${twoHit?'🎯 的中':'不的中'} ／ 確定 ${actual[0]}-${actual[1]}</p>
-
-</div>`;
+$('resultDisplay').innerHTML+=`<div data-check="yes"><p class="${threeHit?'good':'warning'}">3連単：${threeHit?'🎯 的中':'不的中'} ／ 確定 ${actual.join('-')}</p><p class="${twoHit?'good':'warning'}">2連単：${twoHit?'🎯 的中':'不的中'} ／ 確定 ${actual[0]}-${actual[1]}</p></div>`;
 
 }
-
-/* 数値評価 */
 
 function normalize(values,lower=false){
 
@@ -609,8 +611,6 @@ if(/厳しい|悪い|劣勢|不安/.test(c))s-=2;
 return s;
 
 }
-
-/* 買い目のグループ化。a-bc=defは折り返し */
 
 function compactPicks(list){
 
@@ -682,25 +682,135 @@ return `【${title} ${list.length}点】\n`+compactPicks(list).map(g=>`${g.text}
 
 }
 
+/* 万舟専用評価。実オッズではなく展開・艇の能力差を評価 */
+
+function upsetScore(x,rank,boats,firstRank){
+
+const a=x.a,b=x.b,c=x.c;
+
+const A=boats[a],B=boats[b],C=boats[c];
+
+let s=x.score;
+
+/* 1号艇以外の頭を評価 */
+
+if(a!==0)s+=13;
+
+if(a===1)s+=5;
+
+if(a===2)s+=7;
+
+if(a===3)s+=9;
+
+if(a===4)s+=7;
+
+if(a===5)s+=3;
+
+/* 上位評価の外枠が頭なら過小評価しない */
+
+if(rank[a]===2)s+=13;
+
+if(rank[a]===3)s+=10;
+
+if(rank[a]===4)s+=6;
+
+if(rank[a]>=5)s-=5;
+
+/* 2着・3着に実力上位艇が来る展開 */
+
+if(rank[b]===1)s+=10;
+
+if(rank[b]===2)s+=6;
+
+if(rank[c]===1)s+=7;
+
+if(rank[c]===2)s+=5;
+
+/* 1号艇が弱いときのイン崩れ */
+
+if(firstRank>=3&&a!==0)s+=9;
+
+if(firstRank>=4&&a!==0)s+=5;
+
+/* 外枠の攻めから内側に展開が向く組み合わせ */
+
+if(a>=2&&b===0)s+=5;
+
+if(a>=3&&c===0)s+=4;
+
+if(a===3&&b===1)s+=4;
+
+if(a===4&&b===1)s+=3;
+
+/* スタート力・伸び足・回り足の強さ */
+
+const st=getField('start_timing',a);
+
+const avg=getField('average_start_timing',a);
+
+const stretch=getField('foot_stretch',a);
+
+const turn=getField('foot_turn',a);
+
+if(st!==null&&st<=.12)s+=3;
+
+if(avg!==null&&avg<=.15)s+=2;
+
+if(stretch!==null&&stretch>=4)s+=4;
+
+if(turn!==null&&turn>=4)s+=3;
+
+/* 1号艇のイン逃げが強すぎるときは無理な穴を抑制 */
+
+if(firstRank===1&&rank[a]>=4)s-=5;
+
+/* 1号艇のF持ちはイン崩れ材料 */
+
+const f=getField('f_count',0);
+
+if(f!==null&&f>0&&a!==0)s+=2;
+
+return s;
+
+}
+
 function analyze(){
 
 const scoring=[
 
-{key:'national_win_rate',weight:17},{key:'local_win_rate',weight:7},
+{key:'national_win_rate',weight:17},
 
-{key:'motor_top_2_percent',weight:12},{key:'motor_top_3_percent',weight:3},
+{key:'local_win_rate',weight:7},
 
-{key:'boat_top_2_percent',weight:2},{key:'boat_top_3_percent',weight:1},
+{key:'motor_top_2_percent',weight:12},
 
-{key:'exhibition_time',weight:13,low:true},{key:'average_start_timing',weight:9,low:true},
+{key:'motor_top_3_percent',weight:3},
 
-{key:'start_timing',weight:15,low:true},{key:'course_win_rate',weight:7},
+{key:'boat_top_2_percent',weight:2},
 
-{key:'course_top_2_rate',weight:3},{key:'start_consistency',weight:3},
+{key:'boat_top_3_percent',weight:1},
 
-{key:'recent_win_rate',weight:3},{key:'recent_top_2_rate',weight:2},
+{key:'exhibition_time',weight:13,low:true},
 
-{key:'foot_start',weight:1},{key:'foot_stretch',weight:1},{key:'foot_turn',weight:1}
+{key:'average_start_timing',weight:9,low:true},
+
+{key:'start_timing',weight:15,low:true},
+
+{key:'course_win_rate',weight:7},
+
+{key:'course_top_2_rate',weight:3},
+
+{key:'start_consistency',weight:3},
+
+{key:'recent_win_rate',weight:3},
+
+{key:'recent_top_2_rate',weight:2},
+
+{key:'foot_start',weight:1},
+
+{key:'foot_stretch',weight:1},
+
+{key:'foot_turn',weight:1}
 
 ];
 
@@ -708,7 +818,7 @@ const vals={},norm={};
 
 scoring.forEach(f=>{vals[f.key]=Array.from({length:6},(_,i)=>getField(f.key,i));norm[f.key]=normalize(vals[f.key],!!f.low);});
 
-const boats=Array.from({length:6},(_,i)=>{
+const boatList=Array.from({length:6},(_,i)=>{
 
 let total=0,weight=0,available=0;
 
@@ -742,15 +852,17 @@ return {i,score,name:$('boatName'+i).textContent,weight,available,course:actualC
 
 const filled=scoring.reduce((s,f)=>s+vals[f.key].filter(v=>v!==null).length,0);
 
-const total=scoring.length*6,dataRate=filled/total,gap=boats[0].score-boats[1].score;
+const total=scoring.length*6,dataRate=filled/total;
 
-const firstRank=boats.findIndex(b=>b.i===0)+1,rank=Array(6);
+const gap=boatList[0].score-boatList[1].score;
 
-boats.forEach((b,i)=>rank[b.i]=i+1);
+const firstRank=boatList.findIndex(b=>b.i===0)+1;
 
-const scoreByLane=Array(6);boats.forEach(b=>scoreByLane[b.i]=b.score);
+const rank=Array(6),scoreByLane=Array(6);
 
-/* 全90通りの3連単評価 */
+boatList.forEach((b,i)=>{rank[b.i]=i+1;scoreByLane[b.i]=b.score;});
+
+/* 全90通りの通常評価 */
 
 const combos=[];
 
@@ -758,7 +870,7 @@ for(let a=0;a<6;a++)for(let b=0;b<6;b++)for(let c=0;c<6;c++){
 
 if(a===b||a===c||b===c)continue;
 
-const A=boats.find(x=>x.i===a),B=boats.find(x=>x.i===b),C=boats.find(x=>x.i===c);
+const A=boatList.find(x=>x.i===a),B=boatList.find(x=>x.i===b),C=boatList.find(x=>x.i===c);
 
 let score=A.score*3+B.score*1.8+C.score;
 
@@ -776,37 +888,77 @@ combos.push({a,b,c,score,text:`${a+1}-${b+1}-${c+1}`});
 
 combos.sort((a,b)=>b.score-a.score);
 
-const main=combos.slice(0,8),used=new Set(main.map(x=>x.text));
+/* 本線8点・従来の評価順を維持 */
+
+const main=combos.slice(0,8);
+
+const used=new Set(main.map(x=>x.text));
+
+/* 押さえ7点 */
 
 const cover=[];
 
-for(const x of combos){if(used.has(x.text))continue;cover.push(x);used.add(x.text);if(cover.length===7)break;}
+for(const x of combos){
 
-/* 穴は高配当縛りをやめ、評価上位の艇を含む中穴候補を優先 */
+if(used.has(x.text))continue;
 
-const holeCandidates=combos.filter(x=>!used.has(x.text)&&x.a!==0)
+cover.push(x);used.add(x.text);
 
-.sort((x,y)=>{
-
-const value=x.score+(rank[x.a]<=3?8:0)+(rank[x.b]<=3?5:0)+(rank[x.c]<=4?3:0);
-
-const other=y.score+(rank[y.a]<=3?8:0)+(rank[y.b]<=3?5:0)+(rank[y.c]<=4?3:0);
-
-return other-value;
-
-});
-
-const holes=[];
-
-for(const x of holeCandidates){if(used.has(x.text))continue;holes.push(x);used.add(x.text);if(holes.length===10)break;}
-
-if(main.length!==8||cover.length!==7||holes.length!==10){
-
-$('analysisComment').textContent='買い目の点数が不足しています。';return;
+if(cover.length===7)break;
 
 }
 
-/* 2連単は全30通りから上位評価6点 */
+/* 穴専用スコアで全組み合わせを再評価 */
+
+const holeCandidates=combos.filter(x=>!used.has(x.text))
+
+.map(x=>({...x,holeScore:upsetScore(x,rank,boatList,firstRank)}))
+
+.sort((a,b)=>b.holeScore-a.holeScore);
+
+/* 穴は1号艇以外の頭を優先。ただし能力のある艇を優先 */
+
+const holes=[];
+
+const holeUsed=new Set(used);
+
+for(const x of holeCandidates){
+
+if(holeUsed.has(x.text))continue;
+
+if(x.a===0)continue;
+
+holes.push(x);holeUsed.add(x.text);
+
+if(holes.length===10)break;
+
+}
+
+/* 1号艇以外の頭だけで10点に届かない場合の補充 */
+
+if(holes.length<10){
+
+for(const x of holeCandidates){
+
+if(holeUsed.has(x.text))continue;
+
+holes.push(x);holeUsed.add(x.text);
+
+if(holes.length===10)break;
+
+}
+
+}
+
+if(main.length!==8||cover.length!==7||holes.length!==10){
+
+$('analysisComment').textContent='買い目の点数が不足しています。';
+
+return;
+
+}
+
+/* 2連単6点 */
 
 const twoCombos=[];
 
@@ -814,7 +966,7 @@ for(let a=0;a<6;a++)for(let b=0;b<6;b++){
 
 if(a===b)continue;
 
-const A=boats.find(x=>x.i===a),B=boats.find(x=>x.i===b);
+const A=boatList.find(x=>x.i===a),B=boatList.find(x=>x.i===b);
 
 let score=A.score*2.5+B.score;
 
@@ -846,11 +998,11 @@ else if(dataRate<.25)decision='入力データ不足';
 
 $('raceTitle').textContent=`${venues[Number($('stadium').value)-1]} ${$('raceNo').value}R ／ ${$('raceDate').value}`;
 
-$('ranking').innerHTML=boats.map((b,i)=>`<div class="rankitem"><span><span class="ranknum">${i+1}位</span> ${b.i+1}号艇　${escapeHTML(b.name)}</span><b>${b.score.toFixed(1)}点</b></div>`).join('');
+$('ranking').innerHTML=boatList.map((b,i)=>`<div class="rankitem"><span><span style="color:#e9c66b;font-weight:900">${i+1}位</span> ${b.i+1}号艇　${escapeHTML(b.name)}</span><b>${b.score.toFixed(1)}点</b></div>`).join('');
 
 $('analysisComment').textContent=`入力データ：${filled}/${total}項目 ／ 上位2艇の評価差：${gap.toFixed(1)}点 ／ 1号艇順位：${firstRank}位。評価点は的中確率ではありません。`;
 
-$('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">展示ST・展示タイム・モーター・選手評価・コース有利を総合しています。</p>`;
+$('raceDecision').innerHTML=`<b>AIレース判定：${escapeHTML(decision)}</b><p class="muted">本線は総合評価順。穴は別の展開評価で選定しています。</p>`;
 
 $('mainPicks').innerHTML=renderPicks(main);
 
@@ -864,11 +1016,13 @@ $('mainSummary').textContent=`実際の買い目：${main.length}点`;
 
 $('coverSummary').textContent=`実際の買い目：${cover.length}点`;
 
-$('holeSummary').textContent=`穴候補：${holes.length}点。高配当だけに偏らず、上位評価艇の絡みを優先。`;
+$('holeSummary').textContent=`穴候補：${holes.length}点。非イン頭・展開利・上位評価艇の組み合わせを別評価。`;
 
 $('twoSummary').textContent=`2連単：${two.length}点`;
 
-$('analysisPanel').hidden=false;$('picksPanel').hidden=false;
+$('analysisPanel').hidden=false;
+
+$('picksPanel').hidden=false;
 
 $('recordRace').value=$('raceTitle').textContent;
 
@@ -940,19 +1094,29 @@ alert('レース名・購入金額・払戻金額を正しく入力してくだ�
 
 }
 
-const records=getRecords();records.unshift({race,buy,ret,date:new Date().toISOString()});
+const records=getRecords();
+
+records.unshift({race,buy,ret,date:new Date().toISOString()});
 
 localStorage.setItem('yutakaRecords',JSON.stringify(records.slice(0,300)));
 
-$('recordBuy').value='';$('recordReturn').value='';renderRecords();
+$('recordBuy').value='';$('recordReturn').value='';
+
+renderRecords();
 
 }
 
 function renderRecords(){
 
-const records=getRecords(),buy=records.reduce((s,r)=>s+Number(r.buy||0),0),ret=records.reduce((s,r)=>s+Number(r.ret||0),0);
+const records=getRecords();
 
-const hits=records.filter(r=>Number(r.ret||0)>0).length,rate=buy?ret/buy*100:0;
+const buy=records.reduce((s,r)=>s+Number(r.buy||0),0);
+
+const ret=records.reduce((s,r)=>s+Number(r.ret||0),0);
+
+const hits=records.filter(r=>Number(r.ret||0)>0).length;
+
+const rate=buy?ret/buy*100:0;
 
 $('stats').innerHTML=`
 
@@ -976,7 +1140,11 @@ const name=String(r.race||'').split(' ')[0];
 
 if(!byVenue[name])byVenue[name]={buy:0,ret:0,count:0};
 
-byVenue[name].buy+=Number(r.buy||0);byVenue[name].ret+=Number(r.ret||0);byVenue[name].count++;
+byVenue[name].buy+=Number(r.buy||0);
+
+byVenue[name].ret+=Number(r.ret||0);
+
+byVenue[name].count++;
 
 });
 
@@ -994,7 +1162,9 @@ function deleteRecord(index){
 
 const records=getRecords();records.splice(index,1);
 
-localStorage.setItem('yutakaRecords',JSON.stringify(records));renderRecords();
+localStorage.setItem('yutakaRecords',JSON.stringify(records));
+
+renderRecords();
 
 }
 
