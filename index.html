@@ -194,7 +194,7 @@ button:disabled{opacity:.4}
 
 <div class="resultbox">
 
-<b>合計25点</b>
+<b id="pickCountSummary">合計25点</b>
 
 <p class="muted">本線8＋押さえ8＋穴9。穴は人気薄の頭を中心に選定。実オッズ50倍以上はオッズデータで別途確認が必要です。</p>
 
@@ -670,13 +670,25 @@ combos.push({a,b,c,score,text:`${a+1}-${b+1}-${c+1}`});
 
 combos.sort((a,b)=>b.score-a.score);
 
+/* 本線8点・押さえ8点・穴9点を重複なしで確保 */
+
 const main=combos.slice(0,8);
 
 const used=new Set(main.map(x=>x.text));
 
 const cover=[];
 
-for(const x of combos){if(used.has(x.text))continue;cover.push(x);used.add(x.text);if(cover.length===8)break;}
+for(const x of combos){
+
+if(used.has(x.text))continue;
+
+cover.push(x);
+
+used.add(x.text);
+
+if(cover.length===8)break;
+
+}
 
 function holeScore(x){
 
@@ -722,11 +734,85 @@ return s;
 
 }
 
-const candidates=combos.filter(x=>!used.has(x.text)).map(x=>({...x,hole:holeScore(x)})).sort((a,b)=>b.hole-a.hole);
+const candidates=combos
+
+.filter(x=>!used.has(x.text))
+
+.map(x=>({...x,hole:holeScore(x)}))
+
+.sort((a,b)=>b.hole-a.hole);
+
+/* 穴はまず2〜6号艇頭から9点。足りない場合のみ1号艇頭で補充 */
 
 let holes=candidates.filter(x=>x.a!==0).slice(0,9);
 
-if(holes.length<9)holes.push(...candidates.filter(x=>x.a===0).slice(0,9-holes.length));
+if(holes.length<9){
+
+holes.push(...candidates.filter(x=>x.a===0).slice(0,9-holes.length));
+
+}
+
+/* 念のため3区分の重複と点数を最終検査 */
+
+const selected=new Set();
+
+function uniqueFill(list,target,source){
+
+const result=[];
+
+for(const x of list){
+
+if(!selected.has(x.text)&&result.length<target){
+
+selected.add(x.text);
+
+result.push(x);
+
+}
+
+}
+
+for(const x of source){
+
+if(!selected.has(x.text)&&result.length<target){
+
+selected.add(x.text);
+
+result.push(x);
+
+}
+
+}
+
+return result;
+
+}
+
+const finalMain=uniqueFill(main,8,combos);
+
+const finalCover=uniqueFill(cover,8,combos);
+
+const holeSource=[
+
+...holes,
+
+...candidates,
+
+...combos.filter(x=>x.a!==0),
+
+...combos
+
+];
+
+const finalHoles=uniqueFill(holes,9,holeSource);
+
+if(finalMain.length!==8||finalCover.length!==8||finalHoles.length!==9){
+
+$('fetchStatus').textContent='買い目点数エラー：25点を作成できませんでした。';
+
+return;
+
+}
 
 const two=[];
 
@@ -738,7 +824,7 @@ two.push({a,b,score:scoreByLane[a]*2.5+scoreByLane[b],text:`${a+1}-${b+1}`});
 
 two.sort((a,b)=>b.score-a.score);
 
-lastPicks={main,cover,holes,two:two.slice(0,6)};
+lastPicks={main:finalMain,cover:finalCover,holes:finalHoles,two:two.slice(0,6)};
 
 const filled=scoring.reduce((s,f)=>s+vals[f.key].filter(x=>x!==null).length,0);
 
@@ -750,15 +836,19 @@ $('analysisComment').textContent=`入力データ ${filled}/${scoring.length*6}�
 
 $('raceDecision').innerHTML=`<b>AI評価：${filled>=20?'分析データあり':'データ不足に注意'}</b><p class="muted">評価点は的中確率ではありません。</p>`;
 
-$('mainPicks').innerHTML=renderPicks(main);
+$('mainPicks').innerHTML=renderPicks(finalMain);
 
-$('coverPicks').innerHTML=renderPicks(cover);
+$('coverPicks').innerHTML=renderPicks(finalCover);
 
-$('holePicks').innerHTML=renderPicks(holes);
+$('holePicks').innerHTML=renderPicks(finalHoles);
 
 $('twoPicks').innerHTML=two.slice(0,6).map(x=>`<div class="pick"><strong>${x.text}</strong><small>1点</small></div>`).join('');
 
-$('analysisPanel').hidden=false;$('picksPanel').hidden=false;
+$('pickCountSummary').textContent=`合計25点（本線${finalMain.length}・押さえ${finalCover.length}・穴${finalHoles.length}）`;
+
+$('analysisPanel').hidden=false;
+
+$('picksPanel').hidden=false;
 
 predictionSaved=false;
 
@@ -767,6 +857,8 @@ savePrediction();
 if(currentRaceData?.result)checkPredictionResult(currentRaceData.result);
 
 }
+
+/* 買い目を点数を変えずにまとめて表示 */
 
 function compact(list){
 
@@ -780,7 +872,7 @@ for(let a=1;a<=6;a++){
 
 const others=[1,2,3,4,5,6].filter(n=>n!==a);
 
-for(let m1=1;m1<64;m1++)for(let m2=1;m2<64;m2++){
+for(let m1=1;m1<32;m1++)for(let m2=1;m2<32;m2++){
 
 const left=others.filter((n,i)=>m1&(1<<i));
 
@@ -790,19 +882,39 @@ if(!left.length||!right.length||left.some(n=>right.includes(n)))continue;
 
 const normal=left.flatMap(b=>right.map(c=>`${a}-${b}-${c}`));
 
-if(normal.length>=2&&normal.every(t=>remaining.has(t))&&(!best||normal.length>best.items.length))best={items:normal,text:`${a}-${left.join('')}-${right.join('')}`};
+if(normal.length>=2&&normal.every(t=>remaining.has(t))&&(!best||normal.length>best.items.length)){
+
+best={items:normal,text:`${a}-${left.join('')}-${right.join('')}`};
+
+}
 
 const fold=left.flatMap(b=>right.flatMap(c=>[`${a}-${b}-${c}`,`${a}-${c}-${b}`]));
 
-if(fold.length>=4&&fold.every(t=>remaining.has(t))&&(!best||fold.length>best.items.length))best={items:fold,text:`${a}-${left.join('')}=${right.join('')}`};
+if(fold.length>=4&&fold.every(t=>remaining.has(t))&&(!best||fold.length>best.items.length)){
+
+best={items:fold,text:`${a}-${left.join('')}=${right.join('')}`};
 
 }
 
 }
 
-if(best){best.items.forEach(t=>remaining.delete(t));out.push({...best,points:best.items.length});}
+}
 
-else{const t=remaining.values().next().value;remaining.delete(t);out.push({text:t,items:[t],points:1});}
+if(best){
+
+best.items.forEach(t=>remaining.delete(t));
+
+out.push({...best,points:best.items.length});
+
+}else{
+
+const t=remaining.values().next().value;
+
+remaining.delete(t);
+
+out.push({text:t,items:[t],points:1});
+
+}
 
 }
 
@@ -810,13 +922,29 @@ return out;
 
 }
 
-function renderPicks(list){return compact(list).map(g=>`<div class="pick"><strong>${g.text}</strong><small>${g.points}点</small></div>`).join('');}
+function renderPicks(list){
 
-function copyList(title,list){return `【${title} ${list.length}点】\n`+compact(list).map(g=>`${g.text}（${g.points}点）`).join('\n');}
+const groups=compact(list);
+
+const count=groups.reduce((s,g)=>s+g.points,0);
+
+return groups.map(g=>`<div class="pick"><strong>${g.text}</strong><small>${g.points}点</small></div>`).join('')+
+
+`<p class="muted">表示点数：${count}点</p>`;
+
+}
+
+function copyList(title,list){
+
+const count=list.length;
+
+return `【${title} ${count}点】\n`+compact(list).map(g=>`${g.text}（${g.points}点）`).join('\n');
+
+}
 
 function makeCopy(section){
 
-const three=`🔥 YUTAKA BOAT AI PRO 🔥\n${$('raceTitle').textContent}\n\n${copyList('本線',lastPicks.main)}\n\n${copyList('押さえ',lastPicks.cover)}\n\n${copyList('穴',lastPicks.holes)}\n\n3連単 合計25点`;
+const three=`🔥 YUTAKA BOAT AI PRO 🔥\n${$('raceTitle').textContent}\n\n${copyList('本線',lastPicks.main)}\n\n${copyList('押さえ',lastPicks.cover)}\n\n${copyList('穴',lastPicks.holes)}\n\n3連単 合計${lastPicks.main.length+lastPicks.cover.length+lastPicks.holes.length}点`;
 
 const two=copyList('2連単',lastPicks.two);
 
@@ -836,9 +964,17 @@ async function copySection(s){
 
 if(!lastPicks.main.length)return;
 
-try{await navigator.clipboard.writeText(makeCopy(s));$('fetchStatus').textContent='コピーしました。';}
+try{
 
-catch(e){$('fetchStatus').textContent='コピーできませんでした。';}
+await navigator.clipboard.writeText(makeCopy(s));
+
+$('fetchStatus').textContent='コピーしました。';
+
+}catch(e){
+
+$('fetchStatus').textContent='コピーできませんでした。';
+
+}
 
 }
 
@@ -864,7 +1000,7 @@ id:athleteId(i),name:$('boatName'+i).textContent,course:field('course_number',i)
 
 st:field('average_start_timing',i),start:field('start_timing',i),
 
-motor:field('motor_top_2_percent',i),rank: $('grade'+i).value
+motor:field('motor_top_2_percent',i),rank:$('grade'+i).value
 
 })),
 
@@ -1006,7 +1142,7 @@ learning.history.unshift({key,actual:text,threeHit,twoHit,venue,date:new Date().
 
 learning.history=learning.history.slice(0,300);
 
-/* 的中・不的中を見て重みを少しずつ調整。過剰な変動を防ぐ */
+/* 的中・不的中を見て重みを少しずつ調整 */
 
 if(threeHit){
 
@@ -1162,9 +1298,17 @@ const reader=new FileReader();
 
 reader.onload=()=>{
 
-try{const data=JSON.parse(reader.result);if(!data.athletes||!data.weights)throw Error('形式が違います');learning={...blankLearning(),...data};saveLearning();alert('学習データを読み込みました。');}
+try{
 
-catch(e){alert('読み込み失敗：'+e.message);}
+const data=JSON.parse(reader.result);
+
+if(!data.athletes||!data.weights)throw Error('形式が違います');
+
+learning={...blankLearning(),...data};
+
+saveLearning();alert('学習データを読み込みました。');
+
+}catch(e){alert('読み込み失敗：'+e.message);}
 
 };
 
