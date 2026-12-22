@@ -186,9 +186,7 @@ button:disabled{opacity:.4}
 
 <button class="btn secondary" onclick="copySection('cover')">押さえコピー</button>
 
-<!-- 追加：本線＋押さえだけをコピー -->
-
-<button class="btn secondary" onclick="copySection('maincover')">🔥 本線＋押さえだけコピー（16点）</button>
+<button class="btn" onclick="copySection('maincover')">🔥 本線＋押さえだけコピー（合計16点）</button>
 
 <h3>💥 穴 9点【50倍以上を狙う】</h3>
 
@@ -1046,7 +1044,7 @@ if(section==='main')return copyList('本線',lastPicks.main);
 
 if(section==='cover')return copyList('押さえ',lastPicks.cover);
 
-/* 追加：本線と押さえだけをまとめてコピー */
+/* 本線8点＋押さえ8点のみをコピー */
 
 if(section==='maincover'){
 
@@ -1066,9 +1064,17 @@ async function copySection(s){
 
 if(!lastPicks.main.length)return;
 
-try{await navigator.clipboard.writeText(makeCopy(s));$('fetchStatus').textContent='コピーしました。';}
+try{
 
-catch(e){$('fetchStatus').textContent='コピーできませんでした。';}
+await navigator.clipboard.writeText(makeCopy(s));
+
+$('fetchStatus').textContent=s==='maincover'?'本線＋押さえ16点をコピーしました。':'コピーしました。';
+
+}catch(e){
+
+$('fetchStatus').textContent='コピーできませんでした。';
+
+}
 
 }
 
