@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="ja">
@@ -36,17 +34,15 @@ label{font-size:13px;color:#aab6c8}
 
 select,input{width:100%;padding:12px;background:#080f1b;color:white;border:1px solid #43536b;border-radius:8px;font-size:16px;margin:5px 0}
 
-button{border:0;border-radius:9px;padding:13px 10px;background:#e2ad28;color:#111;font-weight:bold;font-size:15px;cursor:pointer}
-
-button.secondary{background:#34445d;color:white}
-
-button.danger{background:#963b3b;color:white}
-
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 
 .actions button{flex:1;min-width:120px}
+
+button{border:0;border-radius:9px;padding:13px 10px;background:#e2ad28;color:#111;font-weight:bold;font-size:15px;cursor:pointer}
+
+button.secondary{background:#34445d;color:white}
 
 .status{font-size:13px;color:#ffd36a;line-height:1.7;margin-top:10px;white-space:pre-wrap}
 
@@ -94,9 +90,9 @@ footer{text-align:center;color:#718096;font-size:11px;padding:20px}
 
 <div class="row">
 
-<div><label for="venue">開催場</label><select id="venue"></select></div>
+<div><label>開催場</label><select id="venue"></select></div>
 
-<div><label for="race">レース</label><select id="race"></select></div>
+<div><label>レース</label><select id="race"></select></div>
 
 </div>
 
@@ -146,17 +142,17 @@ footer{text-align:center;color:#718096;font-size:11px;padding:20px}
 
 <div class="row">
 
-<div><label for="r1">1着</label><select id="r1"></select></div>
+<div><label>1着</label><select id="r1"></select></div>
 
-<div><label for="r2">2着</label><select id="r2"></select></div>
+<div><label>2着</label><select id="r2"></select></div>
 
 </div>
 
 <div class="row">
 
-<div><label for="r3">3着</label><select id="r3"></select></div>
+<div><label>3着</label><select id="r3"></select></div>
 
-<div><label for="payout">3連単払戻（円）</label><input id="payout" type="number" placeholder="例 12500"></div>
+<div><label>3連単払戻（円）</label><input id="payout" type="number" placeholder="例 12500"></div>
 
 </div>
 
@@ -218,57 +214,9 @@ const RECORDS="yutakaRecords";
 
 const FEATURES=["winRate","secondRate","thirdRate","localRate","localSecondRate","motor","motorThird","boat","exhibition","st","averageST"];
 
-const FEATURE_LABELS={
+const FEATURE_LABELS={winRate:"全国勝率",secondRate:"全国2連率",thirdRate:"全国3連率",localRate:"当地勝率",localSecondRate:"当地2連率",motor:"モーター2連率",motorThird:"モーター3連率",boat:"ボート2連率",exhibition:"展示タイム",st:"展示ST",averageST:"平均ST"};
 
-winRate:"全国勝率",
-
-secondRate:"全国2連率",
-
-thirdRate:"全国3連率",
-
-localRate:"当地勝率",
-
-localSecondRate:"当地2連率",
-
-motor:"モーター2連率",
-
-motorThird:"モーター3連率",
-
-boat:"ボート2連率",
-
-exhibition:"展示タイム",
-
-st:"展示ST",
-
-averageST:"平均ST"
-
-};
-
-const BASE_WEIGHTS={
-
-winRate:1.5,
-
-secondRate:.8,
-
-thirdRate:.4,
-
-localRate:.65,
-
-localSecondRate:.3,
-
-motor:.8,
-
-motorThird:.3,
-
-boat:.25,
-
-exhibition:1.15,
-
-st:1.2,
-
-averageST:.65
-
-};
+const BASE_WEIGHTS={winRate:1.5,secondRate:.8,thirdRate:.4,localRate:.65,localSecondRate:.3,motor:.8,motorThird:.3,boat:.25,exhibition:1.15,st:1.2,averageST:.65};
 
 let boats=[];
 
@@ -286,37 +234,13 @@ function emptyLearning(){
 
 return {
 
-version:4,
+version:4,athletes:{},venues:{},
 
-athletes:{},
+stats:{races:0,hits:0,holeHits:0,mainHits:0,coverHits:0,fourHead:0,threeHead:0,outsideHead:0,payoutTotal:0,stakeTotal:0},
 
-venues:{},
+featureWeights:{},featureSamples:{},
 
-stats:{
-
-races:0,hits:0,holeHits:0,
-
-mainHits:0,coverHits:0,
-
-fourHead:0,threeHead:0,outsideHead:0,
-
-payoutTotal:0,stakeTotal:0
-
-},
-
-featureWeights:{},
-
-featureSamples:{},
-
-ticketStats:{
-
-main:{races:0,hits:0},
-
-cover:{races:0,hits:0},
-
-hole:{races:0,hits:0}
-
-}
+ticketStats:{main:{races:0,hits:0},cover:{races:0,hits:0},hole:{races:0,hits:0}}
 
 };
 
@@ -366,59 +290,23 @@ try{
 
 const raw=localStorage.getItem(STORE)||localStorage.getItem(OLDSTORE)||localStorage.getItem(OLDERSTORE);
 
-if(!raw)return emptyLearning();
-
-return normalizeLearning(JSON.parse(raw));
+return raw?normalizeLearning(JSON.parse(raw)):emptyLearning();
 
 }catch(e){return emptyLearning()}
 
 }
 
-function loadRecords(){
+function loadRecords(){try{return JSON.parse(localStorage.getItem(RECORDS)||"[]")}catch(e){return []}}
 
-try{return JSON.parse(localStorage.getItem(RECORDS)||"[]")}
+function saveLearning(){localStorage.setItem(STORE,JSON.stringify(learning));localStorage.setItem(RECORDS,JSON.stringify(records))}
 
-catch(e){return []}
+function number(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
 
-}
+function fmt(v,d=2){return v===null||v===undefined?"—":Number(v).toFixed(d)}
 
-function saveLearning(){
+function rankName(v){return ({1:"A1",2:"A2",3:"B1",4:"B2"})[Number(v)]||"—"}
 
-localStorage.setItem(STORE,JSON.stringify(learning));
-
-localStorage.setItem(RECORDS,JSON.stringify(records));
-
-}
-
-function number(v){
-
-if(v===null||v===undefined||v==="")return null;
-
-const n=Number(v);
-
-return Number.isFinite(n)?n:null;
-
-}
-
-function fmt(v,d=2){
-
-return v===null||v===undefined?"—":Number(v).toFixed(d);
-
-}
-
-function rankName(v){
-
-return ({1:"A1",2:"A2",3:"B1",4:"B2"})[Number(v)]||"—";
-
-}
-
-function branchName(v){
-
-const names={1:"群馬",2:"埼玉",3:"東京",4:"東京",5:"東京",6:"静岡",7:"愛知",8:"愛知",9:"三重",10:"福井",11:"滋賀",12:"大阪",13:"兵庫",14:"徳島",15:"香川",16:"岡山",17:"広島",18:"山口",19:"山口",20:"福岡",21:"福岡",22:"福岡",23:"佐賀",24:"長崎"};
-
-return names[Number(v)]||"—";
-
-}
+function branchName(v){const names={1:"群馬",2:"埼玉",3:"東京",4:"東京",5:"東京",6:"静岡",7:"愛知",8:"愛知",9:"三重",10:"福井",11:"滋賀",12:"大阪",13:"兵庫",14:"徳島",15:"香川",16:"岡山",17:"広島",18:"山口",19:"山口",20:"福岡",21:"福岡",22:"福岡",23:"佐賀",24:"長崎"};return names[Number(v)]||"—"}
 
 function init(){
 
@@ -458,9 +346,9 @@ winRate:null,secondRate:null,thirdRate:null,localRate:null,
 
 localSecondRate:null,localThirdRate:null,motorNumber:null,
 
-motor:null,motorThird:null,boatNumber:null,boat:null,boatThird:null,
+motor:null,motorThird:null,boatNumber:null,boat:null,
 
-st:null,exhibition:null,tilt:null
+boatThird:null,st:null,exhibition:null,tilt:null
 
 }));
 
@@ -502,9 +390,7 @@ const data=document.createElement("div");
 
 data.className="data";
 
-data.textContent=
-
-"登録番号："+(b.number??"—")+"\n"+
+data.textContent="登録番号："+(b.number??"—")+"\n"+
 
 "支部："+b.branch+" ／ 年齢："+(b.age??"—")+"歳\n"+
 
@@ -604,15 +490,25 @@ const preview=previewRacers[String(lane)]||{};
 
 boats[lane-1]={
 
-lane,course:number(preview.course_number)||lane,
+lane,
 
-name:racer.name||"",number:number(racer.number),
+course:number(preview.course_number)||lane,
 
-rank:rankName(racer.rank_number),branch:branchName(racer.branch_number),
+name:racer.name||"",
 
-age:number(racer.age),weight:number(preview.weight??racer.weight),
+number:number(racer.number),
 
-flying:number(racer.flying_count),late:number(racer.late_count),
+rank:rankName(racer.rank_number),
+
+branch:branchName(racer.branch_number),
+
+age:number(racer.age),
+
+weight:number(preview.weight??racer.weight),
+
+flying:number(racer.flying_count),
+
+late:number(racer.late_count),
 
 averageST:number(racer.average_start_timing),
 
@@ -698,8 +594,6 @@ document.getElementById("status").textContent="自動取得エラー："+(error.
 
 }
 
-/* 学習データのサンプルが少ない間は影響を弱くする */
-
 function learnedWeight(feature){
 
 const samples=learning.featureSamples[feature]||0;
@@ -726,11 +620,7 @@ const winRate=athlete.wins/athlete.races;
 
 bonus+=(winRate-.15)*3*confidence;
 
-if(athlete.avgFinish!==undefined){
-
-bonus+=(3.5-athlete.avgFinish)*.25*confidence;
-
-}
+if(athlete.avgFinish!==undefined)bonus+=(3.5-athlete.avgFinish)*.25*confidence;
 
 const courseData=athlete.courses?.[String(b.course)];
 
@@ -776,13 +666,7 @@ if(v===null||!Number.isFinite(v))return 0;
 
 let below=0,equal=0;
 
-sorted.forEach(x=>{
-
-if(x<v)below++;
-
-else if(x===v)equal++;
-
-});
+sorted.forEach(x=>{if(x<v)below++;else if(x===v)equal++});
 
 let score=((below+(equal-1)/2)/(sorted.length-1))*10-5;
 
@@ -856,9 +740,7 @@ if(b.course!==b.lane)score-=.35;
 
 return {...b,score,performanceRank:0};
 
-}).sort((a,b)=>b.score-a.score)
-
-.map((b,i)=>({...b,performanceRank:i+1}));
+}).sort((a,b)=>b.score-a.score).map((b,i)=>({...b,performanceRank:i+1}));
 
 }
 
@@ -904,9 +786,7 @@ return {attackScores};
 
 function comboScore(a,b,c,attack,ranked){
 
-const A=boats[a-1],B=boats[b-1],C=boats[c-1];
-
-const scoreMap={};
+const A=boats[a-1],B=boats[b-1],C=boats[c-1],scoreMap={};
 
 ranked.forEach(x=>scoreMap[x.lane]=x.score);
 
@@ -964,11 +844,7 @@ return result.sort((x,y)=>y.score-x.score);
 
 }
 
-function compact(list){
-
-return list.map(x=>x.key).join(" / ");
-
-}
+function compact(list){return list.map(x=>x.key).join(" / ")}
 
 function selectDiverse(sorted,count,used,headLimit){
 
@@ -1034,21 +910,13 @@ const main=selectDiverse(candidates,8,used,4);
 
 const cover=selectDiverse(candidates.filter(x=>!used.has(x.key)),8,used,2);
 
-const holeCandidates=candidates
+const holeCandidates=candidates.filter(x=>!used.has(x.key)).map(x=>{
 
-.filter(x=>!used.has(x.key))
-
-.map(x=>{
-
-const head=boats[x.a-1];
-
-const second=boats[x.b-1];
-
-const third=boats[x.c-1];
+const head=boats[x.a-1],second=boats[x.b-1],third=boats[x.c-1];
 
 let holeScore=x.score;
 
-if(head.course!==1)holeScore+=1.0;
+if(head.course!==1)holeScore+=1;
 
 if(head.course>=5)holeScore+=attack.attackScores[x.a]*.45;
 
@@ -1068,15 +936,9 @@ picks={main,cover,hole:holes};
 
 const bestAttack=boats.map(b=>({course:b.course,score:attack.attackScores[b.lane]})).sort((x,y)=>y.score-x.score)[0];
 
-const rankedText=ranked.map((b,i)=>
+const rankedText=ranked.map((b,i)=>(i+1)+"位："+b.lane+"号艇 "+b.name+"（評価 "+b.score.toFixed(2)+"）").join("\n");
 
-(i+1)+"位："+b.lane+"号艇 "+b.name+"（評価 "+b.score.toFixed(2)+"）"
-
-).join("\n");
-
-const output=
-
-"【本線 8点】\n"+compact(main)+"\n\n"+
+const output="【本線 8点】\n"+compact(main)+"\n\n"+
 
 "【押さえ 8点】\n"+compact(cover)+"\n\n"+
 
@@ -1084,9 +946,7 @@ const output=
 
 "【6艇総合評価】\n"+rankedText+"\n\n"+
 
-"【AI展開分析】\n"+
-
-"攻め候補："+bestAttack.course+"コース\n"+
+"【AI展開分析】\n"+"攻め候補："+bestAttack.course+"コース\n"+
 
 "選手成績・当地成績・モーター・展示・STを比較評価。\n"+
 
@@ -1108,7 +968,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){
 
 navigator.clipboard.writeText(value).then(()=>alert("コピーしました")).catch(()=>fallbackCopy(value));
 
-}else fallbackCopy(value);
+}else{fallbackCopy(value)}
 
 }
 
@@ -1170,9 +1030,7 @@ const places=[null,null,null];
 
 Object.values(result.racers).forEach(r=>{
 
-const place=Number(r.place_number);
-
-const lane=Number(r.entry_number);
+const place=Number(r.place_number),lane=Number(r.entry_number);
 
 if(place>=1&&place<=3&&lane>=1&&lane<=6)places[place-1]=lane;
 
@@ -1200,27 +1058,19 @@ document.getElementById("learningStatus").textContent=error.message||String(erro
 
 }
 
-/* レース時点の選手データを保存。後日の学習に使う */
-
 function makeSnapshot(){
 
 return boats.map(b=>{
 
 const item={};
 
-["lane","course","name","number","winRate","secondRate","thirdRate","localRate","localSecondRate","motor","motorThird","boat","exhibition","st","averageST","flying","late"].forEach(k=>{
-
-item[k]=b[k]??null;
-
-});
+["lane","course","name","number","winRate","secondRate","thirdRate","localRate","localSecondRate","motor","motorThird","boat","exhibition","st","averageST","flying","late"].forEach(k=>{item[k]=b[k]??null});
 
 return item;
 
 });
 
 }
-
-/* 1レースの結果を使って評価項目の重みを少しずつ調整 */
 
 function trainFeatureWeights(snapshot,result){
 
@@ -1254,13 +1104,7 @@ const value=values[lane-1];
 
 let below=0,equal=0;
 
-sorted.forEach(x=>{
-
-if(x<value)below++;
-
-else if(x===value)equal++;
-
-});
+sorted.forEach(x=>{if(x<value)below++;else if(x===value)equal++});
 
 let normalized=((below+(equal-1)/2)/(sorted.length-1))*2-1;
 
@@ -1286,8 +1130,6 @@ learning.featureSamples[feature]=(learning.featureSamples[feature]||0)+1;
 
 }
 
-/* 選手の総合成績・コース別成績を学習 */
-
 function trainAthletes(snapshot,result){
 
 if(!snapshot||snapshot.length!==6)return;
@@ -1300,15 +1142,7 @@ if(!id)return;
 
 let athlete=learning.athletes[id];
 
-if(!athlete){
-
-athlete=learning.athletes[id]={
-
-name:b.name,races:0,wins:0,finishTotal:0,avgFinish:3,courses:{}
-
-};
-
-}
+if(!athlete)athlete=learning.athletes[id]={name:b.name,races:0,wins:0,finishTotal:0,avgFinish:3,courses:{}};
 
 athlete.name=b.name||athlete.name;
 
@@ -1340,39 +1174,23 @@ cd.winRate=cd.wins/cd.races;
 
 }
 
-/* 開催場ごとのコース別1着率を学習 */
-
 function trainVenue(venue,snapshot,result){
 
 const data=learning.venues[String(venue)]||(learning.venues[String(venue)]={courses:{}});
 
-const winner=snapshot.find(b=>Number(b.lane)===Number(result[0]));
-
-if(!winner)return;
-
-const course=String(winner.course||winner.lane);
-
-const cd=data.courses[course]||(data.courses[course]={races:0,wins:0});
-
-cd.races++;
-
-cd.wins++;
-
-/* 全コースの出走回数も記録する */
-
 snapshot.forEach(b=>{
 
-const c=String(b.course||b.lane);
+const course=String(b.course||b.lane);
 
-const entry=data.courses[c]||(data.courses[c]={races:0,wins:0});
+const entry=data.courses[course]||(data.courses[course]={races:0,wins:0});
 
-if(c!==course)entry.races++;
+entry.races++;
+
+if(Number(b.lane)===Number(result[0]))entry.wins++;
 
 });
 
 }
-
-/* 本線・押さえ・穴の成績を別々に記録 */
 
 function trainTicketCategory(category,list,result){
 
@@ -1396,29 +1214,11 @@ const c=Number(document.getElementById("r3").value);
 
 const payout=Number(document.getElementById("payout").value)||0;
 
-if(!a||!b||!c||a===b||a===c||b===c){
+if(!a||!b||!c||a===b||a===c||b===c){alert("正しい着順を入力してください");return}
 
-alert("正しい着順を入力してください");
+if(!picks.main.length){alert("先にAI予想を実行してください");return}
 
-return;
-
-}
-
-if(!picks.main.length){
-
-alert("先にAI予想を実行してください");
-
-return;
-
-}
-
-if(!currentRaceKey){
-
-alert("レースデータを取得し直してください");
-
-return;
-
-}
+if(!currentRaceKey){alert("レースデータを取得し直してください");return}
 
 const key=a+"-"+b+"-"+c;
 
@@ -1438,45 +1238,19 @@ const record={
 
 date:new Date().toISOString(),
 
-raceKey:currentRaceKey,
-
-venue,
+raceKey:currentRaceKey,venue,
 
 race:document.getElementById("race").value,
 
-result:key,
-
-payout,
-
-hit,
-
-mainHit,
-
-coverHit,
-
-holeHit,
+result:key,payout,hit,mainHit,coverHit,holeHit,
 
 snapshot:makeSnapshot(),
 
-tickets:{
-
-main:picks.main.map(x=>x.key),
-
-cover:picks.cover.map(x=>x.key),
-
-hole:picks.hole.map(x=>x.key)
-
-}
+tickets:{main:picks.main.map(x=>x.key),cover:picks.cover.map(x=>x.key),hole:picks.hole.map(x=>x.key)}
 
 };
 
-if(records.some(x=>x.raceKey===record.raceKey)){
-
-alert("このレースの結果はすでに保存されています");
-
-return;
-
-}
+if(records.some(x=>x.raceKey===record.raceKey)){alert("このレースの結果はすでに保存されています");return}
 
 records.push(record);
 
@@ -1514,21 +1288,13 @@ trainTicketCategory("hole",picks.hole,[a,b,c]);
 
 saveLearning();
 
-const rate=learning.stats.stakeTotal?
-
-(learning.stats.payoutTotal/learning.stats.stakeTotal*100).toFixed(1):"0.0";
+const rate=learning.stats.stakeTotal?(learning.stats.payoutTotal/learning.stats.stakeTotal*100).toFixed(1):"0.0";
 
 document.getElementById("learningStatus").textContent=
 
-"結果 "+key+" を保存。\n"+
+"結果 "+key+" を保存。\n"+(hit?"予想的中！":"不的中。")+
 
-(hit?"予想的中！":"不的中。")+
-
-(mainHit?" 本線的中。":"")+
-
-(coverHit?" 押さえ的中。":"")+
-
-(holeHit?" 穴的中。":"")+
+(mainHit?" 本線的中。":"")+(coverHit?" 押さえ的中。":"")+(holeHit?" 穴的中。":"")+
 
 "\n選手・コース・モーター・展示・STの学習を更新しました。"+
 
@@ -1539,8 +1305,6 @@ showRecords();
 showLearningDetails();
 
 }
-
-/* 学習項目ごとの調整状況 */
 
 function showLearningDetails(){
 
@@ -1594,13 +1358,9 @@ function showRecords(){
 
 const s=learning.stats;
 
-const races=s.races||0;
+const races=s.races||0,hits=s.hits||0;
 
-const hits=s.hits||0;
-
-const stake=s.stakeTotal||0;
-
-const payout=s.payoutTotal||0;
+const stake=s.stakeTotal||0,payout=s.payoutTotal||0;
 
 const roi=stake?(payout/stake*100).toFixed(1):"0.0";
 
@@ -1680,11 +1440,7 @@ showLearningDetails();
 
 alert("学習データを読み込みました");
 
-}catch(error){
-
-alert("読み込みに失敗しました");
-
-}
+}catch(error){alert("読み込みに失敗しました")}
 
 };
 
